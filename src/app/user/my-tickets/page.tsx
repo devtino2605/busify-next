@@ -80,6 +80,8 @@ export default function MyTicketsPage() {
           localeMessage: "Failed to fetch bookings",
         });
 
+        console.log("Fetched bookings:", data);
+
         setBookingResponse(data);
       } catch (error) {
         console.error("Error fetching bookings:", error);

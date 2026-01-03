@@ -7,7 +7,7 @@ import { usePathname } from "next/navigation";
 import { AIChatWindow } from "./chat/ai-chat-window";
 
 export function FloatingAIChatButton() {
-  const [isVisible, setIsVisible] = useState(false);
+  const [isVisible, setIsVisible] = useState(true);
   const [isChatOpen, setIsChatOpen] = useState(false);
   const [unreadCount, setUnreadCount] = useState(0);
   const [shouldShake, setShouldShake] = useState(true);

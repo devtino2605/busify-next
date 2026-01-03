@@ -2,27 +2,47 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { X, Send, Loader2, Bot, User, Sparkles } from "lucide-react";
-import { useState, useEffect, useRef, useCallback } from "react";
+import { Textarea } from "@/components/ui/textarea";
+import {
+  X,
+  Send,
+  Loader2,
+  Bot,
+  User,
+  Sparkles,
+  RefreshCw,
+  Maximize2,
+  Minimize2,
+} from "lucide-react";
+import { useState, useEffect, useRef, useCallback, useMemo, memo } from "react";
 import { useSession } from "next-auth/react";
-import { IMessage } from "@stomp/stompjs";
 import { toast } from "sonner";
-import { useWebSocket } from "@/lib/contexts/WebSocketContext";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 
 interface AIChatWindowProps {
   onCloseAction: () => void;
   onNewMessageAction?: () => void;
 }
 
-interface AIMessage {
-  id?: string;
-  content: string;
-  sender: string;
-  recipient?: string;
+// Response from /api/ai-chat/send
+interface AIMessageResponse {
+  id: number;
+  message: string;
+  role: "USER" | "ASSISTANT";
   timestamp: string;
-  type: "CHAT" | "SYSTEM";
-  isFromAI: boolean;
+  shouldTransferToHuman: boolean;
+  transferReason: string | null;
+  aiSource: string | null;
+  sessionId?: string; // Session ID trả về từ backend
+}
+
+// Response from /api/ai-chat/history
+interface AIHistoryResponse {
+  userEmail: string;
+  totalMessages: number;
+  messages: AIMessageResponse[];
+  sessionId?: string; // Session ID của đoạn chat
 }
 
 interface DisplayMessage {
@@ -33,67 +53,148 @@ interface DisplayMessage {
   isFromAI: boolean;
 }
 
-export function AIChatWindow({ onCloseAction, onNewMessageAction }: AIChatWindowProps) {
+// Memoized message component to prevent re-renders
+const MessageItem = memo(function MessageItem({
+  msg,
+}: {
+  msg: DisplayMessage;
+}) {
+  return (
+    <div
+      className={`flex flex-col ${msg.isUser ? "items-end" : "items-start"}`}
+    >
+      <div
+        className={`max-w-[80%] rounded-lg p-3 ${
+          msg.isUser
+            ? "bg-blue-500 text-white"
+            : "bg-gradient-to-r from-gray-100 to-blue-50 text-gray-800 border border-blue-100"
+        }`}
+      >
+        {!msg.isUser && (
+          <div className="flex items-center space-x-1 mb-1">
+            <Bot className="h-3 w-3 text-blue-500" />
+            <p className="text-xs font-bold text-blue-600">AI Bot</p>
+          </div>
+        )}
+        {msg.isUser && (
+          <div className="flex items-center justify-end space-x-1 mb-1">
+            <p className="text-xs font-bold text-blue-100">Bạn</p>
+            <User className="h-3 w-3 text-blue-100" />
+          </div>
+        )}
+        {msg.isUser ? (
+          <p className="text-sm leading-relaxed whitespace-pre-wrap">
+            {msg.text}
+          </p>
+        ) : (
+          <div className="text-sm leading-relaxed prose prose-sm max-w-none prose-p:my-1 prose-ul:my-1 prose-li:my-0.5 prose-strong:text-blue-700 prose-table:text-xs prose-th:bg-blue-100 prose-th:px-2 prose-th:py-1 prose-td:px-2 prose-td:py-1 prose-table:border prose-th:border prose-td:border overflow-x-auto">
+            <ReactMarkdown remarkPlugins={[remarkGfm]}>
+              {msg.text}
+            </ReactMarkdown>
+          </div>
+        )}
+      </div>
+      <span className="text-xs text-gray-400 px-1 pt-1">
+        {msg.timestamp.toLocaleTimeString([], {
+          hour: "2-digit",
+          minute: "2-digit",
+        })}
+      </span>
+    </div>
+  );
+});
+
+export function AIChatWindow({
+  onCloseAction,
+  onNewMessageAction,
+}: AIChatWindowProps) {
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
   const [messages, setMessages] = useState<DisplayMessage[]>([]);
-  const [isInitialized, setIsInitialized] = useState(false);
-  const { isConnected, subscribe, unsubscribe, sendMessage } = useWebSocket();
-  const aiSubscription = useRef<any>(null);
+  const [isExpanded, setIsExpanded] = useState(false);
+  const [currentSessionId, setCurrentSessionId] = useState<string>("");
   const { data: session } = useSession();
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const isInitialLoad = useRef(true);
 
-  const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+  const scrollToBottom = (instant = false) => {
+    messagesEndRef.current?.scrollIntoView({
+      behavior: instant ? "instant" : "smooth",
+    });
   };
 
   // Auto-scroll to bottom when messages change
-  useEffect(scrollToBottom, [messages]);
-
-  // Auto-scroll to bottom when component mounts
   useEffect(() => {
-    scrollToBottom();
-  }, []);
+    if (messages.length > 0) {
+      // Scroll instantly on initial load, smooth on subsequent updates
+      scrollToBottom(isInitialLoad.current);
+      isInitialLoad.current = false;
+    }
+  }, [messages]);
 
-  // Fetch AI chat history
-  const fetchAIHistory = useCallback(async () => {
+  // Load latest session history or start new conversation
+  const loadLatestOrStartNew = async () => {
     if (!session?.user?.accessToken) return;
-    
+
     setLoading(true);
     try {
+      // Try to load latest session history
       const response = await fetch(
-        `${process.env.NEXT_PUBLIC_API_URL}api/ai-chat/history`,
+        `${process.env.NEXT_PUBLIC_API_URL}api/ai-chat/history/latest-session`,
         {
           headers: {
             Authorization: `Bearer ${session.user.accessToken}`,
           },
         }
       );
-      
+
       if (response.ok) {
-        const history: AIMessage[] = await response.json();
-        const formattedHistory = history.map((msg) => ({
-          text: msg.content,
-          isUser: msg.sender !== "AI Bot",
-          timestamp: new Date(msg.timestamp),
-          sender: msg.sender,
-          isFromAI: msg.sender === "AI Bot",
-        }));
-        setMessages(formattedHistory);
+        const data = await response.json();
+        const historyData: AIHistoryResponse = data.result;
+
+        if (
+          historyData?.messages &&
+          historyData.messages.length > 0 &&
+          historyData.sessionId
+        ) {
+          // Có history, load lại session cuối cùng
+          const formattedHistory = historyData.messages.map((msg) => ({
+            text: msg.message,
+            isUser: msg.role === "USER",
+            timestamp: new Date(msg.timestamp),
+            sender:
+              msg.role === "USER"
+                ? session.user?.email || "User"
+                : "AI Assistant",
+            isFromAI: msg.role === "ASSISTANT",
+          }));
+          setMessages(formattedHistory);
+          setCurrentSessionId(historyData.sessionId);
+          console.log(
+            `✅ Loaded latest session: ${historyData.sessionId} with ${historyData.messages.length} messages`
+          );
+        } else {
+          // Chưa có history, tạo conversation mới
+          await startNewConversation();
+        }
       } else {
-        console.log("No chat history found or error fetching history");
+        // Lỗi khi load, tạo conversation mới
+        await startNewConversation();
       }
     } catch (error) {
-      console.error("Failed to fetch AI chat history:", error);
+      console.error("Failed to load latest session:", error);
+      // Lỗi, tạo conversation mới
+      await startNewConversation();
     } finally {
       setLoading(false);
     }
-  }, [session?.user?.accessToken]);
+  };
 
-  // Initialize AI chat
-  const initializeAIChat = useCallback(async () => {
-    if (!session?.user?.accessToken || isInitialized) return;
+  // Start new AI conversation
+  const startNewConversation = async () => {
+    if (!session?.user?.accessToken) return;
 
+    // Không tạo sessionId ở client nữa, sẽ lấy từ backend response
     try {
       const response = await fetch(
         `${process.env.NEXT_PUBLIC_API_URL}api/ai-chat/start`,
@@ -105,73 +206,52 @@ export function AIChatWindow({ onCloseAction, onNewMessageAction }: AIChatWindow
           },
         }
       );
-      
+
       if (response.ok) {
-        setIsInitialized(true);
-        // Fetch history after initialization
-        await fetchAIHistory();
-      }
-    } catch (error) {
-      console.error("Failed to initialize AI chat:", error);
-      toast.error("Không thể khởi tạo chat AI");
-    }
-  }, [session?.user?.accessToken, isInitialized, fetchAIHistory]);
+        const data = await response.json();
+        const welcomeMessage: AIMessageResponse = data.result;
 
-  // Subscribe to AI WebSocket topic
-  const subscribeToAI = useCallback(() => {
-    if (!session?.user?.email || !isConnected) return;
+        if (welcomeMessage) {
+          // Lưu sessionId từ response
+          if (welcomeMessage.sessionId) {
+            setCurrentSessionId(welcomeMessage.sessionId);
+            console.log(`✅ Started new session: ${welcomeMessage.sessionId}`);
+          }
 
-    // Unsubscribe from previous subscription if any
-    if (aiSubscription.current) {
-      unsubscribe(aiSubscription.current);
-      aiSubscription.current = null;
-    }
-
-    // Subscribe to AI topic for current user
-    const userId = session.user.email;
-    const subscription = subscribe(
-      `/topic/ai/${userId}`,
-      (message: IMessage) => {
-        const aiMessage: AIMessage = JSON.parse(message.body);
-        
-        // Add AI response to messages
-        setMessages((prev) => [
-          ...prev,
-          {
-            text: aiMessage.content,
-            isUser: false,
-            timestamp: new Date(aiMessage.timestamp),
-            sender: aiMessage.sender,
-            isFromAI: true,
-          },
-        ]);
-
-        // Notify parent component about new message
-        if (onNewMessageAction) {
-          onNewMessageAction();
+          // Add welcome message from AI
+          setMessages([
+            {
+              text: welcomeMessage.message,
+              isUser: false,
+              timestamp: new Date(welcomeMessage.timestamp),
+              sender: "AI Assistant",
+              isFromAI: true,
+            },
+          ]);
         }
       }
-    );
+    } catch (error) {
+      console.error("Failed to start new AI conversation:", error);
+      toast.error("Không thể khởi tạo cuộc trò chuyện với AI");
+    }
+  };
 
-    aiSubscription.current = subscription;
-  }, [session?.user?.email, isConnected, subscribe, unsubscribe, onNewMessageAction]);
+  // Handle starting a new conversation manually
+  const handleNewConversation = async () => {
+    setLoading(true);
+    setMessages([]); // Clear current messages
+    isInitialLoad.current = true; // Reset to scroll instantly for new conversation
+    await startNewConversation();
+    setLoading(false);
+  };
 
   // Initialize when component mounts and session is available
   useEffect(() => {
-    if (session) {
-      initializeAIChat();
-      if (isConnected) {
-        subscribeToAI();
-      }
+    if (session?.user?.accessToken) {
+      // Load session cuối cùng hoặc tạo mới
+      loadLatestOrStartNew();
     }
-
-    return () => {
-      if (aiSubscription.current) {
-        unsubscribe(aiSubscription.current);
-        aiSubscription.current = null;
-      }
-    };
-  }, [session, isConnected, initializeAIChat, subscribeToAI, unsubscribe]);
+  }, [session?.user?.accessToken]);
 
   // Send message to AI
   const handleSendMessage = async (e: React.FormEvent) => {
@@ -194,54 +274,57 @@ export function AIChatWindow({ onCloseAction, onNewMessageAction }: AIChatWindow
     setLoading(true);
 
     try {
-      if (isConnected && session.user?.email) {
-        // Send via WebSocket
-        sendMessage(
-          `/app/chat.ai/${session.user.email}`,
-          JSON.stringify({
-            content: currentMessage,
-            sender: session.user.email,
-            recipient: "AI Bot",
-            type: "CHAT",
-          })
-        );
-      } else {
-        // Fallback to REST API
-        const response = await fetch(
-          `${process.env.NEXT_PUBLIC_API_URL}api/ai-chat/send`,
-          {
-            method: "POST",
-            headers: {
-              Authorization: `Bearer ${session.user.accessToken}`,
-              "Content-Type": "application/json",
-            },
-            body: JSON.stringify({
-              content: currentMessage,
-              sender: session.user.email,
-              recipient: "AI Bot",
-              type: "CHAT",
-            }),
-          }
-        );
-
-        if (response.ok) {
-          const result = await response.json();
-          if (result.data) {
-            // Add AI response from REST API
-            setMessages((prev) => [
-              ...prev,
-              {
-                text: result.data.content,
-                isUser: false,
-                timestamp: new Date(result.data.timestamp),
-                sender: result.data.sender,
-                isFromAI: true,
-              },
-            ]);
-          }
-        } else {
-          throw new Error("Failed to send message");
+      // Send via REST API (matching backend endpoint)
+      const response = await fetch(
+        `${process.env.NEXT_PUBLIC_API_URL}api/ai-chat/send`,
+        {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${session.user.accessToken}`,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            message: currentMessage,
+            sessionId: currentSessionId,
+          }),
         }
+      );
+
+      if (response.ok) {
+        const data = await response.json();
+        const aiResponse: AIMessageResponse = data.result;
+
+        if (aiResponse) {
+          // Cập nhật sessionId nếu có (trường hợp backend tạo sessionId mới)
+          if (
+            aiResponse.sessionId &&
+            aiResponse.sessionId !== currentSessionId
+          ) {
+            setCurrentSessionId(aiResponse.sessionId);
+            console.log(`✅ Updated sessionId: ${aiResponse.sessionId}`);
+          }
+
+          // Add AI response
+          setMessages((prev) => [
+            ...prev,
+            {
+              text: aiResponse.message,
+              isUser: false,
+              timestamp: new Date(aiResponse.timestamp),
+              sender: "AI Assistant",
+              isFromAI: true,
+            },
+          ]);
+
+          // Check if should transfer to human
+          if (aiResponse.shouldTransferToHuman && aiResponse.transferReason) {
+            toast.info(
+              `Đang chuyển sang nhân viên hỗ trợ: ${aiResponse.transferReason}`
+            );
+          }
+        }
+      } else {
+        throw new Error("Failed to send message");
       }
     } catch (error) {
       console.error("Error sending message to AI:", error);
@@ -255,7 +338,7 @@ export function AIChatWindow({ onCloseAction, onNewMessageAction }: AIChatWindow
 
   if (!session) {
     return (
-      <div className="fixed bottom-48 right-6 w-80 h-96 bg-white rounded-lg shadow-xl flex flex-col border border-gray-200 z-50 items-center justify-center p-4 text-center">
+      <div className="fixed inset-4 sm:inset-auto sm:bottom-48 sm:right-6 sm:w-80 sm:h-96 bg-white rounded-lg shadow-xl flex flex-col border border-gray-200 z-50 items-center justify-center p-4 text-center">
         <div className="mb-4">
           <Bot className="h-12 w-12 text-blue-500 mx-auto mb-2" />
           <h3 className="font-semibold mb-2">Trợ lý AI Busify</h3>
@@ -269,27 +352,57 @@ export function AIChatWindow({ onCloseAction, onNewMessageAction }: AIChatWindow
   }
 
   return (
-    <div className="fixed bottom-48 right-6 w-80 h-96 bg-white rounded-lg shadow-xl flex flex-col border border-gray-200 z-50">
+    <div
+      className={`fixed bg-white rounded-lg shadow-xl flex flex-col border border-gray-200 z-50 transition-[width,height,inset] duration-300 ease-in-out ${
+        isExpanded
+          ? "inset-2 sm:inset-auto sm:bottom-4 sm:right-4 sm:w-[600px] sm:h-[80vh] sm:max-h-[700px]"
+          : "inset-4 sm:inset-auto sm:bottom-48 sm:right-6 sm:w-80 sm:h-96"
+      }`}
+    >
       {/* Header */}
       <div className="p-3 border-b bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-t-lg flex items-center justify-between">
         <div className="flex items-center space-x-2">
           <Bot className="h-5 w-5" />
           <h3 className="font-semibold">Trợ lý AI</h3>
-          <Sparkles className="h-4 w-4 text-yellow-300 animate-pulse" />
-          {!isConnected && (
-            <span className="text-xs bg-yellow-500/20 px-2 py-1 rounded-full">
-              Offline
-            </span>
-          )}
+          <Sparkles className="h-4 w-4 text-yellow-300" />
         </div>
-        <Button
-          variant="ghost"
-          size="icon"
-          onClick={onCloseAction}
-          className="hover:bg-white/20 text-white"
-        >
-          <X className="h-5 w-5" />
-        </Button>
+        <div className="flex items-center space-x-1">
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={handleNewConversation}
+            disabled={loading}
+            className="hover:bg-white/20 text-white"
+            title="Cuộc trò chuyện mới"
+          >
+            {loading ? (
+              <Loader2 className="h-4 w-4 animate-spin" />
+            ) : (
+              <RefreshCw className="h-4 w-4" />
+            )}
+          </Button>
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={() => setIsExpanded(!isExpanded)}
+            className="hover:bg-white/20 text-white"
+            title={isExpanded ? "Thu nhỏ" : "Mở rộng"}
+          >
+            {isExpanded ? (
+              <Minimize2 className="h-4 w-4" />
+            ) : (
+              <Maximize2 className="h-4 w-4" />
+            )}
+          </Button>
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={onCloseAction}
+            className="hover:bg-white/20 text-white"
+          >
+            <X className="h-5 w-5" />
+          </Button>
+        </div>
       </div>
 
       {/* Messages */}
@@ -298,48 +411,15 @@ export function AIChatWindow({ onCloseAction, onNewMessageAction }: AIChatWindow
           <div className="flex items-center justify-center h-full">
             <div className="text-center">
               <Loader2 className="h-8 w-8 animate-spin text-blue-500 mx-auto mb-2" />
-              <p className="text-sm text-gray-600">Đang khởi tạo trợ lý AI...</p>
+              <p className="text-sm text-gray-600">
+                Đang khởi tạo trợ lý AI...
+              </p>
             </div>
           </div>
         ) : (
-          messages.map((msg, index) => (
-            <div
-              key={index}
-              className={`flex flex-col ${
-                msg.isUser ? "items-end" : "items-start"
-              }`}
-            >
-              <div
-                className={`max-w-[80%] rounded-lg p-3 ${
-                  msg.isUser
-                    ? "bg-blue-500 text-white"
-                    : "bg-gradient-to-r from-gray-100 to-blue-50 text-gray-800 border border-blue-100"
-                }`}
-              >
-                {!msg.isUser && (
-                  <div className="flex items-center space-x-1 mb-1">
-                    <Bot className="h-3 w-3 text-blue-500" />
-                    <p className="text-xs font-bold text-blue-600">AI Bot</p>
-                  </div>
-                )}
-                {msg.isUser && (
-                  <div className="flex items-center justify-end space-x-1 mb-1">
-                    <p className="text-xs font-bold text-blue-100">Bạn</p>
-                    <User className="h-3 w-3 text-blue-100" />
-                  </div>
-                )}
-                <p className="text-sm leading-relaxed">{msg.text}</p>
-              </div>
-              <span className="text-xs text-gray-400 px-1 pt-1">
-                {msg.timestamp.toLocaleTimeString([], {
-                  hour: "2-digit",
-                  minute: "2-digit",
-                })}
-              </span>
-            </div>
-          ))
+          messages.map((msg, index) => <MessageItem key={index} msg={msg} />)
         )}
-        
+
         {loading && messages.length > 0 && (
           <div className="flex items-start">
             <div className="bg-gradient-to-r from-gray-100 to-blue-50 rounded-lg p-3 border border-blue-100">
@@ -354,19 +434,29 @@ export function AIChatWindow({ onCloseAction, onNewMessageAction }: AIChatWindow
             </div>
           </div>
         )}
-        
+
         <div ref={messagesEndRef} />
       </div>
 
       {/* Input */}
       <form onSubmit={handleSendMessage} className="p-3 border-t">
-        <div className="flex gap-2">
-          <Input
+        <div className="flex gap-2 items-end">
+          <Textarea
             value={message}
             onChange={(e) => setMessage(e.target.value)}
+            onKeyDown={(e) => {
+              // Enter to send, Shift+Enter or Ctrl+Enter to new line
+              if (e.key === "Enter" && !e.shiftKey && !e.ctrlKey) {
+                e.preventDefault();
+                if (message.trim() && !loading && session) {
+                  handleSendMessage(e);
+                }
+              }
+            }}
             placeholder="Hỏi AI về chuyến đi của bạn..."
-            className="flex-1"
+            className="flex-1 min-h-[40px] max-h-[120px] resize-none"
             disabled={loading || !session}
+            rows={1}
           />
           <Button
             type="submit"

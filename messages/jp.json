@@ -346,6 +346,7 @@
     "tickets": "チケット",
     "redeem": "クーポン利用",
     "promotions": "プロモーション",
+    "cargo": "私の貨物",
     "upcomingTrips": "今後の旅程",
     "pastTrips": "過去の旅程",
     "canceledTrips": "キャンセルされた旅程",
@@ -376,6 +377,8 @@
     "helpCenter": "ヘルプセンター",
     "companyInfo": "Busifyは、全国のバス会社と乗客をつなぎ、シームレスな予約体験とバス会社向けの包括的な管理ツールを提供します。",
     "usefulLinks": "お役立ちリンク",
+    "promotions": "プロモーション",
+    "cargo": "カーゴ",
     "contactUs": "お問い合わせ",
     "address": "123 Transportation Hub, ホーチミン市, ベトナム",
     "phone": "+84 123 456 789",
@@ -851,6 +854,7 @@
     "successTitle": "予約が完了しました！",
     "processingTitle": "予約を処理中です！",
     "successDesc": "メール {email} を確認してください。確認SMSが {phone} に送信されました。",
+    "successCargoDesc": "あなたの貨物注文は処理中です... 確認をお待ちください。",
     "processingDesc": "予約を処理中です。確認をお待ちください。",
     "bookingCodeTitle": "予約コード",
     "bookingCodeHint": "照会のためにこのコードを保存してください",
@@ -895,10 +899,11 @@
     "operatorName": "運営者名",
     "busModels": "バスモデル",
     "price": "価格",
+    "recommended": "おすすめ",
     "ascending": "昇順",
     "descending": "降順",
-    "sortDirection": "Sort Direction",
-    "sortBy": "Sort By"
+    "sortDirection": "並び替え方向",
+    "sortBy": "並び替え基準"
   },
   "UserPage": {
     "notAuthenticated": "未認証",

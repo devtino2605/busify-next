@@ -30,19 +30,27 @@ export async function OperatorInfoCard({ id }: { id: number }) {
       </CardHeader>
       <CardContent>
         <div className="flex items-center space-x-4 mb-4">
-          <Image aria-label="Image21"
-            src={operatorDetail.logoUrl}
-            alt={operatorDetail.name ?? "Logo"}
-            width={48}
-            height={48}
-            className="w-12 h-12 rounded-lg"
-          />
+          {operatorDetail.logoUrl ? (
+            <Image
+              aria-label="Image21"
+              src={operatorDetail.logoUrl}
+              alt={operatorDetail.name ?? "Logo"}
+              width={48}
+              height={48}
+              className="w-12 h-12 rounded-lg"
+            />
+          ) : (
+            <div className="w-12 h-12 rounded-lg bg-muted flex items-center justify-center">
+              <Bus className="w-6 h-6 text-muted-foreground" />
+            </div>
+          )}
           <div>
             <h3 className="text-lg font-semibold">{operatorDetail.name}</h3>
             <div className="flex items-center space-x-2">
               <Star className="w-4 h-4 text-yellow-400 fill-current" />
               <span className="text-sm text-muted-foreground">
-                {operatorDetail.rating}/5 ({operatorDetail.totalReviews} {t("reviews")})
+                {operatorDetail.rating}/5 ({operatorDetail.totalReviews}{" "}
+                {t("reviews")})
               </span>
             </div>
           </div>
@@ -50,7 +58,9 @@ export async function OperatorInfoCard({ id }: { id: number }) {
         <div className="space-y-2">
           <div className="flex items-center space-x-3">
             <Phone className="w-5 h-5 text-gray-400" />
-            <span className="text-muted-foreground">{operatorDetail.hotline}</span>
+            <span className="text-muted-foreground">
+              {operatorDetail.hotline}
+            </span>
           </div>
           <div className="flex items-center space-x-3">
             <MapPin className="w-5 h-5 text-gray-400" />
@@ -64,4 +74,3 @@ export async function OperatorInfoCard({ id }: { id: number }) {
     </Card>
   );
 }
-

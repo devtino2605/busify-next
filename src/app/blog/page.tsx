@@ -171,7 +171,7 @@ export default async function BlogPage({
             </h2>
             <Link href={`/blog/${featuredPosts[0].slug}`}>
               <div className="group relative overflow-hidden rounded-2xl hover:shadow-xl transition-shadow duration-300">
-                <div className="relative w-full h-96 md:h-[500px]">
+                <div className="relative w-full h-64 sm:h-80 md:h-96 lg:h-[500px]">
                   <Image
                     src={featuredPosts[0].imageUrl || "/bus-photo.jpg"}
                     alt={featuredPosts[0].title}
@@ -266,7 +266,7 @@ export default async function BlogPage({
             {t("latest.title")}
           </h2>
           {regularPosts.length > 0 ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
               {regularPosts.map((post: BlogPost) => (
                 <Link
                   key={post.id}
@@ -297,8 +297,8 @@ export default async function BlogPage({
                         {post.excerpt}
                       </p>
                     </CardContent>
-                    <CardFooter className="text-sm text-gray-500 pt-0 flex justify-between items-center">
-                      <div className="flex items-center gap-2 flex-wrap">
+                    <CardFooter className="text-xs sm:text-sm text-gray-500 pt-0 flex flex-wrap justify-between items-center gap-2">
+                      <div className="flex items-center gap-1 sm:gap-2 flex-wrap">
                         <div className="flex items-center mr-2">
                           <Clock className="w-3 h-3 mr-1" />
                           <span>{post.readingTime} phút</span>

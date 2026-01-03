@@ -9,6 +9,7 @@ export interface ContractFormData {
   operationArea: string;
   VATCode: string;
   attachmentUrl: File | null;
+  representativeIdCard: File | null;
 }
 
 const createContract = async (data: ContractFormData) => {
@@ -30,14 +31,17 @@ const createContract = async (data: ContractFormData) => {
     formDataToSend.append("email", data.email);
     formDataToSend.append("phone", data.phone);
     formDataToSend.append("address", data.address);
-    formDataToSend.append("startDate", formatDateTimeForJava(data.startDate));
-    formDataToSend.append("endDate", formatDateTimeForJava(data.endDate));
+    formDataToSend.append("startDate", data.startDate);
+    formDataToSend.append("endDate", data.endDate);
     formDataToSend.append("operationArea", data.operationArea);
     formDataToSend.append("VATCode", data.VATCode);
 
     // Append file if exists
     if (data.attachmentUrl) {
       formDataToSend.append("attachmentUrl", data.attachmentUrl);
+    }
+    if (data.representativeIdCard) {
+      formDataToSend.append("representativeIdCard", data.representativeIdCard);
     }
 
     console.log("Sending FormData to:", `${BASE_URL}api/contracts`);
@@ -58,7 +62,19 @@ const createContract = async (data: ContractFormData) => {
     if (!response.ok) {
       const errorText = await response.text();
       console.error("Backend error:", errorText);
-      throw new Error(`HTTP error! status: ${response.status}`);
+
+      let errorMessage = `HTTP error! status: ${response.status}`;
+      try {
+        const errorJson = JSON.parse(errorText);
+        if (errorJson.message) {
+          errorMessage = errorJson.message;
+        }
+      } catch (e) {
+        // If not JSON, use the text directly if it's short, otherwise default
+        if (errorText.length < 200) errorMessage = errorText;
+      }
+
+      throw new Error(errorMessage);
     }
 
     return response.json();

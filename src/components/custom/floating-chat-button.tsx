@@ -7,7 +7,7 @@ import { usePathname } from "next/navigation";
 import { ChatWindow } from "./chat/chat-window";
 
 export function FloatingChatButton() {
-  const [isVisible, setIsVisible] = useState(false);
+  const [isVisible, setIsVisible] = useState(true);
   const [isChatOpen, setIsChatOpen] = useState(false);
   const [unreadCount, setUnreadCount] = useState(0);
   const pathname = usePathname();

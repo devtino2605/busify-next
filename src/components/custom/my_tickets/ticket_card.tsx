@@ -230,6 +230,11 @@ export const TicketCard = ({
             <h3 className="text-sm font-bold text-foreground mb-1 truncate">
               {booking.route_name}
             </h3>
+            {booking.operator_name && (
+              <p className="text-xs text-blue-600 font-medium mb-1">
+                {booking.operator_name}
+              </p>
+            )}
             <p className="text-xs text-muted-foreground">
               {booking.booking_code}
             </p>

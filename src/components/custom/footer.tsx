@@ -1,7 +1,15 @@
 import Link from "next/link";
 import Image from "next/image";
-import { SiFacebook, SiZalo, SiDiscord, SiInstagram } from "react-icons/si";
-import { MapPin, Phone, Mail, Clock } from "lucide-react";
+import {
+  SiFacebook,
+  SiZalo,
+  SiDiscord,
+  SiInstagram,
+  SiVisa,
+  SiMastercard,
+  SiPaypal,
+} from "react-icons/si";
+import { MapPin, Phone, Mail, Clock, Shield, CreditCard } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 const Footer = () => {
@@ -218,6 +226,60 @@ const Footer = () => {
                   <p className="text-xs text-green-200">
                     {t("Footer.supportMessage")}
                   </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Payment Methods & Security */}
+        <div className="mt-12 pt-8 border-t border-green-700">
+          <div className="flex flex-col md:flex-row justify-between items-center gap-6">
+            <div>
+              <h4 className="text-sm font-semibold text-green-300 mb-3 flex items-center gap-2">
+                <CreditCard className="w-4 h-4" />
+                Accepted Payment Methods
+              </h4>
+              <div className="flex items-center gap-4">
+                <div className="bg-white rounded-lg p-2 shadow-md hover:shadow-lg transition-shadow">
+                  <SiVisa className="text-blue-600 text-3xl" />
+                </div>
+                <div className="bg-white rounded-lg p-2 shadow-md hover:shadow-lg transition-shadow">
+                  <SiMastercard className="text-red-600 text-3xl" />
+                </div>
+                <div className="bg-white rounded-lg p-2 shadow-md hover:shadow-lg transition-shadow">
+                  <SiPaypal className="text-blue-500 text-3xl" />
+                </div>
+                <div className="bg-white rounded-lg px-3 py-2 shadow-md hover:shadow-lg transition-shadow">
+                  <span className="text-green-700 font-bold text-sm">MOMO</span>
+                </div>
+                <div className="bg-white rounded-lg px-3 py-2 shadow-md hover:shadow-lg transition-shadow">
+                  <span className="text-blue-700 font-bold text-sm">
+                    ZaloPay
+                  </span>
+                </div>
+              </div>
+            </div>
+            <div>
+              <h4 className="text-sm font-semibold text-green-300 mb-3 flex items-center gap-2">
+                <Shield className="w-4 h-4" />
+                Security & Trust
+              </h4>
+              <div className="flex items-center gap-3">
+                <div className="bg-white rounded-lg px-3 py-2 shadow-md">
+                  <span className="text-green-700 font-bold text-xs">
+                    🔒 SSL Secured
+                  </span>
+                </div>
+                <div className="bg-white rounded-lg px-3 py-2 shadow-md">
+                  <span className="text-blue-700 font-bold text-xs">
+                    ✓ Verified
+                  </span>
+                </div>
+                <div className="bg-white rounded-lg px-3 py-2 shadow-md">
+                  <span className="text-orange-600 font-bold text-xs">
+                    ★ ISO Certified
+                  </span>
                 </div>
               </div>
             </div>

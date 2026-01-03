@@ -61,6 +61,7 @@ export const verification = async (token: string): Promise<ResponseError> => {
     const response = await api.get("api/auth/verify-email", {
       params: { token },
     });
+    console.log("Email verification response:", response.data);
     return response.data;
   } catch (error) {
     console.error("Error during email verification:", error);
@@ -157,7 +158,7 @@ export const config: NextAuthOptions = {
   pages: {
     signIn: "/login", //Dẫn đến trang login custom
     // error: "/auth/error", // Custom error page
-    signOut: "/login"
+    signOut: "/login",
   },
   session: {
     strategy: "jwt",

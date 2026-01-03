@@ -14,6 +14,8 @@ export async function POST(req: Request) {
       operationArea: (formData.get("operationArea") as string) || "",
       VATCode: (formData.get("VATCode") as string) || "",
       attachmentUrl: (formData.get("attachmentUrl") as File) || null,
+      representativeIdCard:
+        (formData.get("representativeIdCard") as File) || null,
     };
 
     const newContract = await createContract(contractData);

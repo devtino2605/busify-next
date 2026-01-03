@@ -14,6 +14,7 @@ import { BusLayout, getBusSeatsLayout } from "@/lib/data/bus";
 import LocaleText from "@/components/custom/locale_text";
 import SeatSelectionTabsCard from "@/components/custom/trip_detail/seat_selection_tabs_card";
 import { Separator } from "@/components/ui/separator";
+import CargoUpsellCard from "@/components/custom/cargo/cargo-upsell-card";
 
 const generateSeats = ({
   busLayout,
@@ -109,7 +110,26 @@ export default async function TripDetailPage({
           {/* Left Column */}
           <div className="lg:col-span-2 space-y-6">
             <TripInfoCard tripDetail={tripDetail} />
-            <div className="lg:hidden md:hidden block">{bookingBar}</div>
+
+            {/* Mobile: Booking + Cargo */}
+            <div className="lg:hidden md:hidden block space-y-4">
+              {bookingBar}
+
+              {/* Cargo Upsell for Mobile */}
+              <CargoUpsellCard
+                tripRoute={{
+                  from: tripDetail.route.start_location.city,
+                  to: tripDetail.route.end_location.city,
+                }}
+                departureDate={
+                  new Date(tripDetail.departure_time)
+                    .toISOString()
+                    .split("T")[0]
+                }
+                tripId={tripId}
+              />
+            </div>
+
             <OperatorInfoCard id={tripDetail.operator_id} />
             {isArrival && <ReviewModal tripId={tripDetail.trip_id} />}
             {tripStarted && <ReviewSection mockTripDetail={tripDetail} />}
@@ -121,6 +141,21 @@ export default async function TripDetailPage({
           <div className="lg:col-span-1 hidden lg:block md:block">
             <div className="sticky top-24 space-y-4">
               {bookingBar}
+
+              {/* Cargo Upsell Card */}
+              <CargoUpsellCard
+                tripRoute={{
+                  from: tripDetail.route.start_location.city,
+                  to: tripDetail.route.end_location.city,
+                }}
+                departureDate={
+                  new Date(tripDetail.departure_time)
+                    .toISOString()
+                    .split("T")[0]
+                }
+                tripId={tripId}
+              />
+
               <Card>
                 <CardContent className="pt-4">
                   <div className="text-sm text-gray-600 space-y-2">

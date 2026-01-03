@@ -1,6 +1,6 @@
 "use client";
 
-import { Calendar, Gift, Ticket, User } from "lucide-react";
+import { Calendar, Gift, Ticket, User, Package } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
@@ -22,6 +22,11 @@ export function UserSidebar() {
       title: t("tickets"),
       url: "/user/my-tickets",
       icon: Ticket,
+    },
+    {
+      title: "Hàng hóa",
+      url: "/user/my-cargo",
+      icon: Package,
     },
     {
       title: t("redeem"),

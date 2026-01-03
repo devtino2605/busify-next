@@ -2,6 +2,7 @@
 
 import { useState, useCallback, useEffect } from "react";
 import { useSession } from "next-auth/react";
+import { useRouter } from "next/navigation";
 import PromoCodeSection from "./PromoCodeSection";
 import PaymentMethods from "./PaymentMethods";
 import AutoPromotionSection from "../promotion/AutoPromotionSection";
@@ -55,6 +56,7 @@ export default function BookingInteractiveSection({
   tripId,
 }: BookingInteractiveSectionProps) {
   const { data: session } = useSession();
+  const router = useRouter();
   const t = useTranslations();
   const [discount, setDiscount] = useState(0);
   const [discountInfo, setDiscountInfo] = useState<DiscountInfo | null>(null);
@@ -218,6 +220,7 @@ export default function BookingInteractiveSection({
         },
         body: JSON.stringify(paymentRequest),
       });
+      console.log("Payment API response:", paymentResponse);
 
       if (!paymentResponse.ok) {
         const errorData = await paymentResponse.json().catch(() => null);
@@ -226,7 +229,48 @@ export default function BookingInteractiveSection({
       }
 
       const paymentResult = await paymentResponse.json();
-      const paymentUrl = paymentResult.result?.paymentUrl;
+      console.log("Full payment response:", paymentResult);
+
+      // Check both possible response structures
+      const paymentData = paymentResult.result || paymentResult;
+      const paymentUrl = paymentData?.paymentUrl;
+      const paymentStatus = paymentData?.status;
+      const paymentId = paymentData?.paymentId;
+
+      console.log("Payment result:", paymentData);
+
+      // Handle SIMULATION payment (completed immediately)
+      if (paymentStatus === "completed" && !paymentUrl) {
+        console.log("✅ SIMULATION payment completed immediately");
+
+        // Handle points if applicable
+        if (usedPoints > 0 && session?.user?.accessToken) {
+          try {
+            const pointResponse = await makeUsePoints(
+              {
+                bookingId: bookingId,
+                pointsToUse: usedPoints,
+              },
+              session.user.accessToken
+            );
+
+            if (!pointResponse.success) {
+              console.warn("Không trừ được điểm:", pointResponse.message);
+            } else {
+              console.log("Điểm còn lại:", pointResponse.result?.points);
+              setAvailablePoints(pointResponse.result?.points || 0);
+            }
+          } catch (err) {
+            console.error("Lỗi khi trừ điểm:", err);
+          }
+        }
+
+        // Redirect to booking result page
+        router.push(`/bookingresult/${paymentId}`);
+        return;
+      }
+
+      // Handle real payment (with paymentUrl)
       if (!paymentUrl) {
         throw new Error(t("Booking.error.missingPaymentLink"));
       }
@@ -235,7 +279,7 @@ export default function BookingInteractiveSection({
       // Lưu link thanh toán để hiển thị
       setPaymentLink(paymentUrl);
 
-      // Nếu user có dùng điểm thì gọi API trừ điểm
+      // Nếu user có dùng điểm thì gọi API trừ điểm (for real payment)
       if (usedPoints > 0 && session?.user?.accessToken) {
         try {
           const pointResponse = await makeUsePoints(

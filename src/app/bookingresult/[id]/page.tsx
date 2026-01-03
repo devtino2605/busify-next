@@ -23,20 +23,99 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { BASE_URL } from "@/lib/constants/constants";
 
+interface BookingDetails {
+  bookingId: number;
+  bookingCode: string;
+  departureName: string;
+  arrivalName: string;
+  departureTime: string;
+  arrivalTime: string;
+  status: string;
+}
+
+interface CargoBookingDetails {
+  cargoBookingId: number;
+  cargoCode: string;
+  trip: {
+    tripId: number;
+    routeName: string;
+    departureTime: string;
+    arrivalTime: string;
+    busOperatorName: string;
+    driverName?: string;
+    driverPhone?: string;
+  };
+  sender: {
+    name: string;
+    phone: string;
+    email?: string;
+    address?: string;
+  };
+  receiver: {
+    name: string;
+    phone: string;
+    email?: string;
+    address?: string;
+  };
+  cargo: {
+    type: string;
+    typeDisplay: string;
+    description?: string;
+    weight: number;
+    dimensions?: string;
+    declaredValue?: number;
+  };
+  pickup: {
+    locationId: number;
+    locationName: string;
+    locationCity: string;
+    specificAddress?: string;
+    notes?: string;
+  };
+  dropoff: {
+    locationId: number;
+    locationName: string;
+    locationCity: string;
+    specificAddress?: string;
+    notes?: string;
+  };
+  payment: {
+    paymentId: number;
+    paymentMethod: string;
+    paymentMethodDisplay: string;
+    cargoFee: number;
+    insuranceFee: number;
+    totalAmount: number;
+    status: string;
+    statusDisplay: string;
+    transactionId?: string;
+    paidAt?: string;
+  };
+  status: string;
+  statusDisplay: string;
+  trackingHistory?: any[];
+  images?: {
+    imageId: number;
+    imageUrl: string;
+    imageType: string;
+    description?: string;
+    uploadedAt: string;
+  }[];
+  createdAt: string;
+  updatedAt?: string;
+  confirmedAt?: string;
+  pickedUpAt?: string;
+  deliveredAt?: string;
+  specialInstructions?: string;
+}
+
 interface PaymentDetails {
   paymentId: number;
   amount: number;
   transactionCode: string;
   paymentMethod: string;
-  bookingDetails: {
-    bookingId: number;
-    bookingCode: string;
-    departureName: string;
-    arrivalName: string;
-    departureTime: string;
-    arrivalTime: string;
-    status: string;
-  };
+  bookingDetails: BookingDetails | null;
+  cargoBookingDetails: CargoBookingDetails | null;
   customerName: string;
   customerEmail: string;
   customerPhone: string;
@@ -58,13 +137,10 @@ export default function BookingResult() {
     const fetchPaymentDetails = async () => {
       try {
         setLoading(true);
-        const response = await fetch(
-          `${BASE_URL}api/payments/${id}`,
-          {
-            method: "GET",
-            headers: { "Content-Type": "application/json" },
-          }
-        );
+        const response = await fetch(`${BASE_URL}api/payments/${id}`, {
+          method: "GET",
+          headers: { "Content-Type": "application/json" },
+        });
 
         if (!response.ok) {
           throw new Error(t("BookingResult.fetchError"));
@@ -90,15 +166,20 @@ export default function BookingResult() {
   const copyBookingCode = async () => {
     if (!paymentDetails) return;
     try {
-      await navigator.clipboard.writeText(
-        paymentDetails.bookingDetails.bookingCode
-      );
+      const code = paymentDetails.bookingDetails
+        ? paymentDetails.bookingDetails.bookingCode
+        : paymentDetails.cargoBookingDetails?.cargoCode || "";
+      await navigator.clipboard.writeText(code);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch (err) {
       console.error("Failed to copy: ", err);
     }
   };
+
+  // Check if it's cargo booking
+  const isCargoBooking = Boolean(paymentDetails?.cargoBookingDetails);
+  const isBusBooking = Boolean(paymentDetails?.bookingDetails);
 
   // Format currency
   const formatCurrency = (amount: number) => {
@@ -251,22 +332,22 @@ export default function BookingResult() {
                     } mb-2`}
                   >
                     {isSuccess
-                      ? t("BookingResult.successTitle")
+                      ? paymentDetails.cargoBookingDetails
+                        ? "Đặt ký gửi hàng hóa thành công"
+                        : "Đặt vé thành công"
                       : t("BookingResult.processingTitle")}
                   </h1>
                   <p
                     className={isSuccess ? "text-green-700" : "text-yellow-700"}
                   >
-                    {isSuccess ? (
-                      <>
-                        {t("BookingResult.successDesc", {
-                          email: paymentDetails.customerEmail,
-                          phone: paymentDetails.customerPhone,
-                        })}
-                      </>
-                    ) : (
-                      t("BookingResult.processingDesc")
-                    )}
+                    {isSuccess
+                      ? paymentDetails.cargoBookingDetails
+                        ? t("BookingResult.successCargoDesc")
+                        : t("BookingResult.successDesc", {
+                            email: paymentDetails.customerEmail,
+                            phone: paymentDetails.customerPhone,
+                          })
+                      : t("BookingResult.processingDesc")}
                   </p>
                 </div>
               </div>
@@ -281,14 +362,18 @@ export default function BookingResult() {
               <Card>
                 <CardHeader>
                   <CardTitle className="text-lg">
-                    {t("BookingResult.bookingCodeTitle")}
+                    {isCargoBooking
+                      ? "Mã đơn hàng"
+                      : t("BookingResult.bookingCodeTitle")}
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
                   <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
                     <div>
                       <p className="text-2xl font-bold text-green-600">
-                        {paymentDetails.bookingDetails.bookingCode}
+                        {isCargoBooking
+                          ? paymentDetails.cargoBookingDetails?.cargoCode
+                          : paymentDetails.bookingDetails?.bookingCode}
                       </p>
                       <p className="text-sm text-gray-500">
                         {t("BookingResult.bookingCodeHint")}
@@ -310,67 +395,261 @@ export default function BookingResult() {
                 </CardContent>
               </Card>
 
-              {/* Trip Info */}
-              <Card>
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
-                    <MapPin className="w-5 h-5 text-blue-600" />
-                    {t("BookingResult.tripInfo")}
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                  <div className="flex items-center justify-between p-3 bg-blue-50 rounded-lg">
-                    <div className="text-center">
-                      <p className="text-sm text-gray-500">
-                        {t("Booking.confirmation.startPoint")}
-                      </p>
-                      <p className="font-semibold text-blue-800">
-                        {paymentDetails.bookingDetails.departureName}
-                      </p>
-                      <p className="text-sm text-blue-600">
-                        {formatTime(
-                          paymentDetails.bookingDetails.departureTime
-                        )}
-                      </p>
+              {/* Trip Info - Bus Booking */}
+              {isBusBooking && paymentDetails.bookingDetails && (
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <MapPin className="w-5 h-5 text-blue-600" />
+                      {t("BookingResult.tripInfo")}
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div className="flex items-center justify-between p-3 bg-blue-50 rounded-lg">
+                      <div className="text-center">
+                        <p className="text-sm text-gray-500">
+                          {t("Booking.confirmation.startPoint")}
+                        </p>
+                        <p className="font-semibold text-blue-800">
+                          {paymentDetails.bookingDetails.departureName}
+                        </p>
+                        <p className="text-sm text-blue-600">
+                          {formatTime(
+                            paymentDetails.bookingDetails.departureTime
+                          )}
+                        </p>
+                      </div>
+                      <div className="flex-1 flex justify-center">
+                        <ArrowRight className="w-6 h-6 text-blue-600" />
+                      </div>
+                      <div className="text-center">
+                        <p className="text-sm text-gray-500">
+                          {t("Booking.confirmation.endPoint")}
+                        </p>
+                        <p className="font-semibold text-blue-800">
+                          {paymentDetails.bookingDetails.arrivalName}
+                        </p>
+                        <p className="text-sm text-blue-600">
+                          {formatTime(
+                            paymentDetails.bookingDetails.arrivalTime
+                          )}
+                        </p>
+                      </div>
                     </div>
-                    <div className="flex-1 flex justify-center">
-                      <ArrowRight className="w-6 h-6 text-blue-600" />
-                    </div>
-                    <div className="text-center">
-                      <p className="text-sm text-gray-500">
-                        {t("Booking.confirmation.endPoint")}
-                      </p>
-                      <p className="font-semibold text-blue-800">
-                        {paymentDetails.bookingDetails.arrivalName}
-                      </p>
-                      <p className="text-sm text-blue-600">
-                        {formatTime(paymentDetails.bookingDetails.arrivalTime)}
-                      </p>
-                    </div>
-                  </div>
 
-                  <div className="grid grid-cols-2 gap-4">
-                    <div>
-                      <p className="text-sm text-gray-500">
-                        {t("BookingResult.departureDate")}
-                      </p>
-                      <p className="font-semibold">
-                        {formatDate(
-                          paymentDetails.bookingDetails.departureTime
-                        )}
-                      </p>
+                    <div className="grid grid-cols-2 gap-4">
+                      <div>
+                        <p className="text-sm text-gray-500">
+                          {t("BookingResult.departureDate")}
+                        </p>
+                        <p className="font-semibold">
+                          {formatDate(
+                            paymentDetails.bookingDetails.departureTime
+                          )}
+                        </p>
+                      </div>
+                      <div>
+                        <p className="text-sm text-gray-500">
+                          {t("BookingResult.arrivalDate")}
+                        </p>
+                        <p className="font-semibold">
+                          {formatDate(
+                            paymentDetails.bookingDetails.arrivalTime
+                          )}
+                        </p>
+                      </div>
                     </div>
-                    <div>
-                      <p className="text-sm text-gray-500">
-                        {t("BookingResult.arrivalDate")}
-                      </p>
-                      <p className="font-semibold">
-                        {formatDate(paymentDetails.bookingDetails.arrivalTime)}
-                      </p>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
+                  </CardContent>
+                </Card>
+              )}
+
+              {/* Cargo Info - Cargo Booking */}
+              {isCargoBooking && paymentDetails.cargoBookingDetails && (
+                <>
+                  <Card>
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2">
+                        <MapPin className="w-5 h-5 text-blue-600" />
+                        Thông tin vận chuyển
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="flex items-center justify-between p-3 bg-blue-50 rounded-lg">
+                        <div className="text-center flex-1">
+                          <p className="text-sm text-gray-500">Điểm gửi</p>
+                          <p className="font-semibold text-blue-800">
+                            {
+                              paymentDetails.cargoBookingDetails.pickup
+                                .locationName
+                            }
+                          </p>
+                          <p className="text-xs text-gray-500">
+                            {
+                              paymentDetails.cargoBookingDetails.pickup
+                                .locationCity
+                            }
+                          </p>
+                        </div>
+                        <div className="flex-none mx-4">
+                          <ArrowRight className="w-6 h-6 text-blue-600" />
+                        </div>
+                        <div className="text-center flex-1">
+                          <p className="text-sm text-gray-500">Điểm nhận</p>
+                          <p className="font-semibold text-blue-800">
+                            {
+                              paymentDetails.cargoBookingDetails.dropoff
+                                .locationName
+                            }
+                          </p>
+                          <p className="text-xs text-gray-500">
+                            {
+                              paymentDetails.cargoBookingDetails.dropoff
+                                .locationCity
+                            }
+                          </p>
+                        </div>
+                      </div>
+
+                      <div className="grid grid-cols-2 gap-4">
+                        <div className="p-3 bg-gray-50 rounded">
+                          <p className="text-sm text-gray-500">Tuyến xe</p>
+                          <p className="font-semibold">
+                            {paymentDetails.cargoBookingDetails.trip.routeName}
+                          </p>
+                        </div>
+                        <div className="p-3 bg-gray-50 rounded">
+                          <p className="text-sm text-gray-500">Nhà xe</p>
+                          <p className="font-semibold">
+                            {
+                              paymentDetails.cargoBookingDetails.trip
+                                .busOperatorName
+                            }
+                          </p>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  <Card>
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2">
+                        📦 Thông tin hàng hóa
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-3">
+                      <div className="grid grid-cols-2 gap-4">
+                        <div>
+                          <p className="text-sm text-gray-500">Loại hàng</p>
+                          <p className="font-semibold">
+                            {
+                              paymentDetails.cargoBookingDetails.cargo
+                                .typeDisplay
+                            }
+                          </p>
+                        </div>
+                        <div>
+                          <p className="text-sm text-gray-500">Trọng lượng</p>
+                          <p className="font-semibold">
+                            {paymentDetails.cargoBookingDetails.cargo.weight} kg
+                          </p>
+                        </div>
+                      </div>
+                      {paymentDetails.cargoBookingDetails.cargo.dimensions && (
+                        <div>
+                          <p className="text-sm text-gray-500">Kích thước</p>
+                          <p className="font-semibold">
+                            {
+                              paymentDetails.cargoBookingDetails.cargo
+                                .dimensions
+                            }
+                          </p>
+                        </div>
+                      )}
+                      {paymentDetails.cargoBookingDetails.cargo
+                        .declaredValue && (
+                        <div>
+                          <p className="text-sm text-gray-500">
+                            Giá trị khai báo
+                          </p>
+                          <p className="font-semibold text-orange-600">
+                            {formatCurrency(
+                              paymentDetails.cargoBookingDetails.cargo
+                                .declaredValue
+                            )}
+                          </p>
+                        </div>
+                      )}
+                      {paymentDetails.cargoBookingDetails.cargo.description && (
+                        <div>
+                          <p className="text-sm text-gray-500">Mô tả</p>
+                          <p className="text-sm">
+                            {
+                              paymentDetails.cargoBookingDetails.cargo
+                                .description
+                            }
+                          </p>
+                        </div>
+                      )}
+                    </CardContent>
+                  </Card>
+
+                  <Card>
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2">
+                        <User className="w-5 h-5 text-purple-600" />
+                        Người gửi & Người nhận
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="p-3 bg-purple-50 rounded">
+                        <p className="text-sm font-semibold text-purple-700 mb-2">
+                          Người gửi
+                        </p>
+                        <div className="space-y-1">
+                          <p className="font-semibold">
+                            {paymentDetails.cargoBookingDetails.sender.name}
+                          </p>
+                          <p className="text-sm flex items-center gap-2">
+                            <Phone className="w-3 h-3" />
+                            {paymentDetails.cargoBookingDetails.sender.phone}
+                          </p>
+                          {paymentDetails.cargoBookingDetails.sender.email && (
+                            <p className="text-sm flex items-center gap-2">
+                              <Mail className="w-3 h-3" />
+                              {paymentDetails.cargoBookingDetails.sender.email}
+                            </p>
+                          )}
+                        </div>
+                      </div>
+
+                      <div className="p-3 bg-green-50 rounded">
+                        <p className="text-sm font-semibold text-green-700 mb-2">
+                          Người nhận
+                        </p>
+                        <div className="space-y-1">
+                          <p className="font-semibold">
+                            {paymentDetails.cargoBookingDetails.receiver.name}
+                          </p>
+                          <p className="text-sm flex items-center gap-2">
+                            <Phone className="w-3 h-3" />
+                            {paymentDetails.cargoBookingDetails.receiver.phone}
+                          </p>
+                          {paymentDetails.cargoBookingDetails.receiver
+                            .email && (
+                            <p className="text-sm flex items-center gap-2">
+                              <Mail className="w-3 h-3" />
+                              {
+                                paymentDetails.cargoBookingDetails.receiver
+                                  .email
+                              }
+                            </p>
+                          )}
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </>
+              )}
             </div>
 
             {/* Right Column */}
@@ -414,6 +693,39 @@ export default function BookingResult() {
                         </span>
                       </div>
                     </div>
+
+                    {/* Cargo booking - show fee breakdown */}
+                    {isCargoBooking &&
+                      paymentDetails.cargoBookingDetails?.payment && (
+                        <>
+                          <div>
+                            <p className="text-sm text-gray-500">
+                              Phí vận chuyển
+                            </p>
+                            <p className="font-semibold">
+                              {formatCurrency(
+                                paymentDetails.cargoBookingDetails.payment
+                                  .cargoFee
+                              )}
+                            </p>
+                          </div>
+
+                          {paymentDetails.cargoBookingDetails.payment
+                            .insuranceFee > 0 && (
+                            <div>
+                              <p className="text-sm text-gray-500">
+                                Phí bảo hiểm
+                              </p>
+                              <p className="font-semibold text-orange-600">
+                                {formatCurrency(
+                                  paymentDetails.cargoBookingDetails.payment
+                                    .insuranceFee
+                                )}
+                              </p>
+                            </div>
+                          )}
+                        </>
+                      )}
 
                     <div>
                       <p className="text-sm text-gray-500">

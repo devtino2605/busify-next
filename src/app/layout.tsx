@@ -3,7 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import Header from "@/components/custom/navigation/header";
 import { Toaster } from "sonner";
 import SessionProviderWrapper from "@/components/providers/SessionProvider";
-// import "./globals.css";
+import "./globals.css";
 import PreferencesProvider from "@/components/providers/PreferencesProvider";
 import { NextIntlClientProvider } from "next-intl";
 import TripFilterProvider from "@/components/providers/TripFilterProvider";
@@ -63,7 +63,7 @@ export default function RootLayout({
                     <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center"></footer>
                     <Toaster />
                     <FloatingChatButton />
-                    {/* <FloatingAIChatButton /> */}
+                    <FloatingAIChatButton />
                   </WebSocketProvider>
                 </SessionProviderWrapper>
               </TripFilterProvider>

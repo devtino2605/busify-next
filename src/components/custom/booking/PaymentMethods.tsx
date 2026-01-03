@@ -138,6 +138,19 @@ export default function PaymentMethods({
               <span className="text-sm font-medium">Vietcombank</span>
             </Label>
           </div>
+
+          <div className="flex items-center space-x-2 p-3 border rounded-lg hover:bg-accent bg-yellow-50">
+            <RadioGroupItem value="simulation" id="simulation" />
+            <Label
+              htmlFor="simulation"
+              className="flex items-center gap-2 cursor-pointer"
+            >
+              <div className="w-6 h-6 rounded flex items-center justify-center bg-yellow-200">
+                <span className="text-xs">🧪</span>
+              </div>
+              <span className="text-sm font-medium">Simulation (Test)</span>
+            </Label>
+          </div>
         </div>
       </RadioGroup>
     </div>

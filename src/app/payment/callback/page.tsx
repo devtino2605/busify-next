@@ -37,8 +37,6 @@ export default function PaymentCallback() {
           }
         );
 
-        console.log("Fetch response status:", response.status);
-
         if (!response.ok) {
           const errorText = await response.text();
           console.error("Payment callback verification failed:", errorText);

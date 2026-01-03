@@ -2,6 +2,7 @@ import { FilterLocationType } from "@/components/custom/search_filter_sidebar";
 import api, { ApiFnParams } from "./axios-instance";
 import ResponseError from "./response_error";
 export interface Location {
+  id: number;
   address: string;
   city: string;
   latitude: number;

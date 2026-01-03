@@ -16,7 +16,7 @@ import { useTranslations } from "next-intl";
 import { ArrowUpDown } from "lucide-react";
 
 const sortSchema = z.object({
-  sortBy: z.enum(["departureTime", "price"]),
+  sortBy: z.enum(["recommended", "departureTime", "price"]),
   sortDirection: z.enum(["ASC", "DESC"]),
 });
 
@@ -29,7 +29,7 @@ export default function TripSortControls() {
   const form = useForm<SortFormValues>({
     resolver: zodResolver(sortSchema),
     defaultValues: {
-      sortBy: query?.sortBy ?? "departureTime",
+      sortBy: query?.sortBy ?? "recommended",
       sortDirection: query?.sortDirection ?? "ASC",
     },
   });
@@ -77,6 +77,9 @@ export default function TripSortControls() {
                     </SelectTrigger>
                   </FormControl>
                   <SelectContent>
+                    <SelectItem value="recommended">
+                      {t("recommended")}
+                    </SelectItem>
                     <SelectItem value="departureTime">
                       {t("departureTime")}
                     </SelectItem>

@@ -35,6 +35,10 @@ const Marker = dynamic(
 const Popup = dynamic(() => import("react-leaflet").then((mod) => mod.Popup), {
   ssr: false,
 });
+const Polyline = dynamic(
+  () => import("react-leaflet").then((mod) => mod.Polyline),
+  { ssr: false }
+);
 
 // Định nghĩa interface rõ ràng
 
@@ -87,37 +91,49 @@ const RoutingMachine = ({
       L.latLng(endLocation.latitude, endLocation.longitude),
     ];
 
-    const routingControl = L.Routing.control({
-      waypoints,
-      routeWhileDragging: false,
-      show: false,
-      lineOptions: {
-        styles: [{ color: "#10B981", weight: 4, opacity: 0.8 }],
-        extendToWaypoints: true,
-        missingRouteTolerance: 0,
-      },
-      router: L.Routing.osrmv1({
-        serviceUrl: "https://router.project-osrm.org/route/v1",
-        profile: "driving",
-        // Note: OSRM không hỗ trợ giới hạn routing theo quốc gia trực tiếp
-        // Để đảm bảo routing chỉ trong Việt Nam, có thể:
-        // 1. Sử dụng OSRM server riêng cho Việt Nam
-        // 2. Thêm validation để kiểm tra tất cả waypoints trong bounds VN
-        // 3. Chuyển sang Google Maps API với region='VN'
-      }),
-    }).addTo(map);
+    let routingControl: L.Routing.Control | null = null;
 
-    // Điều chỉnh khung nhìn - giới hạn trong bounds Việt Nam
-    const bounds = L.latLngBounds(waypoints);
-    // Đảm bảo bounds không vượt ra ngoài Việt Nam
-    const constrainedBounds = bounds.intersects(VIETNAM_BOUNDS)
-      ? bounds
-      : VIETNAM_BOUNDS; // Nếu waypoints nằm ngoài VN, hiển thị toàn bộ VN
-    map.fitBounds(constrainedBounds, { padding: [50, 50] });
+    try {
+      routingControl = L.Routing.control({
+        waypoints,
+        routeWhileDragging: false,
+        show: false,
+        addWaypoints: false,
+        lineOptions: {
+          styles: [{ color: "#10B981", weight: 4, opacity: 0.8 }],
+          extendToWaypoints: true,
+          missingRouteTolerance: 0,
+        },
+        router: L.Routing.osrmv1({
+          serviceUrl: "https://router.project-osrm.org/route/v1",
+          profile: "driving",
+          timeout: 5000, // 5 second timeout
+        }),
+      }).addTo(map);
 
-    // Giới hạn zoom và pan trong khu vực Việt Nam
-    map.setMaxBounds(VIETNAM_BOUNDS);
-    map.setMinZoom(6); // Zoom tối thiểu để thấy toàn bộ Việt Nam
+      // Handle routing events
+      routingControl.on("routingerror", (e) => {
+        console.warn(
+          "⚠️ OSRM routing failed, using fallback polyline:",
+          e.error
+        );
+        // Don't throw error, just use fallback polyline
+      });
+
+      // Điều chỉnh khung nhìn - giới hạn trong bounds Việt Nam
+      const bounds = L.latLngBounds(waypoints);
+      // Đảm bảo bounds không vượt ra ngoài Việt Nam
+      const constrainedBounds = bounds.intersects(VIETNAM_BOUNDS)
+        ? bounds
+        : VIETNAM_BOUNDS; // Nếu waypoints nằm ngoài VN, hiển thị toàn bộ VN
+      map.fitBounds(constrainedBounds, { padding: [50, 50] });
+
+      // Giới hạn zoom và pan trong khu vực Việt Nam
+      map.setMaxBounds(VIETNAM_BOUNDS);
+      map.setMinZoom(6); // Zoom tối thiểu để thấy toàn bộ Việt Nam
+    } catch (error) {
+      console.warn("⚠️ Error initializing routing, using fallback:", error);
+    }
 
     // Cleanup function: Xóa control khi component unmount
     return () => {
@@ -224,6 +240,26 @@ export default function RouteMap({
             </div>
           </Popup>
         </Marker>
+
+        {/* Fallback Polyline - hiển thị đường thẳng nếu OSRM timeout */}
+        <Polyline
+          positions={[
+            [startLocation.latitude, startLocation.longitude] as [
+              number,
+              number
+            ],
+            ...routeStops.map(
+              (stop) => [stop.latitude, stop.longitude] as [number, number]
+            ),
+            [endLocation.latitude, endLocation.longitude] as [number, number],
+          ]}
+          pathOptions={{
+            color: "#10B981",
+            weight: 3,
+            opacity: 0.5,
+            dashArray: "5, 10",
+          }}
+        />
 
         {/* Ghi chú: Component Routing được gọi bên trong MapContainer */}
         <RoutingMachine

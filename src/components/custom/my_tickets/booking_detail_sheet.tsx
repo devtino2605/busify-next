@@ -386,6 +386,27 @@ export function BookingDetailSheet({
                     <span className="text-sm">{booking.bus.license_plate}</span>
                   </div>
                 </div>
+
+                {booking.driver_name && (
+                  <div className="flex items-center justify-between p-3 bg-accent rounded-lg">
+                    <div className="flex items-center gap-2">
+                      <User className="w-4 h-4 text-gray-400" />
+                      <span className="text-sm font-medium">
+                        {t("MyTickets.driverName")}:
+                      </span>
+                      <span className="text-sm">{booking.driver_name}</span>
+                    </div>
+                    {booking.driver_phone && (
+                      <div className="flex items-center gap-2">
+                        <Phone className="w-4 h-4 text-gray-400" />
+                        <span className="text-sm font-medium">
+                          {t("MyTickets.driverPhone")}:
+                        </span>
+                        <span className="text-sm">{booking.driver_phone}</span>
+                      </div>
+                    )}
+                  </div>
+                )}
               </div>
             </CardContent>
           </Card>

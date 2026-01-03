@@ -88,9 +88,9 @@ const ProfilePage = async () => {
   }
 
   return (
-    <div className="container mx-auto p-6 max-w-4xl mb-10">
-      <div className="mb-8">
-        <h1 className="text-3xl font-bold">
+    <div className="w-full px-3 sm:px-4 md:px-6 py-4 sm:py-6 mb-6 sm:mb-10">
+      <div className="mb-6 sm:mb-8">
+        <h1 className="text-2xl sm:text-3xl font-bold">
           <LocaleText name="UserDashboard" string="profile" />
         </h1>
         <p className="mt-2">
@@ -98,11 +98,11 @@ const ProfilePage = async () => {
         </p>
       </div>
 
-      <Card className="mb-6">
-        <CardHeader className="flex flex-col lg:flex-row items-center justify-between space-y-0 pb-6">
-          <div className="flex items-center space-x-4">
-            <Avatar className="h-20 w-20">
-              <AvatarFallback className="bg-primary/50 text-primary text-xl">
+      <Card className="mb-4 sm:mb-6">
+        <CardHeader className="flex flex-col sm:flex-row items-center justify-between gap-4 pb-4 sm:pb-6">
+          <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-4 text-center sm:text-left">
+            <Avatar className="h-16 w-16 sm:h-20 sm:w-20">
+              <AvatarFallback className="bg-primary/50 text-primary text-lg sm:text-xl">
                 {userProfile?.fullName
                   ?.split(" ")
                   .map((n) => n[0])
@@ -110,10 +110,10 @@ const ProfilePage = async () => {
               </AvatarFallback>
             </Avatar>
             <div>
-              <CardTitle className="text-2xl">
+              <CardTitle className="text-xl sm:text-2xl">
                 {userProfile?.fullName}
               </CardTitle>
-              <CardDescription className="text-lg">
+              <CardDescription className="text-sm sm:text-lg">
                 {userProfile?.email}
               </CardDescription>
             </div>
@@ -125,7 +125,7 @@ const ProfilePage = async () => {
         </CardFooter>
       </Card>
 
-      <div className="grid md:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center">
@@ -194,9 +194,9 @@ const ProfilePage = async () => {
             <LocaleText name="UserPage" string="accountStatistics" />
           </CardTitle>
         </CardHeader>
-        <CardContent>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div className="text-center p-4 bg-green-50 rounded-lg">
+        <CardContent className="px-3 sm:px-6">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
+            <div className="text-center p-3 sm:p-4 bg-green-50 rounded-lg">
               <p className="text-2xl font-bold text-green-600">0</p>
               <p className="text-sm text-gray-600">
                 <LocaleText name="UserPage" string="totalBookings" />

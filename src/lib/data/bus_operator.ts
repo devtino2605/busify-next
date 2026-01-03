@@ -67,7 +67,6 @@ export async function getBusOperatorById(
   } catch (e) {
     const error = e as AxiosError;
     console.error("Error fetching bus operator by ID:", error);
-    console.log("Response data:", error.response);
     return null;
   }
 }

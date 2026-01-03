@@ -286,7 +286,7 @@ export function ChatWindow({ onClose, onNewMessage }: ChatWindowProps) {
 
   if (!session) {
     return (
-      <div className="fixed bottom-24 right-6 w-80 h-96 bg-white rounded-lg shadow-xl flex flex-col border border-gray-200 z-50 items-center justify-center p-4 text-center">
+      <div className="fixed inset-4 sm:inset-auto sm:bottom-24 sm:right-6 sm:w-80 sm:h-96 bg-white rounded-lg shadow-xl flex flex-col border border-gray-200 z-50 items-center justify-center p-4 text-center">
         <h3 className="font-semibold mb-2">Trò chuyện với Busify</h3>
         <p className="text-sm text-gray-600 mb-4">
           Vui lòng đăng nhập để bắt đầu trò chuyện với nhân viên hỗ trợ.
@@ -299,7 +299,7 @@ export function ChatWindow({ onClose, onNewMessage }: ChatWindowProps) {
   }
 
   return (
-    <div className="fixed bottom-24 right-6 w-80 h-96 bg-white rounded-lg shadow-xl flex flex-col border border-gray-200 z-50">
+    <div className="fixed inset-4 sm:inset-auto sm:bottom-24 sm:right-6 sm:w-80 sm:h-96 bg-white rounded-lg shadow-xl flex flex-col border border-gray-200 z-50">
       {/* Header */}
       <div className="p-3 border-b bg-green-600 text-white rounded-t-lg flex items-center justify-between">
         <h3 className="font-semibold">Trò chuyện với Busify</h3>
