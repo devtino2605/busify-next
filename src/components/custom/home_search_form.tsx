@@ -57,7 +57,6 @@ const HomeSearchForm = ({
       availableSeats: allValues.availableSeats ?? 1,
       timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
     });
-    console.log("Form Data:", allValues);
     navigate.push("/trips");
   };
 
@@ -71,7 +70,7 @@ const HomeSearchForm = ({
           control={form.control}
           name="startCity"
           render={({ field }) => (
-            <FormItem className="relative group">
+            <FormItem className="relative group w-full lg:w-64">
               <FormLabel className="text-sm font-semibold text-foreground">
                 {t("Home.from")}
               </FormLabel>
@@ -87,7 +86,7 @@ const HomeSearchForm = ({
                       field.onChange(value);
                       form.setValue("endCity", undefined);
                     }}
-                    placeholder={t("Home.from")}
+                    placeholder={t("Home.selectDeparture")}
                     searchPlaceholder={t("Home.searchLocations")}
                     emptyMessage={t("Home.noLocationsFound")}
                   />
@@ -101,7 +100,7 @@ const HomeSearchForm = ({
           control={form.control}
           name="endCity"
           render={({ field }) => (
-            <FormItem className="relative group">
+            <FormItem className="relative group w-full lg:w-64">
               <FormLabel className="text-sm font-semibold text-foreground">
                 {t("Home.to")}
               </FormLabel>
@@ -114,7 +113,7 @@ const HomeSearchForm = ({
                     }))}
                     value={field.value}
                     onValueChange={(value) => field.onChange(value)}
-                    placeholder={t("Home.to")}
+                    placeholder={t("Home.selectDestination")}
                     searchPlaceholder={t("Home.searchLocations")}
                     emptyMessage={t("Home.noLocationsFound")}
                     disabled={!selectedStartCity}
@@ -129,7 +128,7 @@ const HomeSearchForm = ({
           name="departureDate"
           control={form.control}
           render={({ field }) => (
-            <FormItem className="relative group">
+            <FormItem className="relative group w-full lg:w-64">
               <Calendar28
                 picker={{
                   placeholder: t("Home.departDate"),

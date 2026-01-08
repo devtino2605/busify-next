@@ -1,46 +1,48 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { AlertCircle, ArrowLeft, RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import Link from "next/link";
 
 export default function ErrorPage() {
+  const t = useTranslations("Error");
   const searchParams = useSearchParams();
-  const message = searchParams.get("message") || "Đã xảy ra lỗi không mong muốn";
+  const message = searchParams.get("message") || t("unexpectedError");
 
   const getErrorMessage = (errorType: string) => {
     switch (errorType) {
       case "Payment failed":
         return {
-          title: "Thanh toán thất bại",
-          description: "Giao dịch của bạn không thể hoàn tất. Vui lòng thử lại.",
-          icon: "payment"
+          title: t("paymentFailed"),
+          description: t("paymentFailedDesc"),
+          icon: "payment",
         };
       case "Payment verification failed":
         return {
-          title: "Xác thực thanh toán thất bại", 
-          description: "Không thể xác thực kết quả thanh toán. Vui lòng liên hệ hỗ trợ.",
-          icon: "verification"
+          title: t("verificationFailed"),
+          description: t("verificationFailedDesc"),
+          icon: "verification",
         };
       case "Invalid payment callback":
         return {
-          title: "Thông tin thanh toán không hợp lệ",
-          description: "Dữ liệu trả về từ cổng thanh toán không đúng định dạng.",
-          icon: "invalid"
+          title: t("invalidPayment"),
+          description: t("invalidPaymentDesc"),
+          icon: "invalid",
         };
       case "Missing payment information":
         return {
-          title: "Thiếu thông tin thanh toán",
-          description: "Không tìm thấy thông tin giao dịch. Vui lòng thử lại.",
-          icon: "missing"
+          title: t("missingPayment"),
+          description: t("missingPaymentDesc"),
+          icon: "missing",
         };
       default:
         return {
-          title: "Có lỗi xảy ra",
+          title: t("generalError"),
           description: message,
-          icon: "general"
+          icon: "general",
         };
     }
   };
@@ -58,47 +60,49 @@ export default function ErrorPage() {
             {errorInfo.title}
           </CardTitle>
         </CardHeader>
-        
+
         <CardContent className="text-center space-y-6">
           <p className="text-red-700 text-sm leading-relaxed">
             {errorInfo.description}
           </p>
-          
+
           {message === "Payment failed" && (
             <div className="bg-red-100 border border-red-200 rounded-lg p-4 text-left">
-              <p className="text-red-800 text-sm font-medium mb-2">Có thể do:</p>
+              <p className="text-red-800 text-sm font-medium mb-2">
+                {t("possibleReasons")}
+              </p>
               <ul className="text-red-700 text-sm space-y-1 list-disc list-inside">
-                <li>Tài khoản không đủ số dư</li>
-                <li>Thông tin thẻ không chính xác</li>
-                <li>Ngân hàng từ chối giao dịch</li>
-                <li>Phiên giao dịch đã hết hạn</li>
+                <li>{t("insufficientBalance")}</li>
+                <li>{t("incorrectCardInfo")}</li>
+                <li>{t("bankRejected")}</li>
+                <li>{t("sessionExpired")}</li>
               </ul>
             </div>
           )}
 
           <div className="flex flex-col sm:flex-row gap-3">
             <Link href="/trips" className="flex-1">
-              <Button 
-                variant="outline" 
+              <Button
+                variant="outline"
                 className="w-full border-red-300 text-red-700 hover:bg-red-100"
               >
                 <ArrowLeft className="w-4 h-4 mr-2" />
-                Về trang chủ
+                {t("backToHome")}
               </Button>
             </Link>
-            
-            <Button 
-              onClick={() => window.history.back()} 
+
+            <Button
+              onClick={() => window.history.back()}
               className="flex-1 bg-red-600 hover:bg-red-700 text-white"
             >
               <RefreshCw className="w-4 h-4 mr-2" />
-              Thử lại
+              {t("retry")}
             </Button>
           </div>
 
           <div className="mt-6 pt-4 border-t border-red-200">
             <p className="text-red-600 text-xs">
-              Cần hỗ trợ? Liên hệ:{" "}
+              {t("needSupport")}{" "}
               <span className="font-semibold">1900 1234</span>
             </p>
           </div>

@@ -42,7 +42,42 @@
     "hours": "hours",
     "minutes": "minutes",
     "processing": "Processing...",
-    "tripTimeline": "Trip Time Line"
+    "tripTimeline": "Trip Time Line",
+    "login": "Login",
+    "loginRequired": "Please login to continue",
+    "understood": "Got it",
+    "you": "You",
+    "newConversation": "New conversation",
+    "minimize": "Minimize",
+    "expand": "Expand"
+  },
+  "Chat": {
+    "aiAssistant": "AI Assistant",
+    "aiBot": "AI Bot",
+    "aiInitializing": "Initializing AI assistant...",
+    "aiThinking": "Thinking...",
+    "aiPlaceholder": "Ask AI about your trip...",
+    "loginToChat": "Please login to chat with support staff.",
+    "transferToHuman": "Transferring to support agent: {reason}",
+    "sendError": "Failed to send message. Please try again.",
+    "initError": "Failed to initialize AI conversation",
+    "loadHistoryError": "Failed to load message history.",
+    "connectionError": "Chat connection error. Please try again.",
+    "notConnected": "Not connected to chat server",
+    "serverConnectError": "Cannot connect to chat server.",
+    "retrying": "Not connected to chat server. Retrying...",
+    "roomCreateError": "Failed to create chat room. Please try again.",
+    "chatWithBusify": "Chat with Busify",
+    "userJoined": "{user} joined the chat room.",
+    "userLeft": "{user} left the chat room.",
+    "newMessage": "New message from {sender}: {preview}",
+    "inputPlaceholder": "Type a message..."
+  },
+  "Map": {
+    "pickup": "Pickup point",
+    "dropoff": "Drop-off point",
+    "stopPoint": "Stop {number}",
+    "stopLabel": "Stop"
   },
   "Home": {
     "title": "Find and Book Bus Tickets",
@@ -56,6 +91,8 @@
     "searchBuses": "Search Buses",
     "searchLocations": "Search locations...",
     "noLocationsFound": "No locations found.",
+    "selectDeparture": "Select departure city",
+    "selectDestination": "Select destination city",
     "popularDestinations": "Popular Destinations",
     "featuredRoutes": "Featured Routes",
     "slogan": "Your Journey, Our Commitment",
@@ -133,6 +170,157 @@
       "instantBooking": "Instant Booking",
       "multiplePayments": "Multiple Payments",
       "customerSupport": "Customer Support"
+    },
+    "About": {
+      "hero": {
+        "slide1": {
+          "title": "Connecting people,",
+          "highlight": "one journey at a time",
+          "subtitle": "The story of how we're revolutionizing bus travel in Southeast Asia"
+        },
+        "slide2": {
+          "title": "Making travel",
+          "highlight": "simple, safe & affordable",
+          "subtitle": "Millions of journeys made easier every year"
+        },
+        "slide3": {
+          "title": "Building bridges",
+          "highlight": "between passengers and operators",
+          "subtitle": "Creating opportunities for both travelers and bus operators"
+        },
+        "bookNow": "Book Now"
+      },
+      "story": {
+        "title": "Our Story",
+        "p1": "Busify was founded with a simple vision: to make bus travel as easy and reliable as booking a taxi. We recognized that millions of people rely on buses for their daily commuting needs, yet the booking process was often complicated and unreliable.",
+        "p2": "What started as a small project in Hanoi has grown into a platform serving hundreds of thousands of passengers across Vietnam. Our mission remains the same: connect passengers with reliable bus services while empowering bus operators with modern technology.",
+        "p3": "Today, Busify is proud to be the leading bus booking platform, trusted by both passengers and operators for our reliability, transparency, and commitment to innovation."
+      },
+      "firstPassengers": {
+        "title": "Our First Passengers",
+        "p1": "We'll never forget our first passengers who put their trust in our platform. Their feedback shaped how we built Busify - with a focus on simplicity, transparency, and reliability.",
+        "p2": "Their early success stories fueled our growth and inspired us to keep improving. Every feature we add, every partner we work with, is aimed at making the travel experience better.",
+        "p3": "Today, our passenger community has grown to hundreds of thousands, but we maintain the same commitment to service and satisfaction that we promised our first users."
+      },
+      "impact": {
+        "title": "Our Impact",
+        "stat1": {
+          "value": "500K+",
+          "label": "Passengers",
+          "subLabel": "Served",
+          "desc": "Over half a million passengers have trusted us with their journeys"
+        },
+        "stat2": {
+          "value": "200+",
+          "label": "Bus Operators",
+          "subLabel": "Nationwide",
+          "desc": "Partnering with top bus operators across Vietnam"
+        },
+        "stat3": {
+          "value": "50+",
+          "label": "Cities",
+          "subLabel": "Connected",
+          "desc": "Linking major and minor cities across the country"
+        }
+      },
+      "values": {
+        "title": "Our Values",
+        "items": {
+          "transparency": {
+            "title": "Transparency",
+            "desc": "Clear pricing, no hidden fees, transparent policies"
+          },
+          "safety": {
+            "title": "Safety",
+            "desc": "We partner only with licensed and reputable operators"
+          },
+          "community": {
+            "title": "Community",
+            "desc": "Building strong relationships with passengers and partners"
+          },
+          "improvement": {
+            "title": "Continuous Improvement",
+            "desc": "Always evolving based on feedback and new technology"
+          },
+          "sustainability": {
+            "title": "Sustainability",
+            "desc": "Promoting public transportation for a greener future"
+          },
+          "service": {
+            "title": "Excellent Service",
+            "desc": "24/7 support and seamless user experience"
+          }
+        }
+      },
+      "future": {
+        "title": "Our Future",
+        "subtitle": "We're just getting started. Here's what's next:",
+        "items": {
+          "expansion": {
+            "title": "Regional Expansion",
+            "desc": "Expanding to other Southeast Asian countries in the next 2 years"
+          },
+          "features": {
+            "title": "Smart Features",
+            "desc": "AI for route recommendations, price predictions, and personalized experiences"
+          },
+          "community": {
+            "title": "Community Programs",
+            "desc": "Launching initiatives to support local communities and sustainable tourism"
+          }
+        }
+      },
+      "cta": {
+        "title": "Join Us On The Journey",
+        "desc": "Whether you're a passenger or a bus operator, we're here to make your travel better.",
+        "bookTrip": "Book A Trip",
+        "joinOperator": "Become A Partner"
+      }
+    },
+    "MyCargo": {
+      "title": "My Cargo Management",
+      "subtitle": "Track and manage all your cargo shipments",
+      "loginRequired": "Please login to view your cargo list",
+      "login": "Login",
+      "loading": "Loading cargo list...",
+      "pagination": {
+        "prev": "Previous",
+        "next": "Next",
+        "showing": "Showing {start} - {end} of {total} orders"
+      },
+      "stats": {
+        "total": "Total",
+        "inTransit": "In Transit",
+        "delivered": "Delivered",
+        "pending": "Pending"
+      },
+      "status": {
+        "PENDING": "Pending Confirmation",
+        "CONFIRMED": "Confirmed",
+        "PICKED_UP": "Picked Up",
+        "IN_TRANSIT": "In Transit",
+        "DELIVERED": "Delivered",
+        "CANCELLED": "Cancelled",
+        "REJECTED": "Rejected"
+      },
+      "empty": {
+        "title": "No cargo found",
+        "description": "You haven't booked any cargo shipments yet",
+        "desc": "You haven't booked any cargo shipments yet"
+      },
+      "labels": {
+        "type": "Cargo Type",
+        "weight": "Weight",
+        "status": "Status",
+        "totalAmount": "Total Amount"
+      },
+      "tabs": {
+        "all": "All",
+        "inTransit": "In Transit",
+        "delivered": "Delivered",
+        "pending": "Pending",
+        "cancelled": "Cancelled"
+      }
     }
   },
   "Auth": {
@@ -246,6 +434,11 @@
       "missingPaymentLink": "Missing payment link from payments API.",
       "seatConflict409": "Seat is already booked or your information is invalid. Please choose another seat or verify your details."
     },
+    "incompleteInfo": "Booking information is incomplete. Please check again.",
+    "tripNotFound": "Trip does not exist.",
+    "apiError": "API error",
+    "invalidDepartureTime": "Invalid departure time from API.",
+    "invalidArrivalTime": "Invalid arrival time from API.",
     "paymentSummary": "Payment Summary",
     "ticketPrice": "Ticket Price",
     "seats": "Seats",
@@ -346,7 +539,6 @@
   "UserDashboard": {
     "profile": "Profile",
     "tickets": "Tickets",
-    "redeem": "Redeem",
     "promotions": "Promotions",
     "cargo": "My Cargo",
     "upcomingTrips": "Upcoming Trips",
@@ -354,7 +546,9 @@
     "canceledTrips": "Canceled Trips",
     "noUpcomingTrips": "You don't have any upcoming trips",
     "noPastTrips": "You don't have any past trips",
-    "noCanceledTrips": "You don't have any canceled trips"
+    "noCanceledTrips": "You don't have any canceled trips",
+    "reduce": "Reduce",
+    "redeem": "Redeem"
   },
   "Payment": {
     "momo": "MoMo",
@@ -407,7 +601,25 @@
     "forbidden": "Forbidden",
     "noPermission": "You do not have permission to access this page.",
     "accessDenied": "Access Denied",
-    "unexpected": "An unexpected error has occurred."
+    "unexpected": "An unexpected error has occurred.",
+    "unexpectedError": "An unexpected error occurred",
+    "paymentFailed": "Payment Failed",
+    "paymentFailedDesc": "Your transaction could not be completed. Please try again.",
+    "verificationFailed": "Payment Verification Failed",
+    "verificationFailedDesc": "Unable to verify payment result. Please contact support.",
+    "invalidPayment": "Invalid Payment Information",
+    "invalidPaymentDesc": "Data returned from payment gateway is invalid.",
+    "missingPayment": "Missing Payment Information",
+    "missingPaymentDesc": "Transaction information not found. Please try again.",
+    "generalError": "An Error Occurred",
+    "possibleReasons": "Possible reasons:",
+    "insufficientBalance": "Insufficient account balance",
+    "incorrectCardInfo": "Incorrect card information",
+    "bankRejected": "Bank rejected the transaction",
+    "sessionExpired": "Transaction session expired",
+    "backToHome": "Back to Home",
+    "retry": "Try Again",
+    "needSupport": "Need support? Contact:"
   },
   "Policies": {
     "policyDesc1": "Flexible cancellation policiy",
@@ -682,7 +894,38 @@
     "doneLabel": "Done",
     "codeLabel": "Code",
     "noActivePromotions": "You don't have any active promotions.",
-    "gotoCampaign": "Go to campaign {number}"
+    "gotoCampaign": "Go to campaign {number}",
+    "loadError": "Unable to load promotion data",
+    "hotPromotion": "Hot Promotion",
+    "bookNow": "Book Now",
+    "learnMore": "Learn More"
+  },
+  "ResetPassword": {
+    "title": "Reset Password",
+    "newPassword": "New Password",
+    "newPasswordPlaceholder": "Enter new password",
+    "confirmPassword": "Confirm Password",
+    "confirmPasswordPlaceholder": "Confirm password",
+    "passwordMismatch": "Passwords do not match.",
+    "passwordNotStrong": "Password is not strong enough.",
+    "passwordStrong": "Password is strong",
+    "passwordMatch": "Passwords match",
+    "needRequirements": "Need:",
+    "req6chars": "6+ characters",
+    "reqUppercase": "uppercase",
+    "reqLowercase": "lowercase",
+    "reqNumber": "number",
+    "reqSpecial": "special character",
+    "linkExpired": "Reset password link is invalid or expired.",
+    "successRedirecting": "Password reset successful! Redirecting...",
+    "resetFailed": "Unable to reset password.",
+    "resetError": "An error occurred while resetting password.",
+    "processing": "Processing...",
+    "resetButton": "Reset Password",
+    "success": "Success!",
+    "failed": "Failed",
+    "redirectIn": "Redirecting in {seconds} seconds...",
+    "backToLogin": "Back to Login"
   },
   "Blog": {
     "search": {
@@ -747,6 +990,9 @@
     "breadcrumb": "My Tickets",
     "pageTitle": "My Tickets",
     "pageSubtitle": "Manage and track all your booked tickets",
+    "loading": "Loading...",
+    "sortNewest": "Newest",
+    "sortOldest": "Oldest",
     "tabs": {
       "upcoming": "Upcoming",
       "completed": "Completed",
@@ -855,7 +1101,8 @@
     "loading": "Loading booking information...",
     "fetchError": "Unable to fetch payment details",
     "notFound": "Transaction does not exist or has not been paid!",
-    "successTitle": "Booking Successful!",
+    "successTitle": "Booking Successful",
+    "successCargoTitle": "Cargo Booking Successful",
     "processingTitle": "Booking is being processed!",
     "successDesc": "Check your email {email}, a confirmation SMS has been sent to {phone}.",
     "successCargoDesc": "Your cargo order is being processed... Please wait for confirmation.",
@@ -877,6 +1124,7 @@
     "customerInfoTitle": "Customer Information",
     "viewHistory": "View booking history",
     "checkAgain": "Check again",
+    "continueBooking": "Continue booking",
     "supportText": "Need help? Contact hotline: {phone} or email: {email}"
   },
   "Filter": {
@@ -925,6 +1173,152 @@
   "Cargo": {
     "title": "Cargo Delivery Service",
     "subtitle": "Send packages across Vietnam with our reliable bus network",
+    "Booking": {
+      "title": "Cargo Booking",
+      "backToTrip": "Back to Trip",
+      "back": "Back",
+      "route": "Route",
+      "date": "Date",
+      "loading": "Loading...",
+      "routeInfo": "Route Information",
+      "loadingTrip": "Loading trip information...",
+      "pickupPoint": "Pickup Point",
+      "selectPickup": "Select pickup point",
+      "dropoffPoint": "Dropoff Point",
+      "selectDropoff": "Select dropoff point",
+      "senderInfo": "Sender Information",
+      "name": "Full Name",
+      "phone": "Phone Number",
+      "emailOptional": "Email (Optional)",
+      "address": "Address",
+      "receiverInfo": "Receiver Information",
+      "packageInfo": "Package Information",
+      "remainingCapacity": "Remaining Capacity",
+      "remainingCapacityLabel": "Remaining capacity of this trip",
+      "checkingCapacity": "Checking capacity...",
+      "weight": "Weight (kg)",
+      "cargoType": "Cargo Type",
+      "dimensions": "Dimensions (LxWxH cm)",
+      "declaredValue": "Declared Value (VND)",
+      "description": "Package Description",
+      "chars": "characters",
+      "cargoImages": "Package Images",
+      "calculatePrice": "Calculate Price",
+      "calculating": "Calculating...",
+      "totalFee": "Total Fee",
+      "details": "Details",
+      "optionsAndPayment": "Options & Payment",
+      "pickupNotes": "Pickup Notes",
+      "dropoffNotes": "Dropoff Notes",
+      "specialInstructions": "Special Instructions",
+      "needsInsurance": "Need Insurance",
+      "paymentMethod": "Payment Method",
+      "selectPaymentMethod": "Select payment method",
+      "createOrder": "Create Order",
+      "creatingOrder": "Creating order...",
+      "cancel": "Cancel",
+      "cargoTypes": {
+        "document": "Document",
+        "package": "Regular Package",
+        "fragile": "Fragile",
+        "electronics": "Electronics",
+        "other": "Other"
+      },
+      "placeholders": {
+        "senderName": "John Doe",
+        "senderAddress": "123 Main Street, District 1",
+        "receiverName": "Jane Smith",
+        "receiverAddress": "456 Second Avenue, District 2",
+        "description": "Describe your package...",
+        "pickupNotes": "Call before arrival...",
+        "dropoffNotes": "Deliver in the afternoon...",
+        "specialInstructions": "Handle with care...",
+        "dimensions": "e.g., 30x20x10",
+        "declaredValue": "5000000"
+      },
+      "validation": {
+        "tripIdPositive": "Trip ID must be a positive number",
+        "pickupInvalid": "Invalid pickup location",
+        "dropoffInvalid": "Invalid dropoff location",
+        "weightMin": "Minimum weight is 0.1 kg",
+        "weightMax": "Maximum weight is 50 kg",
+        "declaredValueMin": "Declared value must be >= 0",
+        "senderNameMax": "Sender name cannot exceed 100 characters",
+        "senderPhoneInvalid": "Invalid phone number",
+        "senderEmailInvalid": "Invalid sender email",
+        "receiverNameRequired": "Receiver name is required",
+        "receiverNameMax": "Receiver name cannot exceed 100 characters",
+        "receiverPhoneRequired": "Receiver phone number is required",
+        "receiverPhoneInvalid": "Invalid receiver phone number",
+        "receiverEmailInvalid": "Invalid receiver email",
+        "cargoTypeInvalid": "Invalid cargo type",
+        "descriptionMax": "Description cannot exceed 500 characters",
+        "dimensionsFormat": "Dimensions must be in format LxWxH (e.g., 30x20x10)",
+        "pickupNotesMax": "Pickup notes cannot exceed 500 characters",
+        "dropoffNotesMax": "Dropoff notes cannot exceed 500 characters",
+        "specialInstructionsMax": "Special instructions cannot exceed 1000 characters",
+        "paymentMethodRequired": "Please select a payment method",
+        "weightExceedsCapacity": "Exceeds remaining capacity ({capacity}kg)"
+      },
+      "errors": {
+        "fetchProfile": "Failed to fetch user profile",
+        "unknownAddress": "Unknown address",
+        "unknownCity": "Unknown city",
+        "selectTripFirst": "Please select a trip first",
+        "calculateFailed": "Failed to calculate fee. Please try again.",
+        "calculateError": "An error occurred while calculating fee.",
+        "createFailed": "Failed to create order. Please try again.",
+        "createError": "An error occurred while creating the order. Please try again.",
+        "loginRequired": "Please login to continue with payment.",
+        "paymentFailed": "Failed to create payment link. Please try again.",
+        "paymentError": "An error occurred while creating payment. Please try again.",
+        "tripNotFound": "Trip information not found. Please go back to search.",
+        "selectLocations": "Please select pickup and dropoff locations.",
+        "selectPaymentMethod": "Please select a payment method.",
+        "weightExceedsCapacity": "Package weight ({weight}kg) exceeds remaining capacity ({capacity}kg). Please reduce weight or choose another trip.",
+        "selectPickupDropoff": "Please select pickup, dropoff locations and enter weight.",
+        "invalidData": "Invalid data. Please check again."
+      },
+      "warnings": {
+        "capacityExceeded": "Capacity exceeded",
+        "capacityLow": "Capacity almost full"
+      },
+      "hints": {
+        "weightLimit": "Minimum 0.1kg, maximum 50kg",
+        "insuranceFee": "For insurance fee calculation (1% of declared value)",
+        "uploadImages": "Upload package images to confirm initial condition (optional)",
+        "capacityWarning": "Capacity almost full. Please check package weight.",
+        "selectTripWarning": "Please select a trip with tripId to use cargo booking feature.",
+        "dimensionsFormat": "e.g., 30x20x10"
+      },
+      "payment": {
+        "creatingLink": "Creating payment link...",
+        "payNow": "Pay Now",
+        "linkReady": "Payment link is ready",
+        "payNowButton": "Pay Now"
+      },
+      "paymentMethods": {
+        "cash": "Cash",
+        "vnpay": "VNPAY",
+        "paypal": "PayPal",
+        "simulation": "Simulation (Test)"
+      },
+      "success": {
+        "created": "Order created successfully!",
+        "orderCode": "Order Code",
+        "receiver": "Receiver",
+        "weight": "Weight",
+        "shippingFee": "Shipping Fee",
+        "insuranceFee": "Insurance Fee",
+        "total": "Total",
+        "images": "Uploaded Images",
+        "imagesCount": "images",
+        "paymentPrompt": "Please complete payment to finalize your order.",
+        "payButton": "Pay",
+        "paymentLinkReady": "Payment link is ready. Click the button below to continue.",
+        "payNow": "Pay Now"
+      }
+    },
     "from": "From",
     "to": "To",
     "sender": "Sender",
@@ -977,6 +1371,73 @@
       "outForDelivery": "Out for Delivery",
       "delivered": "Delivered",
       "cancelled": "Cancelled"
+    },
+    "Details": {
+      "title": "Cargo Details",
+      "cargoCode": "Cargo Code",
+      "routeInfo": "Route Information",
+      "busOperator": "Bus Operator",
+      "pickupLocation": "Pickup Location",
+      "dropoffLocation": "Dropoff Location",
+      "departure": "Departure",
+      "busType": "Bus Type",
+      "licensePlate": "License Plate",
+      "bookingDate": "Booking Date",
+      "deliveredDate": "Delivered",
+      "sender": "Sender",
+      "receiver": "Receiver",
+      "cargoDetails": "Cargo Details",
+      "cargoType": "Cargo Type",
+      "weight": "Weight",
+      "cargoImages": "Cargo Images",
+      "clickToView": "Click image to view full size",
+      "imageAlt": "Cargo image",
+      "paymentInfo": "Payment Information",
+      "total": "Total",
+      "paymentHistory": "Payment History",
+      "success": "Success",
+      "paymentMethod": "Payment Method",
+      "paymentTime": "Payment Time",
+      "notPaid": "Not Paid",
+      "notPaidDesc": "Please complete payment to confirm your order",
+      "selectPaymentMethod": "Select Payment Method",
+      "paymentMethodLabel": "Payment Method:",
+      "processing": "Processing...",
+      "payButton": "Pay",
+      "cancelOrder": "Cancel Order",
+      "cancelling": "Cancelling...",
+      "confirmCancelTitle": "Confirm Order Cancellation",
+      "refundInfo": "You will receive {percent}% refund of the amount paid.",
+      "noRefundWarning": "Note: You will not receive a refund if you cancel the order.",
+      "cancelPolicy": "Cancellation Policy",
+      "cancelPolicy24h": "Cancel within 24h after booking: 100% refund",
+      "cancelPolicyBefore24h": "Cancel 24h+ before pickup: 70% refund",
+      "cancelPolicyWithin24h": "Cancel within 24h before pickup: No refund",
+      "cancelReason": "Cancellation Reason",
+      "cancelReasonRequired": "*",
+      "cancelReasonPlaceholder": "Please enter cancellation reason (10-500 characters)...",
+      "cancelReasonError": "Cancellation reason must be 10-500 characters",
+      "cancelReasonEmpty": "Cancellation reason cannot be empty",
+      "charCount": "{count}/500 characters",
+      "minChars": "Minimum 10 characters",
+      "close": "Close",
+      "confirmCancel": "Confirm Cancellation",
+      "cash": "Cash",
+      "simulationTest": "Simulation (Test)",
+      "alerts": {
+        "loginRequired": "Please login to continue payment.",
+        "paymentLinkError": "Cannot create payment link. Please try again.",
+        "paymentError": "An error occurred while creating payment. Please try again."
+      },
+      "toast": {
+        "paymentSuccess": "Payment successful! Order has been confirmed.",
+        "paymentCash": "Payment has been recorded. Please pay upon delivery.",
+        "loginToCancel": "Please login to cancel order.",
+        "cancelSuccess": "Order cancelled successfully!",
+        "cancelError": "Cannot cancel order. Please try again.",
+        "cancelFailed": "An error occurred while cancelling order.",
+        "invalidCancelReason": "Invalid cancellation reason"
+      }
     }
   },
   "specialOffers": "Special Offers"

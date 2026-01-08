@@ -26,7 +26,6 @@ export class TokenManager {
 
       // Nếu token không có exp claim, giả định nó còn hiệu lực
       if (!payload.exp) {
-        console.warn("Token không có thông tin hết hạn, giả định còn hiệu lực");
         return false;
       }
 
@@ -46,8 +45,6 @@ export class TokenManager {
     refreshToken: string
   ): Promise<string | null> {
     try {
-      console.log("Calling refresh token API...");
-
       const response = await fetch("/api/auth/refresh", {
         method: "POST",
         headers: {
@@ -59,17 +56,13 @@ export class TokenManager {
       });
 
       const data: RefreshTokenResponse = await response.json();
-      console.log("Refresh API response:", data);
 
       if (response.ok && data.code === 200 && data.result?.access_token) {
-        console.log("Token refreshed successfully via API");
         return data.result.access_token;
       }
 
-      console.error("Failed to refresh token:", data.error || data.message);
       throw new Error(data.error || data.message || "Failed to refresh token");
     } catch (error) {
-      console.error("Error refreshing token:", error);
       return null;
     }
   }
@@ -80,14 +73,12 @@ export class TokenManager {
   static async getValidAccessToken(): Promise<string | null> {
     // Nếu đang trong quá trình refresh, đợi kết quả
     if (this.isRefreshing && this.refreshPromise) {
-      console.log("Waiting for ongoing refresh...");
       return await this.refreshPromise;
     }
 
     const session = await getSession();
 
     if (!session?.user?.accessToken) {
-      console.log("No access token found in session");
       return null;
     }
 
@@ -96,11 +87,8 @@ export class TokenManager {
       return session.user.accessToken;
     }
 
-    console.log("Access token expired, need to refresh");
-
     // Nếu không có refresh token, logout
     if (!session.user.refreshToken) {
-      console.log("No refresh token available, logging out");
       await this.handleTokenExpired();
       return null;
     }
@@ -130,16 +118,13 @@ export class TokenManager {
       if (newAccessToken) {
         // Note: NextAuth sẽ tự động cập nhật session thông qua JWT callback
         // khi có request tiếp theo
-        console.log("Token refreshed successfully");
         return newAccessToken;
       }
 
       // Nếu refresh thất bại, logout
-      console.log("Token refresh failed, logging out");
       await this.handleTokenExpired();
       return null;
     } catch (error) {
-      console.error("Token refresh failed:", error);
       await this.handleTokenExpired();
       return null;
     }
@@ -152,7 +137,6 @@ export class TokenManager {
     const session = await getSession();
 
     if (!session?.user?.refreshToken) {
-      console.error("No refresh token available");
       return null;
     }
 
@@ -163,8 +147,6 @@ export class TokenManager {
    * Xử lý khi token hết hạn
    */
   static async handleTokenExpired(): Promise<void> {
-    console.log("Token expired, logging out...");
-
     // Chỉ redirect nếu đang ở client side
     if (typeof window !== "undefined") {
       await signOut({

@@ -36,13 +36,49 @@
     "warning": "Cảnh báo",
     "info": "Thông tin",
     "viewAll": "Xem Tất Cả",
-    "notice": "Notice",
+    "notice": "Thông báo",
     "bookingNotFound": "Không tìm thấy thông tin đặt vé.",
     "infoNotFound": "Không tìm thấy thông tin.",
     "hours": "giờ",
     "minutes": "phút",
     "processing": "Đang xử lý...",
-    "tripTimeline": "Lộ Trình Chuyến"
+    "tripTimeline": "Lộ Trình Chuyến",
+    "invalidArrivalTime": "Thời gian đến không hợp lệ",
+    "login": "Đăng nhập",
+    "loginRequired": "Vui lòng đăng nhập để tiếp tục",
+    "understood": "Đã hiểu",
+    "you": "Bạn",
+    "newConversation": "Cuộc trò chuyện mới",
+    "minimize": "Thu nhỏ",
+    "expand": "Mở rộng"
+  },
+  "Chat": {
+    "aiAssistant": "Trợ lý AI",
+    "aiBot": "AI Bot",
+    "aiInitializing": "Đang khởi tạo trợ lý AI...",
+    "aiThinking": "Đang suy nghĩ...",
+    "aiPlaceholder": "Hỏi AI về chuyến đi của bạn...",
+    "loginToChat": "Vui lòng đăng nhập để trò chuyện với trợ lý AI.",
+    "transferToHuman": "Đang chuyển sang nhân viên hỗ trợ: {reason}",
+    "sendError": "Không thể gửi tin nhắn. Vui lòng thử lại.",
+    "initError": "Không thể khởi tạo cuộc trò chuyện với AI",
+    "loadHistoryError": "Không thể tải lịch sử tin nhắn.",
+    "connectionError": "Lỗi kết nối chat. Vui lòng thử lại.",
+    "notConnected": "Chưa kết nối đến máy chủ chat",
+    "serverConnectError": "Không thể kết nối đến máy chủ chat.",
+    "retrying": "Chưa kết nối tới server chat. Đang thử lại...",
+    "roomCreateError": "Không thể tạo phòng chat. Vui lòng thử lại.",
+    "chatWithBusify": "Trò chuyện với Busify",
+    "userJoined": "{user} đã tham gia phòng chat.",
+    "userLeft": "{user} đã rời phòng chat.",
+    "newMessage": "Tin nhắn mới từ {sender}: {preview}",
+    "inputPlaceholder": "Nhập tin nhắn..."
+  },
+  "Map": {
+    "pickup": "Điểm đón",
+    "dropoff": "Điểm trả",
+    "stopPoint": "Điểm dừng {number}",
+    "stopLabel": "Điểm dừng"
   },
   "Home": {
     "title": "Tìm và Đặt Vé Xe",
@@ -56,6 +92,8 @@
     "searchBuses": "Tìm Xe",
     "searchLocations": "Tìm địa điểm...",
     "noLocationsFound": "Không tìm thấy địa điểm.",
+    "selectDeparture": "Chọn điểm đi",
+    "selectDestination": "Chọn điểm đến",
     "popularDestinations": "Điểm Đến Phổ Biến",
     "featuredRoutes": "Tuyến Đường Nổi Bật",
     "slogan": "Hành Trình Của Bạn, Cam Kết Của Chúng Tôi",
@@ -133,6 +171,155 @@
       "instantBooking": "Đặt Vé Ngay Lập Tức",
       "multiplePayments": "Nhiều Tùy Chọn Thanh Toán",
       "customerSupport": "Hỗ Trợ Khách Hàng"
+    },
+    "About": {
+      "hero": {
+        "slide1": {
+          "title": "Kết nối con người,",
+          "highlight": "từng hành trình một",
+          "subtitle": "Câu chuyện về cách chúng tôi đang cách mạng hóa du lịch bằng xe buýt tại Đông Nam Á"
+        },
+        "slide2": {
+          "title": "Làm cho du lịch",
+          "highlight": "đơn giản, an toàn & giá cả phải chăng",
+          "subtitle": "Hàng triệu hành trình được thực hiện dễ dàng hơn mỗi năm"
+        },
+        "slide3": {
+          "title": "Xây dựng cầu nối",
+          "highlight": "giữa hành khách và nhà xe",
+          "subtitle": "Tạo cơ hội cho cả hành khách và nhà điều hành xe buýt"
+        },
+        "bookNow": "Đặt ngay"
+      },
+      "story": {
+        "title": "Câu Chuyện Của Chúng Tôi",
+        "p1": "Busify được thành lập với tầm nhìn đơn giản: làm cho việc đi lại bằng xe buýt trở nên dễ dàng và đáng tin cậy như đặt một chiếc xe taxi. Chúng tôi nhận thấy rằng hàng triệu người dựa vào xe buýt cho nhu cầu đi lại hàng ngày của họ, nhưng quá trình đặt vé thường phức tạp và không đáng tin cậy.",
+        "p2": "Những gì bắt đầu như một dự án nhỏ ở Hà Nội đã phát triển thành một nền tảng phục vụ hàng trăm nghìn hành khách trên khắp Việt Nam. Sứ mệnh của chúng tôi vẫn giữ nguyên: kết nối hành khách với dịch vụ xe buýt đáng tin cậy trong khi trao quyền cho các nhà điều hành xe buýt với công nghệ hiện đại.",
+        "p3": "Hôm nay, Busify tự hào là nền tảng đặt vé xe buýt hàng đầu, được tin cậy bởi cả hành khách và nhà điều hành vì tính đáng tin cậy, minh bạch và cam kết đổi mới."
+      },
+      "firstPassengers": {
+        "title": "Hành Khách Đầu Tiên Của Chúng Tôi",
+        "p1": "Chúng tôi chưa bao giờ quên những hành khách đầu tiên đặt niềm tin vào nền tảng của chúng tôi. Phản hồi của họ đã hình thành cách chúng tôi xây dựng Busify - tập trung vào sự đơn giản, minh bạch và đáng tin cậy.",
+        "p2": "Các câu chuyện thành công ban đầu của họ đã thúc đẩy sự tăng trưởng của chúng tôi và truyền cảm hứng cho chúng tôi tiếp tục cải thiện. Mỗi tính năng chúng tôi thêm vào, mỗi đối tác chúng tôi hợp tác, đều nhằm làm cho trải nghiệm đi lại tốt hơn.",
+        "p3": "Ngày nay, cộng đồng hành khách của chúng tôi đã tăng lên hàng trăm nghìn người, nhưng chúng tôi vẫn duy trì cùng một cam kết với dịch vụ và sự hài lòng mà chúng tôi đã hứa với những người dùng đầu tiên."
+      },
+      "impact": {
+        "title": "Tác Động Của Chúng Tôi",
+        "stat1": {
+          "value": "500K+",
+          "label": "Hành Khách",
+          "subLabel": "Được phục vụ",
+          "desc": "Hơn nửa triệu hành khách đã đặt niềm tin vào chúng tôi cho hành trình của họ"
+        },
+        "stat2": {
+          "value": "200+",
+          "label": "Đối Tác Nhà Xe",
+          "subLabel": "Toàn Quốc",
+          "desc": "Hợp tác với các nhà điều hành xe buýt hàng đầu trên khắp Việt Nam"
+        },
+        "stat3": {
+          "value": "50+",
+          "label": "Thành Phố",
+          "subLabel": "Được Kết Nối",
+          "desc": "Liên kết các thành phố lớn và nhỏ trên khắp đất nước"
+        }
+      },
+      "values": {
+        "title": "Giá Trị Của Chúng Tôi",
+        "items": {
+          "transparency": {
+            "title": "Minh Bạch",
+            "desc": "Giá cả rõ ràng, không có phí ẩn, chính sách rõ ràng"
+          },
+          "safety": {
+            "title": "An Toàn",
+            "desc": "Chúng tôi hợp tác chỉ với các nhà điều hành được cấp phép và có uy tín"
+          },
+          "community": {
+            "title": "Cộng Đồng",
+            "desc": "Xây dựng mối quan hệ mạnh mẽ với hành khách và đối tác"
+          },
+          "improvement": {
+            "title": "Cải Tiến Liên Tục",
+            "desc": "Luôn phát triển dựa trên phản hồi và công nghệ mới"
+          },
+          "sustainability": {
+            "title": "Bền Vững",
+            "desc": "Thúc đẩy phương tiện giao thông công cộng cho một tương lai xanh hơn"
+          },
+          "service": {
+            "title": "Dịch Vụ Xuất Sắc",
+            "desc": "Hỗ trợ 24/7 và trải nghiệm người dùng liền mạch"
+          }
+        }
+      },
+      "future": {
+        "title": "Tương Lai Của Chúng Tôi",
+        "subtitle": "Chúng tôi chỉ mới bắt đầu. Dưới đây là những gì tiếp theo:",
+        "items": {
+          "expansion": {
+            "title": "Mở Rộng Khu Vực",
+            "desc": "Mở rộng sang các quốc gia Đông Nam Á khác trong 2 năm tới"
+          },
+          "features": {
+            "title": "Tính Năng Thông Minh",
+            "desc": "AI cho đề xuất tuyến đường, dự đoán giá vé và trải nghiệm cá nhân hóa"
+          },
+          "community": {
+            "title": "Chương Trình Cộng Đồng",
+            "desc": "Khởi động các sáng kiến để hỗ trợ cộng đồng địa phương và du lịch bền vững"
+          }
+        }
+      },
+      "cta": {
+        "title": "Tham Gia Hành Trình Cùng Chúng Tôi",
+        "desc": "Cho dù bạn là hành khách hay nhà điều hành xe buýt, chúng tôi ở đây để làm cho việc đi lại của bạn tốt hơn.",
+        "bookTrip": "Đặt Chuyến Đi",
+        "joinOperator": "Trở Thành Đối Tác"
+      }
+    },
+    "MyCargo": {
+      "title": "Quản Lý Hàng Hóa Của Tôi",
+      "subtitle": "Theo dõi và quản lý tất cả các đơn hàng ký gửi của bạn",
+      "loginRequired": "Vui lòng đăng nhập để xem danh sách hàng hóa",
+      "login": "Đăng nhập",
+      "loading": "Đang tải danh sách hàng hóa...",
+      "pagination": {
+        "prev": "Trang trước",
+        "next": "Trang sau",
+        "showing": "Hiển thị {start} - {end} trong tổng số {total} đơn hàng"
+      },
+      "stats": {
+        "total": "Tổng Đơn",
+        "inTransit": "Đang Vận Chuyển",
+        "delivered": "Đã Giao",
+        "pending": "Chờ Xử Lý"
+      },
+      "status": {
+        "PENDING": "Chờ Xử Lý",
+        "CONFIRMED": "Đã Xác Nhận",
+        "PICKED_UP": "Đã Lấy Hàng",
+        "IN_TRANSIT": "Đang Vận Chuyển",
+        "DELIVERED": "Đã Giao Hàng",
+        "CANCELLED": "Đã Hủy"
+      },
+      "empty": {
+        "title": "Chưa Có Đơn Hàng Nào",
+        "desc": "Bạn chưa có đơn hàng ký gửi nào. Hãy bắt đầu gửi hàng ngay!"
+      },
+      "labels": {
+        "type": "Loại Hàng",
+        "weight": "Khối Lượng",
+        "status": "Trạng Thái",
+        "totalAmount": "Tổng Tiền"
+      },
+      "tabs": {
+        "all": "Tất Cả",
+        "inTransit": "Đang Chuyển",
+        "delivered": "Đã Giao",
+        "pending": "Chờ Xử Lý",
+        "cancelled": "Đã Hủy"
+      }
     }
   },
   "Auth": {
@@ -246,6 +433,11 @@
       "missingPaymentLink": "Không nhận được link thanh toán từ API thanh toán.",
       "seatConflict409": "Ghế đã được đặt hoặc thông tin không hợp lệ. Vui lòng chọn ghế khác hoặc kiểm tra lại."
     },
+    "incompleteInfo": "Thông tin đặt vé không đầy đủ. Vui lòng kiểm tra lại.",
+    "tripNotFound": "Chuyến đi không tồn tại.",
+    "apiError": "Lỗi khi gọi API",
+    "invalidDepartureTime": "Thời gian khởi hành không hợp lệ từ API.",
+    "invalidArrivalTime": "Thời gian đến không hợp lệ từ API.",
     "paymentSummary": "Tổng Quan Thanh Toán",
     "ticketPrice": "Giá Vé",
     "seats": "Ghế",
@@ -346,7 +538,6 @@
   "UserDashboard": {
     "profile": "Hồ Sơ",
     "tickets": "Vé",
-    "redeem": "Đổi",
     "promotions": "Khuyến mãi",
     "cargo": "Hàng hóa của tôi",
     "upcomingTrips": "Chuyến Đi Sắp Tới",
@@ -354,7 +545,9 @@
     "canceledTrips": "Chuyến Đi Đã Hủy",
     "noUpcomingTrips": "Bạn không có chuyến đi sắp tới nào",
     "noPastTrips": "Bạn không có chuyến đi nào trước đây",
-    "noCanceledTrips": "Bạn không có chuyến đi nào đã hủy"
+    "noCanceledTrips": "Bạn không có chuyến đi nào đã hủy",
+    "reduce": "Giảm",
+    "redeem": "Đổi thưởng"
   },
   "Payment": {
     "momo": "MoMo",
@@ -407,7 +600,25 @@
     "forbidden": "Không Được Phép",
     "noPermission": "Bạn không có quyền truy cập trang này.",
     "accessDenied": "Truy Cập Bị Từ Chối",
-    "unexpected": "Đã xảy ra lỗi không mong muốn."
+    "unexpected": "Đã xảy ra lỗi không mong muốn.",
+    "unexpectedError": "Đã xảy ra lỗi không mong muốn",
+    "paymentFailed": "Thanh toán thất bại",
+    "paymentFailedDesc": "Giao dịch của bạn không thể hoàn tất. Vui lòng thử lại.",
+    "verificationFailed": "Xác thực thanh toán thất bại",
+    "verificationFailedDesc": "Không thể xác thực kết quả thanh toán. Vui lòng liên hệ hỗ trợ.",
+    "invalidPayment": "Thông tin thanh toán không hợp lệ",
+    "invalidPaymentDesc": "Dữ liệu trả về từ cổng thanh toán không đúng định dạng.",
+    "missingPayment": "Thiếu thông tin thanh toán",
+    "missingPaymentDesc": "Không tìm thấy thông tin giao dịch. Vui lòng thử lại.",
+    "generalError": "Có lỗi xảy ra",
+    "possibleReasons": "Có thể do:",
+    "insufficientBalance": "Tài khoản không đủ số dư",
+    "incorrectCardInfo": "Thông tin thẻ không chính xác",
+    "bankRejected": "Ngân hàng từ chối giao dịch",
+    "sessionExpired": "Phiên giao dịch đã hết hạn",
+    "backToHome": "Về trang chủ",
+    "retry": "Thử lại",
+    "needSupport": "Cần hỗ trợ? Liên hệ:"
   },
   "Policies": {
     "policyDesc1": "Chính sách hủy linh hoạt",
@@ -682,7 +893,38 @@
     "codeLabel": "Mã",
     "noActivePromotions": "Bạn không có khuyến mãi đang hoạt động.",
     "noLimit": "Không giới hạn",
-    "gotoCampaign": "Tới chiến dịch {number}"
+    "gotoCampaign": "Tới chiến dịch {number}",
+    "loadError": "Không thể tải dữ liệu khuyến mãi",
+    "hotPromotion": "Khuyến mãi hot",
+    "bookNow": "Đặt vé ngay",
+    "learnMore": "Tìm hiểu thêm"
+  },
+  "ResetPassword": {
+    "title": "Đặt Lại Mật Khẩu",
+    "newPassword": "Mật Khẩu Mới",
+    "newPasswordPlaceholder": "Nhập mật khẩu mới",
+    "confirmPassword": "Xác Nhận Mật Khẩu",
+    "confirmPasswordPlaceholder": "Xác nhận mật khẩu",
+    "passwordMismatch": "Mật khẩu không khớp nhau.",
+    "passwordNotStrong": "Mật khẩu chưa đủ mạnh.",
+    "passwordStrong": "Mật khẩu đủ mạnh",
+    "passwordMatch": "Mật khẩu khớp nhau",
+    "needRequirements": "Cần:",
+    "req6chars": "6+ ký tự",
+    "reqUppercase": "chữ hoa",
+    "reqLowercase": "chữ thường",
+    "reqNumber": "số",
+    "reqSpecial": "ký tự đặc biệt",
+    "linkExpired": "Liên kết đặt lại mật khẩu không hợp lệ hoặc đã hết hạn.",
+    "successRedirecting": "Đặt lại mật khẩu thành công! Đang chuyển hướng...",
+    "resetFailed": "Không thể đặt lại mật khẩu.",
+    "resetError": "Có lỗi xảy ra khi đặt lại mật khẩu.",
+    "processing": "Đang xử lý...",
+    "resetButton": "Đặt Lại Mật Khẩu",
+    "success": "Thành công!",
+    "failed": "Thất bại",
+    "redirectIn": "Chuyển hướng trong {seconds} giây...",
+    "backToLogin": "Quay lại đăng nhập"
   },
   "Blog": {
     "search": {
@@ -747,6 +989,9 @@
     "breadcrumb": "Vé của tôi",
     "pageTitle": "Vé của tôi",
     "pageSubtitle": "Quản lý và theo dõi tất cả các vé đã đặt",
+    "loading": "Đang tải...",
+    "sortNewest": "Mới nhất",
+    "sortOldest": "Cũ nhất",
     "tabs": {
       "upcoming": "Sắp tới",
       "completed": "Đã hoàn thành",
@@ -789,6 +1034,8 @@
     "bookingCode": "Mã Đặt Vé",
     "tripInfo": "Thông Tin Chuyến Đi",
     "busType": "Loại xe",
+    "driverName": "Tên Tài Xế",
+    "driverPhone": "Số Điện Thoại Tài Xế",
     "passengerInfo": "Thông Tin Hành Khách",
     "passengersCount": "{count} hành khách",
     "ticketDetails": "Chi Tiết Vé",
@@ -853,7 +1100,8 @@
     "loading": "Đang tải thông tin đặt vé...",
     "fetchError": "Không thể lấy chi tiết thanh toán",
     "notFound": "Giao dịch không tồn tại hoặc chưa thanh toán!",
-    "successTitle": "Đặt vé thành công!",
+    "successTitle": "Đặt vé thành công",
+    "successCargoTitle": "Đặt ký gửi hàng hóa thành công",
     "processingTitle": "Đặt vé đang xử lý!",
     "successDesc": "Kiểm tra email {email}, SMS xác nhận đã được gửi đến {phone}.",
     "successCargoDesc": "Đơn hàng ký gửi của bạn đang được xử lý... Vui lòng chờ xác nhận.",
@@ -875,6 +1123,7 @@
     "customerInfoTitle": "Thông tin khách hàng",
     "viewHistory": "Xem lịch sử đặt vé",
     "checkAgain": "Kiểm tra lại",
+    "continueBooking": "Tiếp tục đặt vé",
     "supportText": "Cần hỗ trợ? Liên hệ hotline: {phone} hoặc email: {email}"
   },
   "Filter": {
@@ -975,7 +1224,218 @@
       "outForDelivery": "Đang giao hàng",
       "delivered": "Đã giao hàng",
       "cancelled": "Đã hủy"
+    },
+    "Booking": {
+      "backToTrip": "Quay lại chuyến xe",
+      "back": "Quay lại",
+      "title": "Đặt Hàng Ký Gửi",
+      "route": "Tuyến Đường",
+      "date": "Ngày",
+      "loading": "Đang tải...",
+      "routeInfo": "Thông tin tuyến đường",
+      "loadingTrip": "Đang tải thông tin chuyến...",
+      "pickupPoint": "Điểm Lấy Hàng",
+      "selectPickup": "Chọn điểm lấy hàng",
+      "dropoffPoint": "Điểm Trả Hàng",
+      "selectDropoff": "Chọn điểm trả hàng",
+      "senderInfo": "Thông Tin Người Gửi",
+      "name": "Họ và Tên",
+      "phone": "Số Điện Thoại",
+      "emailOptional": "Email (Tùy chọn)",
+      "address": "Địa Chỉ",
+      "receiverInfo": "Thông Tin Người Nhận",
+      "packageInfo": "Thông Tin Hàng Hóa",
+      "remainingCapacity": "Sức chứa còn lại",
+      "remainingCapacityLabel": "Sức chứa còn lại của chuyến xe",
+      "checkingCapacity": "Đang kiểm tra sức chứa...",
+      "weight": "Khối Lượng (kg)",
+      "cargoType": "Loại Hàng",
+      "dimensions": "Kích Thước (DxRxC cm)",
+      "declaredValue": "Giá Trị Khai Báo (VNĐ)",
+      "description": "Mô Tả Hàng Hóa",
+      "chars": "ký tự",
+      "cargoImages": "Hình Ảnh Hàng Hóa",
+      "calculatePrice": "Tính Giá",
+      "calculating": "Đang tính...",
+      "totalFee": "Tổng Phí",
+      "details": "Chi tiết",
+      "optionsAndPayment": "Tùy Chọn & Thanh Toán",
+      "pickupNotes": "Ghi Chú Lấy Hàng",
+      "dropoffNotes": "Ghi Chú Trả Hàng",
+      "specialInstructions": "Yêu Cầu Đặc Biệt",
+      "needsInsurance": "Cần Bảo Hiểm",
+      "paymentMethod": "Phương Thức Thanh Toán",
+      "selectPaymentMethod": "Chọn phương thức thanh toán",
+      "createOrder": "Tạo Đơn Hàng",
+      "creatingOrder": "Đang tạo đơn...",
+      "cancel": "Hủy",
+      "cargoTypes": {
+        "document": "Giấy tờ",
+        "package": "Hàng thông thường",
+        "fragile": "Hàng dễ vỡ",
+        "electronics": "Đồ điện tử",
+        "other": "Khác"
+      },
+      "placeholders": {
+        "senderName": "Nguyễn Văn A",
+        "senderAddress": "123 Đường ABC, Quận 1",
+        "receiverName": "Trần Thị B",
+        "receiverAddress": "456 Đường XYZ, Quận 2",
+        "description": "Mô tả chi tiết về hàng hóa...",
+        "pickupNotes": "Gọi trước khi đến...",
+        "dropoffNotes": "Giao vào buổi chiều...",
+        "specialInstructions": "Xử lý nhẹ nhàng..."
+      },
+      "validation": {
+        "tripIdPositive": "Trip ID phải là số dương",
+        "pickupInvalid": "Điểm lấy hàng không hợp lệ",
+        "dropoffInvalid": "Điểm giao hàng không hợp lệ",
+        "weightMin": "Cân nặng tối thiểu 0.1 kg",
+        "weightMax": "Cân nặng tối đa 50 kg",
+        "declaredValueMin": "Giá trị khai báo phải >= 0",
+        "senderNameMax": "Tên người gửi không được vượt quá 100 ký tự",
+        "senderPhoneInvalid": "Số điện thoại không hợp lệ",
+        "senderEmailInvalid": "Email người gửi không hợp lệ",
+        "receiverNameRequired": "Tên người nhận không được để trống",
+        "receiverNameMax": "Tên người nhận không được vượt quá 100 ký tự",
+        "receiverPhoneRequired": "Số điện thoại người nhận không được để trống",
+        "receiverPhoneInvalid": "Số điện thoại người nhận không hợp lệ",
+        "receiverEmailInvalid": "Email người nhận không hợp lệ",
+        "cargoTypeInvalid": "Loại hàng không hợp lệ",
+        "descriptionMax": "Mô tả không được vượt quá 500 ký tự",
+        "dimensionsFormat": "Kích thước phải theo định dạng DxRxC (ví dụ: 30x20x10)",
+        "pickupNotesMax": "Ghi chú đón hàng không được vượt quá 500 ký tự",
+        "dropoffNotesMax": "Ghi chú giao hàng không được vượt quá 500 ký tự",
+        "specialInstructionsMax": "Hướng dẫn đặc biệt không được vượt quá 1000 ký tự",
+        "paymentMethodRequired": "Vui lòng chọn phương thức thanh toán",
+        "weightExceedsCapacity": "Vượt quá sức chứa còn lại ({capacity}kg)"
+      },
+      "errors": {
+        "fetchProfile": "Không thể lấy thông tin cá nhân",
+        "unknownAddress": "Không rõ địa chỉ",
+        "unknownCity": "Không rõ thành phố",
+        "selectTripFirst": "Vui lòng chọn chuyến xe trước",
+        "calculateFailed": "Không thể tính phí. Vui lòng thử lại sau.",
+        "calculateError": "Có lỗi xảy ra khi tính phí.",
+        "createFailed": "Không thể tạo đơn hàng. Vui lòng thử lại.",
+        "createError": "Đã xảy ra lỗi khi tạo đơn hàng. Vui lòng thử lại.",
+        "loginRequired": "Vui lòng đăng nhập để tiếp tục thanh toán.",
+        "paymentFailed": "Không thể tạo link thanh toán. Vui lòng thử lại.",
+        "paymentError": "Đã xảy ra lỗi khi tạo thanh toán. Vui lòng thử lại.",
+        "tripNotFound": "Không tìm thấy thông tin chuyến xe. Vui lòng quay lại trang tìm kiếm.",
+        "selectLocations": "Vui lòng chọn điểm gửi và điểm nhận hàng.",
+        "selectPaymentMethod": "Vui lòng chọn phương thức thanh toán.",
+        "weightExceedsCapacity": "Trọng lượng hàng hóa ({weight}kg) vượt quá sức chứa còn lại ({capacity}kg). Vui lòng giảm trọng lượng hoặc chọn chuyến xe khác.",
+        "selectPickupDropoff": "Vui lòng chọn điểm gửi, điểm nhận và nhập trọng lượng.",
+        "invalidData": "Dữ liệu không hợp lệ. Vui lòng kiểm tra lại."
+      },
+      "warnings": {
+        "capacityExceeded": "Sức chứa đã đầy",
+        "capacityLow": "Sức chứa gần đầy"
+      },
+      "hints": {
+        "weightLimit": "Tối thiểu 0.1kg, tối đa 50kg",
+        "insuranceFee": "Để tính phí bảo hiểm (1% giá trị hàng)",
+        "uploadImages": "Upload ảnh kiện hàng để xác nhận tình trạng ban đầu (tùy chọn)",
+        "capacityWarning": "Sức chứa sắp đầy. Vui lòng kiểm tra trọng lượng hàng hóa.",
+        "selectTripWarning": "Vui lòng chọn chuyến xe có tripId để sử dụng tính năng đặt ký gửi hàng.",
+        "dimensionsFormat": "Ví dụ: 30x20x10"
+      },
+      "payment": {
+        "creatingLink": "Đang tạo liên kết thanh toán...",
+        "payNow": "Thanh toán ngay",
+        "linkReady": "Liên kết thanh toán đã sẵn sàng",
+        "payNowButton": "Thanh toán"
+      },
+      "paymentMethods": {
+        "cash": "Tiền mặt",
+        "vnpay": "VNPAY",
+        "paypal": "PayPal",
+        "simulation": "Mô phỏng (Test)"
+      },
+      "success": {
+        "created": "Tạo đơn hàng thành công!",
+        "orderCode": "Mã đơn hàng",
+        "receiver": "Người nhận",
+        "weight": "Trọng lượng",
+        "shippingFee": "Phí vận chuyển",
+        "insuranceFee": "Phí bảo hiểm",
+        "total": "Tổng tiền",
+        "images": "Hình ảnh đã tải lên",
+        "imagesCount": "ảnh",
+        "paymentPrompt": "Vui lòng thanh toán để hoàn tất đơn hàng.",
+        "payButton": "Thanh toán",
+        "paymentLinkReady": "Link thanh toán đã sẵn sàng. Nhấn vào nút bên dưới để tiếp tục.",
+        "payNow": "Thanh toán ngay"
+      }
+    },
+    "Details": {
+      "title": "Chi tiết kiện hàng",
+      "cargoCode": "Mã kiện hàng",
+      "routeInfo": "Thông tin tuyến đường",
+      "busOperator": "Nhà xe",
+      "pickupLocation": "Điểm gửi hàng",
+      "dropoffLocation": "Điểm nhận hàng",
+      "departure": "Khởi hành",
+      "busType": "Loại xe",
+      "licensePlate": "Biển số",
+      "bookingDate": "Đặt hàng",
+      "deliveredDate": "Đã giao",
+      "sender": "Người gửi",
+      "receiver": "Người nhận",
+      "cargoDetails": "Chi tiết hàng hóa",
+      "cargoType": "Loại hàng",
+      "weight": "Trọng lượng",
+      "cargoImages": "Hình ảnh kiện hàng",
+      "clickToView": "Nhấn vào ảnh để xem kích thước đầy đủ",
+      "imageAlt": "Hình ảnh kiện hàng",
+      "paymentInfo": "Thông tin thanh toán",
+      "total": "Tổng cộng",
+      "paymentHistory": "Lịch sử thanh toán",
+      "success": "Thành công",
+      "paymentMethod": "Phương thức",
+      "paymentTime": "Thời gian",
+      "notPaid": "Chưa thanh toán",
+      "notPaidDesc": "Vui lòng hoàn tất thanh toán để xác nhận đơn hàng của bạn",
+      "selectPaymentMethod": "Phương thức thanh toán",
+      "paymentMethodLabel": "Phương thức thanh toán:",
+      "processing": "Đang xử lý...",
+      "payButton": "Thanh toán",
+      "cancelOrder": "Hủy đơn hàng",
+      "cancelling": "Đang hủy...",
+      "confirmCancelTitle": "Xác nhận hủy đơn hàng",
+      "refundInfo": "Bạn sẽ được hoàn {percent}% số tiền đã thanh toán.",
+      "noRefundWarning": "Lưu ý: Bạn sẽ không được hoàn tiền nếu hủy đơn hàng.",
+      "cancelPolicy": "Chính sách hủy đơn hàng",
+      "cancelPolicy24h": "Hủy trong 24h đầu sau khi đặt: Hoàn 100%",
+      "cancelPolicyBefore24h": "Hủy trước 24h khi lấy hàng: Hoàn 70%",
+      "cancelPolicyWithin24h": "Hủy trong 24h trước khi lấy hàng: Không hoàn tiền",
+      "cancelReason": "Lý do hủy đơn hàng",
+      "cancelReasonRequired": "*",
+      "cancelReasonPlaceholder": "Vui lòng nhập lý do hủy đơn hàng (10-500 ký tự)...",
+      "cancelReasonError": "Lý do hủy phải từ 10-500 ký tự",
+      "cancelReasonEmpty": "Lý do hủy không được để trống",
+      "charCount": "{count}/500 ký tự",
+      "minChars": "Tối thiểu 10 ký tự",
+      "close": "Đóng",
+      "confirmCancel": "Xác nhận hủy",
+      "cash": "Tiền mặt",
+      "simulationTest": "Simulation (Test)",
+      "alerts": {
+        "loginRequired": "Vui lòng đăng nhập để tiếp tục thanh toán.",
+        "paymentLinkError": "Không thể tạo link thanh toán. Vui lòng thử lại.",
+        "paymentError": "Đã xảy ra lỗi khi tạo thanh toán. Vui lòng thử lại."
+      },
+      "toast": {
+        "paymentSuccess": "Thanh toán thành công! Đơn hàng đã được xác nhận.",
+        "paymentCash": "Thanh toán đã được ghi nhận. Vui lòng thanh toán khi nhận hàng.",
+        "loginToCancel": "Vui lòng đăng nhập để hủy đơn hàng.",
+        "cancelSuccess": "Hủy đơn hàng thành công!",
+        "cancelError": "Không thể hủy đơn hàng. Vui lòng thử lại.",
+        "cancelFailed": "Đã xảy ra lỗi khi hủy đơn hàng.",
+        "invalidCancelReason": "Lý do hủy không hợp lệ"
+      }
     }
   },
-  "specialOffers": "specialOffers"
+  "specialOffers": "Ưu đãi đặc biệt"
 }

@@ -73,8 +73,8 @@ const AppPage = () => {
 
       <div className="flex lg:flex-row flex-col items-start">
         {/* Desktop Sidebar */}
-        <div className="hidden lg:block w-80 shrink-0">
-          <Card className="sticky top-20 h-[calc(100vh-5rem)] scrollBar overflow-auto rounded-none border-r">
+        <div className="hidden lg:block w-80 shrink-0 sticky top-20 h-[calc(100vh-5rem)]">
+          <Card className="h-full overflow-y-auto overflow-x-hidden scrollbar-hide rounded-none border-r">
             <CardHeader className="pb-3">
               <CardTitle className="flex items-center gap-2 text-base">
                 <Filter className="w-4 h-4" />

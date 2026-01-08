@@ -25,6 +25,7 @@ import { BASE_URL } from "@/lib/constants/constants";
 
 interface BookingDetails {
   bookingId: number;
+  tripId: number;
   bookingCode: string;
   departureName: string;
   arrivalName: string;
@@ -333,8 +334,8 @@ export default function BookingResult() {
                   >
                     {isSuccess
                       ? paymentDetails.cargoBookingDetails
-                        ? "Đặt ký gửi hàng hóa thành công"
-                        : "Đặt vé thành công"
+                        ? t("BookingResult.successCargoTitle")
+                        : t("BookingResult.successTitle")
                       : t("BookingResult.processingTitle")}
                   </h1>
                   <p
@@ -816,6 +817,44 @@ export default function BookingResult() {
 
           {/* Actions */}
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            {isBusBooking && paymentDetails.bookingDetails?.tripId ? (
+              <Link
+                aria-label="Continue Booking"
+                href={`/trips/${paymentDetails.bookingDetails.tripId}`}
+              >
+                <Button
+                  aria-label="Continue Booking"
+                  className="bg-blue-600 hover:bg-blue-700 text-white flex items-center gap-2"
+                >
+                  <ArrowRight className="w-4 h-4" />
+                  {t("BookingResult.continueBooking")}
+                </Button>
+              </Link>
+            ) : isCargoBooking &&
+              paymentDetails.cargoBookingDetails?.trip?.tripId ? (
+              <Link
+                aria-label="Continue Booking"
+                href={`/trips/${paymentDetails.cargoBookingDetails.trip.tripId}`}
+              >
+                <Button
+                  aria-label="Continue Booking"
+                  className="bg-blue-600 hover:bg-blue-700 text-white flex items-center gap-2"
+                >
+                  <ArrowRight className="w-4 h-4" />
+                  {t("BookingResult.continueBooking")}
+                </Button>
+              </Link>
+            ) : (
+              <Link aria-label="Continue Booking" href="/">
+                <Button
+                  aria-label="Continue Booking"
+                  className="bg-blue-600 hover:bg-blue-700 text-white flex items-center gap-2"
+                >
+                  <ArrowRight className="w-4 h-4" />
+                  {t("BookingResult.continueBooking")}
+                </Button>
+              </Link>
+            )}
             <Link aria-label="View Booking History" href="/user/my-tickets">
               <Button
                 aria-label="View Booking History"

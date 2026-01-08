@@ -1,7 +1,7 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { useEffect, useState, useMemo } from "react";
+import { useEffect, useState, useMemo, Suspense } from "react";
 import BookingInteractiveSection from "@/components/custom/booking/BookingInteractiveSection";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -11,6 +11,7 @@ import React from "react";
 import { toast } from "sonner";
 import { useTranslations } from "next-intl";
 import { BASE_URL } from "@/lib/constants/constants";
+import { Skeleton } from "@/components/ui/skeleton";
 
 interface TripApiResponse {
   code: number;
@@ -102,45 +103,39 @@ export default function BookingConfirmation({ params }: PageProps) {
   useEffect(() => {
     // Kiểm tra query params
     if (!selectedSeatsFromParams.length || !fullName || !phone || !email) {
-      toast.error("Thông tin đặt vé không đầy đủ. Vui lòng kiểm tra lại.");
+      toast.error(t("Booking.incompleteInfo"));
       setLoading(false);
       return;
     }
 
-    console.log(tripId, "Trip ID from params");
+    const abortController = new AbortController();
+
     const fetchTripData = async () => {
       setLoading(true);
       try {
-        const response = await fetch(
-          `${BASE_URL}api/trips/${tripId}`,
-          {
-            cache: "no-store",
-          }
-        );
+        const response = await fetch(`${BASE_URL}api/trips/${tripId}`, {
+          cache: "force-cache", // Better caching for performance
+          signal: abortController.signal,
+        });
 
         if (!response.ok) {
           if (response.status === 404) {
-            throw new Error("Chuyến đi không tồn tại.");
+            throw new Error(t("Booking.tripNotFound"));
           }
-          throw new Error(`Lỗi khi gọi API: ${response.status}`);
+          throw new Error(`${t("Booking.apiError")}: ${response.status}`);
         }
         const data: TripApiResponse = await response.json();
 
-        console.log("Trip data from API:", data);
         // Chuyển đổi estimatedDuration từ chuỗi sang số phút
         let totalMinutes = Number(data.result.route.estimated_duration);
         if (isNaN(totalMinutes)) {
-          console.warn(
-            "Định dạng estimatedDuration không hợp lệ:",
-            data.result.route.estimated_duration
-          );
           totalMinutes = 0;
         }
 
         // Chuyển đổi dữ liệu
         const departureDateTime = new Date(data.result.departure_time);
         if (isNaN(departureDateTime.getTime())) {
-          throw new Error("Thời gian khởi hành không hợp lệ từ API.");
+          throw new Error(t("Booking.invalidDepartureTime"));
         }
         const departureTime = departureDateTime.toLocaleTimeString("vi-VN", {
           hour: "2-digit",
@@ -148,7 +143,7 @@ export default function BookingConfirmation({ params }: PageProps) {
         });
         const arrivalDateTime = new Date(data.result.arrival_time);
         if (isNaN(arrivalDateTime.getTime())) {
-          throw new Error("Thời gian đến không hợp lệ từ API.");
+          throw new Error(t("Booking.invalidArrivalTime"));
         }
         const arrivalTime = arrivalDateTime.toLocaleTimeString("vi-VN", {
           hour: "2-digit",
@@ -185,6 +180,9 @@ export default function BookingConfirmation({ params }: PageProps) {
           },
         });
       } catch (error) {
+        if (error instanceof Error && error.name === "AbortError") {
+          return; // Request was cancelled, ignore
+        }
         const errMessage = error as Error;
         toast.error(`${errMessage.message ?? t("Common.infoNotFound")}`);
       } finally {
@@ -193,10 +191,76 @@ export default function BookingConfirmation({ params }: PageProps) {
     };
 
     fetchTripData();
-  }, [tripId, searchParams]);
 
-  if (loading)
-    return <div className="text-center py-8">{t("Common.loading")}</div>;
+    return () => {
+      abortController.abort(); // Cleanup on unmount
+    };
+  }, [
+    tripId,
+    selectedSeatsFromParams,
+    fullName,
+    phone,
+    email,
+    totalPriceFromParams,
+    t,
+  ]);
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-accent w-full">
+        <div className="bg-background shadow-sm border-b w-full">
+          <div className="px-4 py-4">
+            <Skeleton className="h-6 w-48" />
+          </div>
+        </div>
+        <div className="px-4 py-8">
+          <div className="grid lg:grid-cols-3 gap-8">
+            <div className="lg:col-span-2 space-y-6">
+              <Card>
+                <CardHeader>
+                  <Skeleton className="h-6 w-32" />
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <Skeleton className="h-20 w-full" />
+                  <Skeleton className="h-16 w-full" />
+                </CardContent>
+              </Card>
+              <Card>
+                <CardHeader>
+                  <Skeleton className="h-6 w-32" />
+                </CardHeader>
+                <CardContent>
+                  <Skeleton className="h-10 w-full" />
+                </CardContent>
+              </Card>
+              <Card>
+                <CardHeader>
+                  <Skeleton className="h-6 w-32" />
+                </CardHeader>
+                <CardContent className="space-y-3">
+                  <Skeleton className="h-12 w-full" />
+                  <Skeleton className="h-12 w-full" />
+                  <Skeleton className="h-12 w-full" />
+                </CardContent>
+              </Card>
+            </div>
+            <div className="lg:sticky lg:top-4">
+              <Card>
+                <CardHeader>
+                  <Skeleton className="h-6 w-32" />
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <Skeleton className="h-32 w-full" />
+                  <Skeleton className="h-12 w-full" />
+                </CardContent>
+              </Card>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   if (!bookingData)
     return (
       <div className="flex justify-center text-center py-8">
@@ -207,60 +271,62 @@ export default function BookingConfirmation({ params }: PageProps) {
   return (
     <div className="min-h-screen bg-accent w-full">
       <div className="bg-background shadow-sm border-b w-full">
-        <div className="px-4 py-4">
-          <div className="flex items-center gap-4">
-            <span className="text-foreground">
+        <div className="px-3 sm:px-4 py-3 sm:py-4">
+          <div className="flex items-center gap-2 sm:gap-4">
+            <span className="text-sm sm:text-base text-foreground">
               {t("Booking.confirmation.title")}
             </span>
           </div>
         </div>
       </div>
 
-      <div className="px-4 py-8">
-        <div className="grid lg:grid-cols-3 gap-8">
-          <div className="lg:col-span-2 space-y-6">
+      <div className="px-3 sm:px-4 py-4 sm:py-8">
+        <div className="grid lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
+          <div className="lg:col-span-2 space-y-4 sm:space-y-6">
             <Card>
               <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <MapPin className="w-5 h-5 text-green-600" />
+                <CardTitle className="flex items-center gap-2 text-base sm:text-lg">
+                  <MapPin className="w-4 h-4 sm:w-5 sm:h-5 text-green-600 flex-shrink-0" />
                   {t("Booking.confirmation.tripDetails")}
                 </CardTitle>
               </CardHeader>
-              <CardContent className="space-y-4">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <h3 className="font-semibold text-lg">
+              <CardContent className="space-y-3 sm:space-y-4">
+                <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
+                  <div className="min-w-0 flex-1">
+                    <h3 className="font-semibold text-base sm:text-lg truncate">
                       {bookingData.trip.route}
                     </h3>
-                    <p className="text-gray-600">{bookingData.trip.operator}</p>
+                    <p className="text-sm sm:text-base text-gray-600 truncate">
+                      {bookingData.trip.operator}
+                    </p>
                   </div>
                   <Badge
                     variant="outline"
-                    className="text-green-600 border-green-600"
+                    className="text-green-600 border-green-600 text-xs sm:text-sm flex-shrink-0"
                   >
                     {bookingData.trip.duration}
                   </Badge>
                 </div>
-                <div className="grid md:grid-cols-2 gap-4">
-                  <div className="flex items-center gap-3">
-                    <Clock className="w-4 h-4 text-gray-500" />
-                    <div>
-                      <p className="text-sm text-gray-500">
+                <div className="grid sm:grid-cols-2 gap-3 sm:gap-4">
+                  <div className="flex items-start gap-2 sm:gap-3">
+                    <Clock className="w-4 h-4 text-gray-500 mt-0.5 flex-shrink-0" />
+                    <div className="min-w-0 flex-1">
+                      <p className="text-xs sm:text-sm text-gray-500">
                         {t("Booking.departure")}
                       </p>
-                      <p className="font-medium">
+                      <p className="font-medium text-sm sm:text-base truncate">
                         {bookingData.trip.departureTime} -
                         {bookingData.trip.date}
                       </p>
                     </div>
                   </div>
-                  <div className="flex items-center gap-3">
-                    <Clock className="w-4 h-4 text-gray-500" />
-                    <div>
-                      <p className="text-sm text-gray-500">
+                  <div className="flex items-start gap-2 sm:gap-3">
+                    <Clock className="w-4 h-4 text-gray-500 mt-0.5 flex-shrink-0" />
+                    <div className="min-w-0 flex-1">
+                      <p className="text-xs sm:text-sm text-gray-500">
                         {t("Booking.arrival")}
                       </p>
-                      <p className="font-medium">
+                      <p className="font-medium text-sm sm:text-base truncate">
                         {bookingData.trip.arrivalTime} - {bookingData.trip.date}
                       </p>
                     </div>
@@ -271,15 +337,17 @@ export default function BookingConfirmation({ params }: PageProps) {
 
             <Card>
               <CardHeader>
-                <CardTitle>{t("Booking.seatSelected")}</CardTitle>
+                <CardTitle className="text-base sm:text-lg">
+                  {t("Booking.seatSelected")}
+                </CardTitle>
               </CardHeader>
               <CardContent>
-                <div className="flex gap-2">
+                <div className="flex flex-wrap gap-2">
                   {bookingData.selectedSeats.map((seat) => (
                     <Badge
                       key={seat}
                       variant="secondary"
-                      className="bg-green-100 text-green-700"
+                      className="bg-green-100 text-green-700 text-xs sm:text-sm"
                     >
                       {t("Booking.seats")} {seat}
                     </Badge>
@@ -290,31 +358,35 @@ export default function BookingConfirmation({ params }: PageProps) {
 
             <Card>
               <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <User className="w-5 h-5 text-green-600" />
+                <CardTitle className="flex items-center gap-2 text-base sm:text-lg">
+                  <User className="w-4 h-4 sm:w-5 sm:h-5 text-green-600 flex-shrink-0" />
                   {t("MyTickets.passengerInfo")}
                 </CardTitle>
               </CardHeader>
-              <CardContent className="space-y-3">
+              <CardContent className="space-y-2 sm:space-y-3">
                 <div>
-                  <Label className="text-sm text-gray-500">
+                  <Label className="text-xs sm:text-sm text-gray-500">
                     {t("Form.fullName")}
                   </Label>
-                  <p className="font-medium">
+                  <p className="font-medium text-sm sm:text-base break-words">
                     {bookingData.passenger.fullName}
                   </p>
                 </div>
                 <div>
-                  <Label className="text-sm text-gray-500">
+                  <Label className="text-xs sm:text-sm text-gray-500">
                     {t("Form.phone")}
                   </Label>
-                  <p className="font-medium">{bookingData.passenger.phone}</p>
+                  <p className="font-medium text-sm sm:text-base">
+                    {bookingData.passenger.phone}
+                  </p>
                 </div>
                 <div>
-                  <Label className="text-sm text-gray-500">
+                  <Label className="text-xs sm:text-sm text-gray-500">
                     {t("Form.email")}
                   </Label>
-                  <p className="font-medium">{bookingData.passenger.email}</p>
+                  <p className="font-medium text-sm sm:text-base break-all">
+                    {bookingData.passenger.email}
+                  </p>
                 </div>
               </CardContent>
             </Card>
@@ -322,7 +394,7 @@ export default function BookingConfirmation({ params }: PageProps) {
 
           {/* Sidebar với sticky position và scroll */}
           <div className="lg:sticky lg:top-4 lg:self-start">
-            <div className="max-h-[calc(100vh-4rem)] overflow-y-auto space-y-6 pr-2">
+            <div className="max-h-[calc(100vh-4rem)] overflow-y-auto space-y-4 sm:space-y-6 pr-0 lg:pr-2">
               <BookingInteractiveSection
                 initialTotalPrice={bookingData.pricing.totalPrice}
                 mockData={bookingData}

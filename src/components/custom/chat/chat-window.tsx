@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
+import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { X, Send, Loader2 } from "lucide-react";
@@ -29,6 +30,8 @@ interface DisplayMessage {
 }
 
 export function ChatWindow({ onClose, onNewMessage }: ChatWindowProps) {
+  const t = useTranslations("Chat");
+  const tCommon = useTranslations("Common");
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
   const [messages, setMessages] = useState<DisplayMessage[]>([]);
@@ -79,7 +82,7 @@ export function ChatWindow({ onClose, onNewMessage }: ChatWindowProps) {
           }));
           setMessages(formattedHistory);
         } else {
-          toast.error("Không thể tải lịch sử tin nhắn.");
+          toast.error(t("loadHistoryError"));
         }
       } catch (error) {
         console.error("Failed to fetch chat history:", error);
@@ -99,21 +102,25 @@ export function ChatWindow({ onClose, onNewMessage }: ChatWindowProps) {
       }
 
       // Subscribe to new room
+      console.log(
+        `📡 Customer subscribing to room: /topic/public/${newRoomId}`
+      );
       const subscription = subscribe(
         `/topic/public/${newRoomId}`,
         (message: IMessage) => {
+          console.log(`📨 Customer received message:`, message.body);
           const chatMessage: ChatMessage = JSON.parse(message.body);
           const isCurrentUser = chatMessage.sender === session?.user?.email;
 
           // Handle JOIN and LEAVE messages
           if (chatMessage.type === MessageType.JOIN) {
             if (!isCurrentUser) {
-              toast(`${chatMessage.sender} đã tham gia phòng chat.`);
+              toast(t("userJoined", { user: chatMessage.sender }));
             }
             return;
           }
           if (chatMessage.type === MessageType.LEAVE) {
-            toast(`${chatMessage.sender} đã rời phòng chat.`);
+            toast(t("userLeft", { user: chatMessage.sender }));
             return;
           }
 
@@ -183,7 +190,10 @@ export function ChatWindow({ onClose, onNewMessage }: ChatWindowProps) {
           // Show toast only for notifications from other rooms or when no room is active
           if (!roomId || notification.roomId !== roomId) {
             toast(
-              `Tin nhắn mới từ ${notification.sender}: ${notification.contentPreview}`
+              t("newMessage", {
+                sender: notification.sender,
+                preview: notification.contentPreview,
+              })
             );
             onNewMessage?.(); // Notify parent of new message
           }
@@ -250,11 +260,11 @@ export function ChatWindow({ onClose, onNewMessage }: ChatWindowProps) {
             })
           );
         } else {
-          toast.error("Chưa kết nối tới server chat. Đang thử lại...");
+          toast.error(t("retrying"));
         }
       } catch (error) {
         console.error("Error creating room:", error);
-        toast.error("Không thể tạo phòng chat. Vui lòng thử lại.");
+        toast.error(t("roomCreateError"));
         // Restore message if sending failed
         setMessage(currentMessage);
       } finally {
@@ -287,12 +297,10 @@ export function ChatWindow({ onClose, onNewMessage }: ChatWindowProps) {
   if (!session) {
     return (
       <div className="fixed inset-4 sm:inset-auto sm:bottom-24 sm:right-6 sm:w-80 sm:h-96 bg-white rounded-lg shadow-xl flex flex-col border border-gray-200 z-50 items-center justify-center p-4 text-center">
-        <h3 className="font-semibold mb-2">Trò chuyện với Busify</h3>
-        <p className="text-sm text-gray-600 mb-4">
-          Vui lòng đăng nhập để bắt đầu trò chuyện với nhân viên hỗ trợ.
-        </p>
+        <h3 className="font-semibold mb-2">{t("chatWithBusify")}</h3>
+        <p className="text-sm text-gray-600 mb-4">{t("loginToChat")}</p>
         <Button aria-label="Close Chat" variant="outline" onClick={onClose}>
-          Đã hiểu
+          {tCommon("understood")}
         </Button>
       </div>
     );
@@ -302,7 +310,7 @@ export function ChatWindow({ onClose, onNewMessage }: ChatWindowProps) {
     <div className="fixed inset-4 sm:inset-auto sm:bottom-24 sm:right-6 sm:w-80 sm:h-96 bg-white rounded-lg shadow-xl flex flex-col border border-gray-200 z-50">
       {/* Header */}
       <div className="p-3 border-b bg-green-600 text-white rounded-t-lg flex items-center justify-between">
-        <h3 className="font-semibold">Trò chuyện với Busify</h3>
+        <h3 className="font-semibold">{t("chatWithBusify")}</h3>
         <Button
           aria-label="Close Chat"
           variant="ghost"
@@ -352,7 +360,7 @@ export function ChatWindow({ onClose, onNewMessage }: ChatWindowProps) {
           <Input
             value={message}
             onChange={(e) => setMessage(e.target.value)}
-            placeholder="Nhập tin nhắn..."
+            placeholder={t("inputPlaceholder")}
             className="flex-1"
             disabled={loading || !isConnected} // Sử dụng isConnected thay vì stompClient.current?.connected
           />

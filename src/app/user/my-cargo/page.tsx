@@ -21,6 +21,7 @@ import {
 import Link from "next/link";
 import { BASE_URL } from "@/lib/constants/constants";
 import { CargoDetailSheet } from "@/components/custom/cargo/cargo_detail_sheet";
+import { useTranslations } from "next-intl";
 
 interface CargoBooking {
   cargoBookingId: number;
@@ -74,6 +75,8 @@ interface PaginationInfo {
 }
 
 export default function MyCargoPage() {
+  const t = useTranslations("About.MyCargo");
+  const tStatus = useTranslations("About.MyCargo.status");
   const { data: session } = useSession();
   const [cargoBookings, setCargoBookings] = useState<CargoBooking[]>([]);
   const [pagination, setPagination] = useState<PaginationInfo | null>(null);
@@ -103,7 +106,7 @@ export default function MyCargoPage() {
       );
 
       if (!response.ok) {
-        throw new Error("Không thể tải danh sách hàng hóa");
+        throw new Error(t("loading"));
       }
 
       const result = await response.json();
@@ -115,7 +118,7 @@ export default function MyCargoPage() {
       }
     } catch (err) {
       console.error("Error fetching cargo bookings:", err);
-      setError("Đã xảy ra lỗi khi tải danh sách hàng hóa");
+      setError(t("loading"));
     } finally {
       setLoading(false);
     }
@@ -150,29 +153,29 @@ export default function MyCargoPage() {
     > = {
       PENDING: {
         className: "bg-yellow-100 text-yellow-800 border-yellow-300",
-        text: "Chờ xác nhận",
+        text: tStatus("PENDING"),
         icon: <Clock className="w-3 h-3" />,
       },
       CONFIRMED: {
         className: "bg-blue-100 text-blue-800 border-blue-300",
-        text: "Đã xác nhận",
+        text: tStatus("CONFIRMED"),
       },
       PICKED_UP: {
         className: "bg-purple-100 text-purple-800 border-purple-300",
-        text: "Đã lấy hàng",
+        text: tStatus("PICKED_UP"),
       },
       IN_TRANSIT: {
         className: "bg-indigo-100 text-indigo-800 border-indigo-300",
-        text: "Đang vận chuyển",
+        text: tStatus("IN_TRANSIT"),
         icon: <Truck className="w-3 h-3" />,
       },
       DELIVERED: {
         className: "bg-green-100 text-green-800 border-green-300",
-        text: "Đã giao hàng",
+        text: tStatus("DELIVERED"),
       },
       CANCELLED: {
         className: "bg-red-100 text-red-800 border-red-300",
-        text: "Đã hủy",
+        text: tStatus("CANCELLED"),
       },
     };
 
@@ -221,9 +224,9 @@ export default function MyCargoPage() {
           <CardContent className="p-12 text-center">
             <Package className="w-16 h-16 text-gray-300 mx-auto mb-4" />
             <h3 className="text-lg font-semibold text-gray-900 mb-2">
-              Không có kiện hàng nào
+              {t("empty.title")}
             </h3>
-            <p className="text-gray-600 mb-6">Danh sách kiện hàng trống</p>
+            <p className="text-gray-600 mb-6">{t("empty.desc")}</p>
           </CardContent>
         </Card>
       );
@@ -277,13 +280,17 @@ export default function MyCargoPage() {
                   {/* Center: Cargo Info */}
                   <div className="hidden md:flex items-center gap-4 text-sm">
                     <div className="text-center">
-                      <p className="text-xs text-gray-500">Loại hàng</p>
+                      <p className="text-xs text-gray-500">
+                        {t("labels.type")}
+                      </p>
                       <p className="font-semibold">
                         {booking.cargoTypeDisplay}
                       </p>
                     </div>
                     <div className="text-center">
-                      <p className="text-xs text-gray-500">Trọng lượng</p>
+                      <p className="text-xs text-gray-500">
+                        {t("labels.weight")}
+                      </p>
                       <p className="font-semibold">{booking.weight} kg</p>
                     </div>
                   </div>
@@ -291,7 +298,9 @@ export default function MyCargoPage() {
                   {/* Right: Amount & Action */}
                   <div className="flex items-center gap-3">
                     <div className="text-right">
-                      <p className="text-xs text-gray-500">Tổng tiền</p>
+                      <p className="text-xs text-gray-500">
+                        {t("labels.totalAmount")}
+                      </p>
                       <p className="font-bold text-green-600">
                         {formatCurrency(booking.totalAmount)}
                       </p>
@@ -323,12 +332,10 @@ export default function MyCargoPage() {
         <Card className="border-yellow-200 bg-yellow-50">
           <CardContent className="p-6 text-center">
             <AlertCircle className="w-12 h-12 text-yellow-600 mx-auto mb-4" />
-            <p className="text-yellow-800 mb-4">
-              Vui lòng đăng nhập để xem danh sách hàng hóa
-            </p>
+            <p className="text-yellow-800 mb-4">{t("loginRequired")}</p>
             <Link href="/login">
               <Button className="bg-yellow-600 hover:bg-yellow-700">
-                Đăng nhập
+                {t("login")}
               </Button>
             </Link>
           </CardContent>
@@ -342,7 +349,7 @@ export default function MyCargoPage() {
       <div className="flex items-center justify-center min-h-[400px]">
         <div className="text-center">
           <Loader2 className="w-12 h-12 animate-spin text-blue-600 mx-auto mb-4" />
-          <p className="text-gray-600">Đang tải danh sách hàng hóa...</p>
+          <p className="text-gray-600">{t("loading")}</p>
         </div>
       </div>
     );
@@ -368,11 +375,9 @@ export default function MyCargoPage() {
         <div>
           <h1 className="text-xl sm:text-2xl font-bold text-gray-900 flex items-center gap-2">
             <Package className="w-7 h-7 text-blue-600" />
-            Hàng hóa của tôi
+            {t("title")}
           </h1>
-          <p className="text-gray-600 mt-1">
-            Quản lý và theo dõi các kiện hàng của bạn
-          </p>
+          <p className="text-gray-600 mt-1">{t("subtitle")}</p>
         </div>
       </div>
 
@@ -382,7 +387,7 @@ export default function MyCargoPage() {
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-gray-600">Tổng số</p>
+                <p className="text-sm text-gray-600">{t("stats.total")}</p>
                 <p className="text-2xl font-bold">{cargoBookings.length}</p>
               </div>
               <Package className="w-8 h-8 text-blue-600" />
@@ -393,7 +398,7 @@ export default function MyCargoPage() {
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-gray-600">Đang vận chuyển</p>
+                <p className="text-sm text-gray-600">{t("stats.inTransit")}</p>
                 <p className="text-2xl font-bold text-indigo-600">
                   {
                     cargoBookings.filter(
@@ -411,7 +416,7 @@ export default function MyCargoPage() {
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-gray-600">Đã giao</p>
+                <p className="text-sm text-gray-600">{t("stats.delivered")}</p>
                 <p className="text-2xl font-bold text-green-600">
                   {cargoBookings.filter((b) => b.status === "DELIVERED").length}
                 </p>
@@ -424,7 +429,7 @@ export default function MyCargoPage() {
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-gray-600">Chờ xử lý</p>
+                <p className="text-sm text-gray-600">{t("stats.pending")}</p>
                 <p className="text-2xl font-bold text-yellow-600">
                   {
                     cargoBookings.filter(
@@ -449,7 +454,7 @@ export default function MyCargoPage() {
             <Truck className="w-4 h-4 sm:w-5 sm:h-5" />
             <div className="text-center sm:text-left">
               <div className="text-xs sm:text-sm font-medium">
-                Đang vận chuyển
+                {t("tabs.inTransit")}
               </div>
               <div className="text-xs text-muted-foreground">
                 {inTransitCargo.length}
@@ -462,7 +467,9 @@ export default function MyCargoPage() {
           >
             <Package className="w-4 h-4 sm:w-5 sm:h-5" />
             <div className="text-center sm:text-left">
-              <div className="text-xs sm:text-sm font-medium">Đã giao</div>
+              <div className="text-xs sm:text-sm font-medium">
+                {t("tabs.delivered")}
+              </div>
               <div className="text-xs text-muted-foreground">
                 {deliveredCargo.length}
               </div>
@@ -474,7 +481,9 @@ export default function MyCargoPage() {
           >
             <AlertCircle className="w-4 h-4 sm:w-5 sm:h-5" />
             <div className="text-center sm:text-left">
-              <div className="text-xs sm:text-sm font-medium">Đã hủy</div>
+              <div className="text-xs sm:text-sm font-medium">
+                {t("tabs.cancelled")}
+              </div>
               <div className="text-xs text-muted-foreground">
                 {cancelledCargo.length}
               </div>
@@ -511,7 +520,7 @@ export default function MyCargoPage() {
             onClick={() => setCurrentPage((p) => Math.max(0, p - 1))}
             disabled={currentPage === 0}
           >
-            Trang trước
+            {t("pagination.prev")}
           </Button>
           <div className="flex items-center gap-2">
             {Array.from({ length: pagination.totalPages }, (_, i) => (
@@ -534,7 +543,7 @@ export default function MyCargoPage() {
             }
             disabled={currentPage === pagination.totalPages - 1}
           >
-            Trang sau
+            {t("pagination.next")}
           </Button>
         </div>
       )}
@@ -542,12 +551,14 @@ export default function MyCargoPage() {
       {/* Pagination Info */}
       {pagination && (
         <p className="text-center text-sm text-gray-600 mt-4">
-          Hiển thị {currentPage * pagination.pageSize + 1} -{" "}
-          {Math.min(
-            (currentPage + 1) * pagination.pageSize,
-            pagination.totalElements
-          )}{" "}
-          trong tổng số {pagination.totalElements} đơn hàng
+          {t("pagination.showing", {
+            start: currentPage * pagination.pageSize + 1,
+            end: Math.min(
+              (currentPage + 1) * pagination.pageSize,
+              pagination.totalElements
+            ),
+            total: pagination.totalElements,
+          })}
         </p>
       )}
     </div>

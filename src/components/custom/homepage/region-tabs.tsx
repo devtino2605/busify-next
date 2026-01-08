@@ -7,7 +7,6 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight, MapPin, Bus } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
-import { motion, AnimatePresence } from "framer-motion";
 import TripItem from "@/components/custom/trip/trip_item";
 import { TripItemProps } from "@/lib/data/trip";
 import LocaleText from "@/components/custom/locale_text";
@@ -64,14 +63,13 @@ const RegionTabs = ({
         {regions.map((region) => {
           const isActive = activeRegion === region.id;
           return (
-            <motion.div
+            <div
               key={region.id}
-              whileTap={{ scale: 0.98 }}
               className="flex-shrink-0 w-[75vw] sm:w-[45vw] md:w-auto snap-center"
             >
               <Card
                 onClick={() => setActiveRegion(region.id)}
-                className={`relative cursor-pointer overflow-hidden h-28 sm:h-32 md:h-40 transition-all duration-300 ${
+                className={`relative cursor-pointer overflow-hidden h-28 sm:h-32 md:h-40 transition-all duration-300 active:scale-[0.98] ${
                   isActive
                     ? "ring-2 ring-offset-1 sm:ring-offset-2 ring-offset-background ring-primary shadow-xl"
                     : "shadow-md md:hover:shadow-lg"
@@ -136,14 +134,10 @@ const RegionTabs = ({
 
                 {/* Active Indicator */}
                 {isActive && (
-                  <motion.div
-                    layoutId="activeIndicator"
-                    className="absolute bottom-0 left-0 right-0 h-1 bg-primary"
-                    transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
-                  />
+                  <div className="absolute bottom-0 left-0 right-0 h-1 bg-primary animate-slideIn" />
                 )}
               </Card>
-            </motion.div>
+            </div>
           );
         })}
       </div>
@@ -165,99 +159,133 @@ const RegionTabs = ({
       </div>
 
       {/* Trips Content */}
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={activeRegion}
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -10 }}
-          transition={{ duration: 0.2 }}
-        >
-          {activeRegionData.trips.length === 0 ? (
-            /* Empty State */
-            <Card
-              className={`p-4 sm:p-6 md:p-8 ${activeRegionData.lightBg} border-dashed`}
-            >
-              <div className="flex flex-col items-center text-center gap-3 sm:gap-4">
-                <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-muted flex items-center justify-center">
-                  <Bus className="w-6 h-6 sm:w-8 sm:h-8 text-muted-foreground" />
+      <div key={activeRegion} className="animate-fadeIn">
+        {activeRegionData.trips.length === 0 ? (
+          /* Empty State */
+          <Card
+            className={`p-4 sm:p-6 md:p-8 ${activeRegionData.lightBg} border-dashed`}
+          >
+            <div className="flex flex-col items-center text-center gap-3 sm:gap-4">
+              <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-muted flex items-center justify-center">
+                <Bus className="w-6 h-6 sm:w-8 sm:h-8 text-muted-foreground" />
+              </div>
+              <div>
+                <h4 className="font-semibold text-base sm:text-lg mb-1">
+                  No trips available
+                </h4>
+                <p className="text-xs sm:text-sm text-muted-foreground">
+                  Check back later for trips in{" "}
+                  <LocaleText string={activeRegionData.name} name="Home" />
+                </p>
+              </div>
+              <Button
+                variant="outline"
+                size="sm"
+                className="sm:size-default"
+                asChild
+              >
+                <Link href="/trips">
+                  <MapPin className="w-4 h-4 mr-2" />
+                  Browse All Trips
+                </Link>
+              </Button>
+            </div>
+          </Card>
+        ) : (
+          /* Trips Grid - Show 4 on mobile, 6 on desktop */
+          <div className="space-y-3 sm:space-y-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
+              {activeRegionData.trips.slice(0, 4).map((trip, index) => (
+                <div
+                  key={trip.trip_id}
+                  className="animate-fadeInUp sm:block"
+                  style={{ animationDelay: `${index * 50}ms` }}
+                >
+                  <TripItem trip={trip} />
                 </div>
-                <div>
-                  <h4 className="font-semibold text-base sm:text-lg mb-1">
-                    No trips available
-                  </h4>
-                  <p className="text-xs sm:text-sm text-muted-foreground">
-                    Check back later for trips in{" "}
-                    <LocaleText string={activeRegionData.name} name="Home" />
-                  </p>
+              ))}
+              {/* Show 5th and 6th trip only on tablet+ */}
+              {activeRegionData.trips.slice(4, 6).map((trip, index) => (
+                <div
+                  key={trip.trip_id}
+                  className="hidden sm:block animate-fadeInUp"
+                  style={{ animationDelay: `${(index + 4) * 50}ms` }}
+                >
+                  <TripItem trip={trip} />
                 </div>
+              ))}
+            </div>
+
+            {/* View More - Adjusted count for mobile */}
+            {activeRegionData.trips.length > 4 && (
+              <div className="text-center pt-2 sm:pt-4">
                 <Button
                   variant="outline"
                   size="sm"
                   className="sm:size-default"
                   asChild
                 >
-                  <Link href="/trips">
-                    <MapPin className="w-4 h-4 mr-2" />
-                    Browse All Trips
+                  <Link href={`/trips?region=${activeRegion}`}>
+                    <span className="sm:hidden">
+                      View {activeRegionData.trips.length - 4} More
+                    </span>
+                    <span className="hidden sm:inline">
+                      View {activeRegionData.trips.length - 6} More Trips
+                    </span>
+                    <ArrowRight className="w-4 h-4 ml-2" />
                   </Link>
                 </Button>
               </div>
-            </Card>
-          ) : (
-            /* Trips Grid - Show 4 on mobile, 6 on desktop */
-            <div className="space-y-3 sm:space-y-4">
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
-                {activeRegionData.trips.slice(0, 4).map((trip, index) => (
-                  <motion.div
-                    key={trip.trip_id}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.3, delay: index * 0.05 }}
-                    className="sm:block"
-                  >
-                    <TripItem trip={trip} />
-                  </motion.div>
-                ))}
-                {/* Show 5th and 6th trip only on tablet+ */}
-                {activeRegionData.trips.slice(4, 6).map((trip, index) => (
-                  <motion.div
-                    key={trip.trip_id}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.3, delay: (index + 4) * 0.05 }}
-                    className="hidden sm:block"
-                  >
-                    <TripItem trip={trip} />
-                  </motion.div>
-                ))}
-              </div>
+            )}
+          </div>
+        )}
+      </div>
 
-              {/* View More - Adjusted count for mobile */}
-              {activeRegionData.trips.length > 4 && (
-                <div className="text-center pt-2 sm:pt-4">
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    className="sm:size-default"
-                    asChild
-                  >
-                    <Link href={`/trips?region=${activeRegion}`}>
-                      <span className="sm:hidden">
-                        View {activeRegionData.trips.length - 4} More
-                      </span>
-                      <span className="hidden sm:inline">
-                        View {activeRegionData.trips.length - 6} More Trips
-                      </span>
-                      <ArrowRight className="w-4 h-4 ml-2" />
-                    </Link>
-                  </Button>
-                </div>
-              )}
-            </div>
-          )}
-        </motion.div>
-      </AnimatePresence>
+      <style jsx>{`
+        @keyframes fadeIn {
+          from {
+            opacity: 0;
+          }
+          to {
+            opacity: 1;
+          }
+        }
+
+        @keyframes fadeInUp {
+          from {
+            opacity: 0;
+            transform: translateY(20px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+
+        @keyframes slideIn {
+          from {
+            transform: scaleX(0);
+            transform-origin: left;
+          }
+          to {
+            transform: scaleX(1);
+            transform-origin: left;
+          }
+        }
+
+        .animate-fadeIn {
+          animation: fadeIn 0.2s ease-out forwards;
+        }
+
+        .animate-fadeInUp {
+          animation: fadeInUp 0.3s ease-out forwards;
+          opacity: 0;
+        }
+
+        .animate-slideIn {
+          animation: slideIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+      `}</style>
     </div>
   );
 };

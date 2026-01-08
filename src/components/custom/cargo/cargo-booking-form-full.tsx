@@ -276,7 +276,7 @@ export default function CargoBookingFormFull({
             callback: (errorMessage) => {
               console.error("Failed to fetch user profile:", errorMessage);
             },
-            localeMessage: "Không thể tải thông tin người dùng",
+            localeMessage: t("Booking.errors.fetchProfile"),
           });
 
           if (profile) {
@@ -296,8 +296,9 @@ export default function CargoBookingFormFull({
 
   // Format location display: "01 Tô Hiến Thành, P.3 - Đà Lạt"
   const formatLocationDisplay = (location: Location) => {
-    const displayName = location.address || location.name || "Không rõ địa chỉ";
-    const city = location.city || "Không rõ thành phố";
+    const displayName =
+      location.address || location.name || t("Booking.errors.unknownAddress");
+    const city = location.city || t("Booking.errors.unknownCity");
     return `${displayName} - ${city}`;
   };
 
@@ -313,7 +314,7 @@ export default function CargoBookingFormFull({
       !selectedDropoffLocation ||
       !weight
     ) {
-      setFormError("Vui lòng chọn điểm gửi, điểm nhận và nhập trọng lượng.");
+      setFormError(t("Booking.errors.selectPickupDropoff"));
       return;
     }
 
@@ -341,9 +342,7 @@ export default function CargoBookingFormFull({
 
       // Show first error
       const firstError = validation.error.issues[0]?.message;
-      setFormError(
-        firstError || "Dữ liệu không hợp lệ. Vui lòng kiểm tra lại."
-      );
+      setFormError(firstError || t("Booking.errors.invalidData"));
       return;
     }
 
@@ -354,11 +353,11 @@ export default function CargoBookingFormFull({
         setFeeResult(result);
         setCalculatedPrice(result.totalAmount);
       } else {
-        setFormError("Không thể tính phí. Vui lòng thử lại sau.");
+        setFormError(t("Booking.errors.calculateFailed"));
       }
     } catch (error) {
       console.error("Error during fee calculation:", error);
-      setFormError("Có lỗi xảy ra khi tính phí.");
+      setFormError(t("Booking.errors.calculateError"));
     } finally {
       setFeeLoading(false);
     }
@@ -373,28 +372,27 @@ export default function CargoBookingFormFull({
 
     // Validate required fields first
     if (!prefill.tripId) {
-      setFormError(
-        "Không tìm thấy thông tin chuyến xe. Vui lòng quay lại trang tìm kiếm."
-      );
+      setFormError(t("Booking.errors.tripNotFound"));
       return;
     }
 
     if (!selectedPickupLocation || !selectedDropoffLocation) {
-      setFormError("Vui lòng chọn điểm gửi và điểm nhận hàng.");
+      setFormError(t("Booking.errors.selectLocations"));
       return;
     }
 
     if (!paymentMethod) {
-      setFormError("Vui lòng chọn phương thức thanh toán.");
+      setFormError(t("Booking.errors.selectPaymentMethod"));
       return;
     }
 
     // Check if weight exceeds remaining capacity
     if (remainingCapacity !== null && weight > remainingCapacity) {
       setFormError(
-        `Trọng lượng hàng hóa (${weight}kg) vượt quá sức chứa còn lại (${remainingCapacity.toFixed(
-          1
-        )}kg). Vui lòng giảm trọng lượng hoặc chọn chuyến xe khác.`
+        t("Booking.errors.weightExceedsCapacity", {
+          weight: weight,
+          capacity: remainingCapacity.toFixed(1),
+        })
       );
       return;
     }
@@ -443,9 +441,7 @@ export default function CargoBookingFormFull({
 
       // Show first error
       const firstError = validation.error.issues[0]?.message;
-      setFormError(
-        firstError || "Dữ liệu không hợp lệ. Vui lòng kiểm tra lại."
-      );
+      setFormError(firstError || t("Booking.errors.invalidData"));
       return;
     }
 
@@ -459,7 +455,7 @@ export default function CargoBookingFormFull({
       });
 
       if (!result) {
-        setFormError("Không thể tạo đơn hàng. Vui lòng thử lại.");
+        setFormError(t("Booking.errors.createFailed"));
         setCreatingBooking(false);
         return;
       }
@@ -471,7 +467,7 @@ export default function CargoBookingFormFull({
       setBookingCreated(true);
     } catch (error) {
       console.error("❌ Error creating cargo booking:", error);
-      setFormError("Đã xảy ra lỗi khi tạo đơn hàng. Vui lòng thử lại.");
+      setFormError(t("Booking.errors.createError"));
       setCreatingBooking(false);
     } finally {
       setCreatingBooking(false);
@@ -481,12 +477,12 @@ export default function CargoBookingFormFull({
   // Handle payment
   const handlePayment = async () => {
     if (!bookingResult || !session?.user?.accessToken) {
-      setFormError("Vui lòng đăng nhập để tiếp tục thanh toán.");
+      setFormError(t("Booking.errors.loginRequired"));
       return;
     }
 
     if (!paymentMethod) {
-      setFormError("Vui lòng chọn phương thức thanh toán.");
+      setFormError(t("Booking.errors.selectPaymentMethod"));
       return;
     }
 
@@ -506,7 +502,7 @@ export default function CargoBookingFormFull({
       console.log("🚀 Payment Creation Result:", result);
 
       if (!result) {
-        setFormError("Không thể tạo link thanh toán. Vui lòng thử lại.");
+        setFormError(t("Booking.errors.paymentFailed"));
         return;
       }
 
@@ -524,7 +520,7 @@ export default function CargoBookingFormFull({
       }
     } catch (error) {
       console.error("❌ Error creating payment:", error);
-      setFormError("Đã xảy ra lỗi khi tạo thanh toán. Vui lòng thử lại.");
+      setFormError(t("Booking.errors.paymentError"));
     } finally {
       setPaymentLoading(false);
     }
@@ -537,42 +533,52 @@ export default function CargoBookingFormFull({
           <div className="text-center">
             <CheckCircle className="w-12 h-12 sm:w-16 sm:h-16 text-green-600 mx-auto mb-3 sm:mb-4" />
             <h2 className="text-xl sm:text-2xl font-bold mb-2">
-              Tạo đơn hàng thành công!
+              {t("Booking.success.created")}
             </h2>
           </div>
 
           <div className="mt-4 sm:mt-6 p-3 sm:p-4 bg-green-50 rounded-lg max-w-md mx-auto">
             <div className="space-y-2 text-xs sm:text-sm">
               <div className="flex justify-between gap-2">
-                <span className="font-semibold">Mã đơn hàng:</span>
+                <span className="font-semibold">
+                  {t("Booking.success.orderCode")}:
+                </span>
                 <span className="text-green-700 font-bold truncate">
                   {bookingResult.cargoCode}
                 </span>
               </div>
               <div className="flex justify-between gap-2">
-                <span className="font-semibold">Người nhận:</span>
+                <span className="font-semibold">
+                  {t("Booking.success.receiver")}:
+                </span>
                 <span className="truncate">{bookingResult.receiverName}</span>
               </div>
               <div className="flex justify-between">
-                <span className="font-semibold">Trọng lượng:</span>
+                <span className="font-semibold">
+                  {t("Booking.success.weight")}:
+                </span>
                 <span>{bookingResult.weight} kg</span>
               </div>
               <div className="flex justify-between">
-                <span className="font-semibold">Phí vận chuyển:</span>
+                <span className="font-semibold">
+                  {t("Booking.success.shippingFee")}:
+                </span>
                 <span>
                   {bookingResult.cargoFee.toLocaleString("vi-VN")} VNĐ
                 </span>
               </div>
               {bookingResult.insuranceFee > 0 && (
                 <div className="flex justify-between">
-                  <span className="font-semibold">Phí bảo hiểm:</span>
+                  <span className="font-semibold">
+                    {t("Booking.success.insuranceFee")}:
+                  </span>
                   <span>
                     {bookingResult.insuranceFee.toLocaleString("vi-VN")} VNĐ
                   </span>
                 </div>
               )}
               <div className="flex justify-between pt-2 border-t border-green-200">
-                <span className="font-bold">Tổng tiền:</span>
+                <span className="font-bold">{t("Booking.success.total")}:</span>
                 <span className="text-green-700 font-bold text-base sm:text-lg">
                   {bookingResult.totalAmount.toLocaleString("vi-VN")} VNĐ
                 </span>
@@ -580,9 +586,12 @@ export default function CargoBookingFormFull({
               {bookingResult.uploadedImages &&
                 bookingResult.uploadedImages.length > 0 && (
                   <div className="pt-2 border-t border-green-200">
-                    <span className="font-semibold">Hình ảnh đã tải lên:</span>
+                    <span className="font-semibold">
+                      {t("Booking.success.images")}:
+                    </span>
                     <span className="ml-2">
-                      {bookingResult.uploadedImages.length} ảnh
+                      {bookingResult.uploadedImages.length}{" "}
+                      {t("Booking.success.imagesCount")}
                     </span>
                   </div>
                 )}
@@ -591,7 +600,7 @@ export default function CargoBookingFormFull({
 
           <div className="mt-4 sm:mt-6 text-center">
             <p className="text-sm text-muted-foreground mb-3 sm:mb-4">
-              Vui lòng thanh toán để hoàn tất đơn hàng.
+              {t("Booking.success.paymentPrompt")}
             </p>
 
             {!paymentLink ? (
@@ -603,11 +612,11 @@ export default function CargoBookingFormFull({
                 {paymentLoading ? (
                   <>
                     <Loader2 className="w-5 h-5 animate-spin mr-2" />
-                    Đang tạo link thanh toán...
+                    {t("Booking.payment.creatingLink")}
                   </>
                 ) : (
                   <>
-                    🚀 Thanh toán{" "}
+                    🚀 {t("Booking.success.payButton")}{" "}
                     {bookingResult.totalAmount.toLocaleString("vi-VN")} VNĐ
                   </>
                 )}
@@ -615,8 +624,7 @@ export default function CargoBookingFormFull({
             ) : (
               <div className="space-y-4">
                 <p className="text-sm text-gray-600">
-                  Link thanh toán đã sẵn sàng. Nhấn vào nút bên dưới để tiếp
-                  tục.
+                  {t("Booking.success.paymentLinkReady")}
                 </p>
                 <a
                   href={paymentLink}
@@ -624,7 +632,7 @@ export default function CargoBookingFormFull({
                   rel="noopener noreferrer"
                   className="inline-block w-full max-w-md text-center bg-blue-600 hover:bg-blue-700 text-white py-4 rounded-md font-semibold text-lg"
                 >
-                  Thanh toán ngay
+                  {t("Booking.success.payNow")}
                 </a>
               </div>
             )}
@@ -641,7 +649,7 @@ export default function CargoBookingFormFull({
         <CardHeader className="pb-3 sm:pb-6">
           <CardTitle className="flex items-center gap-2 text-base sm:text-lg">
             <MapPin className="w-4 h-4 sm:w-5 sm:h-5" />
-            Thông tin tuyến đường
+            {t("Booking.routeInfo")}
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-3 sm:space-y-4">
@@ -649,7 +657,7 @@ export default function CargoBookingFormFull({
             <div className="flex items-center justify-center py-6 sm:py-8">
               <Loader2 className="w-5 h-5 sm:w-6 sm:h-6 animate-spin text-blue-600" />
               <span className="ml-2 text-sm text-muted-foreground">
-                Đang tải thông tin chuyến xe...
+                {t("Booking.loadingTrip")}
               </span>
             </div>
           ) : tripDetail && availableLocations.length > 0 ? (
@@ -657,7 +665,9 @@ export default function CargoBookingFormFull({
             <>
               <div className="space-y-3 sm:space-y-0 sm:grid sm:grid-cols-2 sm:gap-4">
                 <div className="space-y-2">
-                  <Label htmlFor="pickup-location">Điểm gửi *</Label>
+                  <Label htmlFor="pickup-location">
+                    {t("Booking.pickupPoint")} *
+                  </Label>
                   <Select
                     value={selectedPickupLocation || ""}
                     onValueChange={(value) => {
@@ -667,7 +677,7 @@ export default function CargoBookingFormFull({
                   >
                     <SelectTrigger id="pickup-location" className="w-full">
                       <SelectValue
-                        placeholder="Chọn điểm gửi hàng"
+                        placeholder={t("Booking.selectPickup")}
                         className="truncate"
                       />
                     </SelectTrigger>
@@ -685,7 +695,9 @@ export default function CargoBookingFormFull({
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="dropoff-location">Điểm nhận *</Label>
+                  <Label htmlFor="dropoff-location">
+                    {t("Booking.dropoffPoint")} *
+                  </Label>
                   <Select
                     value={selectedDropoffLocation || ""}
                     onValueChange={(value) => {
@@ -695,7 +707,7 @@ export default function CargoBookingFormFull({
                   >
                     <SelectTrigger id="dropoff-location" className="w-full">
                       <SelectValue
-                        placeholder="Chọn điểm nhận hàng"
+                        placeholder={t("Booking.selectDropoff")}
                         className="truncate"
                       />
                     </SelectTrigger>
@@ -716,8 +728,7 @@ export default function CargoBookingFormFull({
           ) : (
             <div className="p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
               <p className="text-sm text-muted-foreground">
-                ⚠️ Vui lòng chọn chuyến xe có tripId để sử dụng tính năng đặt ký
-                gửi hàng.
+                ⚠️ {t("Booking.hints.selectTripWarning")}
               </p>
             </div>
           )}
@@ -729,22 +740,22 @@ export default function CargoBookingFormFull({
         <CardHeader className="pb-3 sm:pb-6">
           <CardTitle className="flex items-center gap-2 text-base sm:text-lg">
             <User className="w-4 h-4 sm:w-5 sm:h-5" />
-            {t("senderInfo")}
+            {t("Booking.senderInfo")}
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-3 sm:space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
             <div className="space-y-2">
-              <Label htmlFor="sender-name">{t("name")} *</Label>
+              <Label htmlFor="sender-name">{t("Booking.name")} *</Label>
               <Input
                 id="sender-name"
                 value={senderName}
                 onChange={(e) => setSenderName(e.target.value)}
-                placeholder="Nguyễn Văn A"
+                placeholder={t("Booking.placeholders.senderName")}
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="sender-phone">{t("phone")} *</Label>
+              <Label htmlFor="sender-phone">{t("Booking.phone")} *</Label>
               <Input
                 id="sender-phone"
                 value={senderPhone}
@@ -771,7 +782,7 @@ export default function CargoBookingFormFull({
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
             <div className="space-y-2">
-              <Label htmlFor="sender-email">Email (optional)</Label>
+              <Label htmlFor="sender-email">{t("Booking.emailOptional")}</Label>
               <Input
                 id="sender-email"
                 type="email"
@@ -803,12 +814,12 @@ export default function CargoBookingFormFull({
             </div>
           </div>
           <div className="space-y-2">
-            <Label htmlFor="sender-address">{t("address")} *</Label>
+            <Label htmlFor="sender-address">{t("Booking.address")} *</Label>
             <Textarea
               id="sender-address"
               value={senderAddress}
               onChange={(e) => setSenderAddress(e.target.value)}
-              placeholder="123 Đường ABC, Quận XYZ, TP..."
+              placeholder={t("Booking.placeholders.senderAddress")}
             />
           </div>
         </CardContent>
@@ -819,13 +830,13 @@ export default function CargoBookingFormFull({
         <CardHeader className="pb-3 sm:pb-6">
           <CardTitle className="flex items-center gap-2 text-base sm:text-lg">
             <User className="w-4 h-4 sm:w-5 sm:h-5" />
-            {t("receiverInfo")}
+            {t("Booking.receiverInfo")}
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-3 sm:space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
             <div className="space-y-2">
-              <Label htmlFor="receiver-name">{t("name")} *</Label>
+              <Label htmlFor="receiver-name">{t("Booking.name")} *</Label>
               <Input
                 id="receiver-name"
                 value={receiverName}
@@ -838,7 +849,7 @@ export default function CargoBookingFormFull({
                     });
                   }
                 }}
-                placeholder="Trần Thị B"
+                placeholder={t("Booking.placeholders.receiverName")}
                 className={
                   bookingValidationErrors.receiverName ? "border-red-500" : ""
                 }
@@ -850,7 +861,7 @@ export default function CargoBookingFormFull({
               )}
             </div>
             <div className="space-y-2">
-              <Label htmlFor="receiver-phone">{t("phone")} *</Label>
+              <Label htmlFor="receiver-phone">{t("Booking.phone")} *</Label>
               <Input
                 id="receiver-phone"
                 value={receiverPhone}
@@ -877,7 +888,9 @@ export default function CargoBookingFormFull({
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
             <div className="space-y-2">
-              <Label htmlFor="receiver-email">Email (optional)</Label>
+              <Label htmlFor="receiver-email">
+                {t("Booking.emailOptional")}
+              </Label>
               <Input
                 id="receiver-email"
                 type="email"
@@ -908,12 +921,12 @@ export default function CargoBookingFormFull({
             </div>
           </div>
           <div className="space-y-2">
-            <Label htmlFor="receiver-address">{t("address")} *</Label>
+            <Label htmlFor="receiver-address">{t("Booking.address")} *</Label>
             <Textarea
               id="receiver-address"
               value={receiverAddress}
               onChange={(e) => setReceiverAddress(e.target.value)}
-              placeholder="456 Đường DEF, Quận UVW, TP..."
+              placeholder={t("Booking.placeholders.receiverAddress")}
             />
           </div>
         </CardContent>
@@ -924,7 +937,7 @@ export default function CargoBookingFormFull({
         <CardHeader className="pb-3 sm:pb-6">
           <CardTitle className="flex items-center gap-2 text-base sm:text-lg">
             <Package className="w-4 h-4 sm:w-5 sm:h-5" />
-            {t("packageInfo")}
+            {t("Booking.packageInfo")}
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-3 sm:space-y-4">
@@ -943,15 +956,14 @@ export default function CargoBookingFormFull({
                 <Package className="w-5 h-5" />
                 <div>
                   <p className="font-semibold">
-                    Sức chứa còn lại của chuyến xe
+                    {t("Booking.remainingCapacityLabel")}
                   </p>
                   <p className="text-2xl font-bold mt-1">
                     {remainingCapacity.toFixed(1)} kg
                   </p>
                   {remainingCapacity < 50 && (
                     <p className="text-sm mt-1 text-muted-foreground">
-                      ⚠️ Sức chứa sắp đầy. Vui lòng kiểm tra trọng lượng hàng
-                      hóa.
+                      ⚠️ {t("Booking.hints.capacityWarning")}
                     </p>
                   )}
                 </div>
@@ -963,14 +975,14 @@ export default function CargoBookingFormFull({
             <div className="flex items-center gap-2 p-4 bg-muted rounded-lg">
               <Loader2 className="w-4 h-4 animate-spin" />
               <span className="text-sm text-muted-foreground">
-                Đang kiểm tra sức chứa...
+                {t("Booking.checkingCapacity")}
               </span>
             </div>
           )}
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
             <div className="space-y-2">
-              <Label htmlFor="weight">{t("weight")} (kg) *</Label>
+              <Label htmlFor="weight">{t("Booking.weight")} *</Label>
               <Input
                 id="weight"
                 type="number"
@@ -1001,30 +1013,40 @@ export default function CargoBookingFormFull({
               )}
               {remainingCapacity !== null && weight > remainingCapacity && (
                 <p className="text-xs text-red-600">
-                  ⚠️ Vượt quá sức chứa còn lại ({remainingCapacity.toFixed(1)}
-                  kg)
+                  ⚠️{" "}
+                  {t("Booking.validation.weightExceedsCapacity", {
+                    capacity: remainingCapacity.toFixed(1),
+                  })}
                 </p>
               )}
               {!feeValidationErrors.weight && (
                 <p className="text-xs text-gray-500">
-                  Tối thiểu 0.1kg, tối đa 50kg
+                  {t("Booking.hints.weightLimit")}
                 </p>
               )}
             </div>
             <div className="space-y-2">
-              <Label htmlFor="cargo-type">Loại hàng hóa *</Label>
+              <Label htmlFor="cargo-type">{t("Booking.cargoType")} *</Label>
               <Select value={cargoType} onValueChange={setCargoType}>
                 <SelectTrigger id="cargo-type">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="DOCUMENT">📄 Tài liệu</SelectItem>
-                  <SelectItem value="PACKAGE">📦 Hàng hóa thường</SelectItem>
-                  <SelectItem value="FRAGILE">⚠️ Hàng dễ vỡ</SelectItem>
-                  <SelectItem value="ELECTRONICS">
-                    💻 Thiết bị điện tử
+                  <SelectItem value="DOCUMENT">
+                    📄 {t("Booking.cargoTypes.document")}
                   </SelectItem>
-                  <SelectItem value="OTHER">� Khác</SelectItem>
+                  <SelectItem value="PACKAGE">
+                    📦 {t("Booking.cargoTypes.package")}
+                  </SelectItem>
+                  <SelectItem value="FRAGILE">
+                    ⚠️ {t("Booking.cargoTypes.fragile")}
+                  </SelectItem>
+                  <SelectItem value="ELECTRONICS">
+                    💻 {t("Booking.cargoTypes.electronics")}
+                  </SelectItem>
+                  <SelectItem value="OTHER">
+                    ❓ {t("Booking.cargoTypes.other")}
+                  </SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -1032,10 +1054,10 @@ export default function CargoBookingFormFull({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
             <div className="space-y-2">
-              <Label htmlFor="dimensions">Kích thước (LxWxH cm)</Label>
+              <Label htmlFor="dimensions">{t("Booking.dimensions")}</Label>
               <Input
                 id="dimensions"
-                placeholder="Ví dụ: 30x20x10"
+                placeholder={t("Booking.hints.dimensionsFormat")}
                 value={dimensions}
                 onChange={(e) => {
                   setDimensions(e.target.value);
@@ -1057,7 +1079,9 @@ export default function CargoBookingFormFull({
               )}
             </div>
             <div className="space-y-2">
-              <Label htmlFor="declared-value">Giá trị khai báo (VNĐ)</Label>
+              <Label htmlFor="declared-value">
+                {t("Booking.declaredValue")}
+              </Label>
               <Input
                 id="declared-value"
                 type="number"
@@ -1073,7 +1097,7 @@ export default function CargoBookingFormFull({
                     });
                   }
                 }}
-                placeholder="5000000"
+                placeholder={t("Booking.placeholders.declaredValue")}
                 className={
                   feeValidationErrors.declaredValue ? "border-red-500" : ""
                 }
@@ -1084,13 +1108,13 @@ export default function CargoBookingFormFull({
                 </p>
               )}
               <p className="text-xs text-muted-foreground">
-                Để tính phí bảo hiểm (1% giá trị hàng)
+                {t("Booking.hints.insuranceFee")}
               </p>
             </div>
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="description">{t("description")} *</Label>
+            <Label htmlFor="description">{t("Booking.description")} *</Label>
             <Textarea
               id="description"
               value={description}
@@ -1103,7 +1127,7 @@ export default function CargoBookingFormFull({
                   });
                 }
               }}
-              placeholder="Quần áo, sách, đồ dùng cá nhân..."
+              placeholder={t("Booking.placeholders.description")}
               className={
                 bookingValidationErrors.description ? "border-red-500" : ""
               }
@@ -1114,7 +1138,7 @@ export default function CargoBookingFormFull({
               </p>
             )}
             <p className="text-xs text-muted-foreground">
-              {description.length}/500 ký tự
+              {description.length}/500 {t("Booking.chars")}
             </p>
           </div>
 
@@ -1122,11 +1146,11 @@ export default function CargoBookingFormFull({
           <div className="space-y-2">
             <Label className="flex items-center gap-2">
               <ImageIcon className="w-4 h-4" />
-              Hình ảnh kiện hàng
+              {t("Booking.cargoImages")}
             </Label>
             <ImageUpload maxImages={5} onImagesChange={setCargoImages} />
             <p className="text-xs text-muted-foreground">
-              Upload ảnh kiện hàng để xác nhận tình trạng ban đầu (tùy chọn)
+              {t("Booking.hints.uploadImages")}
             </p>
           </div>
 
@@ -1138,14 +1162,14 @@ export default function CargoBookingFormFull({
             disabled={feeLoading}
           >
             <Calculator className="w-4 h-4 mr-2" />
-            {t("calculatePrice")}
+            {t("Booking.calculatePrice")}
           </Button>
 
           {feeLoading && (
             <div className="flex items-center gap-2 p-3">
               <Loader2 className="w-4 h-4 animate-spin" />
               <span className="text-sm text-muted-foreground">
-                Đang tính giá...
+                {t("Booking.calculating")}
               </span>
             </div>
           )}
@@ -1153,14 +1177,16 @@ export default function CargoBookingFormFull({
           {calculatedPrice !== null && (
             <div className="p-4 bg-blue-50 dark:bg-blue-950 rounded-lg border border-blue-200 dark:border-blue-800">
               <div className="text-sm text-muted-foreground mb-1">
-                Tổng chi phí
+                {t("Booking.totalFee")}
               </div>
               <div className="text-3xl font-bold text-blue-600 dark:text-blue-400">
                 {calculatedPrice.toLocaleString("vi-VN")} ₫
               </div>
               {feeResult && (
                 <div className="mt-3 text-sm text-muted-foreground">
-                  <div className="font-medium mb-1">Chi tiết:</div>
+                  <div className="font-medium mb-1">
+                    {t("Booking.details")}:
+                  </div>
                   <ul className="list-disc pl-5 space-y-1">
                     {Object.entries(feeResult.breakdown).map(([k, v]) => (
                       <li key={k}>{String(v)}</li>
@@ -1174,11 +1200,11 @@ export default function CargoBookingFormFull({
           {/* Additional options */}
           <Card>
             <CardHeader>
-              <CardTitle>Tuỳ chọn & Thanh toán</CardTitle>
+              <CardTitle>{t("Booking.optionsAndPayment")}</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="space-y-2">
-                <Label htmlFor="pickup-notes">Ghi chú lấy hàng</Label>
+                <Label htmlFor="pickup-notes">{t("Booking.pickupNotes")}</Label>
                 <Textarea
                   id="pickup-notes"
                   value={pickupNotes}
@@ -1191,7 +1217,7 @@ export default function CargoBookingFormFull({
                       });
                     }
                   }}
-                  placeholder="Ghi chú với nhân viên lấy hàng"
+                  placeholder={t("Booking.placeholders.pickupNotes")}
                   className={
                     bookingValidationErrors.pickupNotes ? "border-red-500" : ""
                   }
@@ -1202,12 +1228,14 @@ export default function CargoBookingFormFull({
                   </p>
                 )}
                 <p className="text-xs text-muted-foreground">
-                  {pickupNotes.length}/500 ký tự
+                  {pickupNotes.length}/500 {t("Booking.chars")}
                 </p>
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="dropoff-notes">Ghi chú giao hàng</Label>
+                <Label htmlFor="dropoff-notes">
+                  {t("Booking.dropoffNotes")}
+                </Label>
                 <Textarea
                   id="dropoff-notes"
                   value={dropoffNotes}
@@ -1220,7 +1248,7 @@ export default function CargoBookingFormFull({
                       });
                     }
                   }}
-                  placeholder="Ghi chú cho người giao nhận"
+                  placeholder={t("Booking.placeholders.dropoffNotes")}
                   className={
                     bookingValidationErrors.dropoffNotes ? "border-red-500" : ""
                   }
@@ -1231,12 +1259,14 @@ export default function CargoBookingFormFull({
                   </p>
                 )}
                 <p className="text-xs text-muted-foreground">
-                  {dropoffNotes.length}/500 ký tự
+                  {dropoffNotes.length}/500 {t("Booking.chars")}
                 </p>
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="special-instructions">Hướng dẫn đặc biệt</Label>
+                <Label htmlFor="special-instructions">
+                  {t("Booking.specialInstructions")}
+                </Label>
                 <Textarea
                   id="special-instructions"
                   value={specialInstructions}
@@ -1249,7 +1279,7 @@ export default function CargoBookingFormFull({
                       });
                     }
                   }}
-                  placeholder="Ví dụ: không đặt trên ghế, giao trong giờ hành chính..."
+                  placeholder={t("Booking.placeholders.specialInstructions")}
                   className={
                     bookingValidationErrors.specialInstructions
                       ? "border-red-500"
@@ -1262,7 +1292,7 @@ export default function CargoBookingFormFull({
                   </p>
                 )}
                 <p className="text-xs text-muted-foreground">
-                  {specialInstructions.length}/1000 ký tự
+                  {specialInstructions.length}/1000 {t("Booking.chars")}
                 </p>
               </div>
 
@@ -1273,11 +1303,15 @@ export default function CargoBookingFormFull({
                   checked={needsInsurance}
                   onChange={(e) => setNeedsInsurance(e.target.checked)}
                 />
-                <Label htmlFor="needs-insurance">Cần mua bảo hiểm</Label>
+                <Label htmlFor="needs-insurance">
+                  {t("Booking.needsInsurance")}
+                </Label>
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="payment-method">Phương thức thanh toán</Label>
+                <Label htmlFor="payment-method">
+                  {t("Booking.paymentMethod")}
+                </Label>
                 <Select
                   value={paymentMethod ?? ""}
                   onValueChange={(v) => {
@@ -1286,14 +1320,22 @@ export default function CargoBookingFormFull({
                   }}
                 >
                   <SelectTrigger id="payment-method">
-                    <SelectValue placeholder="Chọn phương thức" />
+                    <SelectValue
+                      placeholder={t("Booking.selectPaymentMethod")}
+                    />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="CASH">Tiền mặt</SelectItem>
-                    <SelectItem value="VNPAY">VNPAY</SelectItem>
-                    <SelectItem value="PAYPAL">PayPal</SelectItem>
+                    <SelectItem value="CASH">
+                      {t("Booking.paymentMethods.cash")}
+                    </SelectItem>
+                    <SelectItem value="VNPAY">
+                      {t("Booking.paymentMethods.vnpay")}
+                    </SelectItem>
+                    <SelectItem value="PAYPAL">
+                      {t("Booking.paymentMethods.paypal")}
+                    </SelectItem>
                     <SelectItem value="SIMULATION">
-                      Simulation (Test)
+                      {t("Booking.paymentMethods.simulation")}
                     </SelectItem>
                   </SelectContent>
                 </Select>
@@ -1317,7 +1359,7 @@ export default function CargoBookingFormFull({
           className="flex-1 order-2 sm:order-1"
           onClick={() => router.back()}
         >
-          Hủy
+          {t("Booking.cancel")}
         </Button>
         <Button
           type="submit"
@@ -1327,12 +1369,12 @@ export default function CargoBookingFormFull({
           {creatingBooking ? (
             <>
               <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-              Đang tạo đơn hàng...
+              {t("Booking.creatingOrder")}
             </>
           ) : (
             <>
               <Package className="w-4 h-4 mr-2" />
-              Tạo đơn hàng
+              {t("Booking.createOrder")}
             </>
           )}
         </Button>

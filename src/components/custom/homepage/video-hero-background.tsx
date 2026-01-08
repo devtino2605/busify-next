@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 
 interface VideoHeroBackgroundProps {
   videoSrc: string;
@@ -14,55 +14,16 @@ const VideoHeroBackground = ({
   className = "",
 }: VideoHeroBackgroundProps) => {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [isLoaded, setIsLoaded] = useState(false);
 
   useEffect(() => {
     const video = videoRef.current;
-    if (!video) {
-      console.log("Video ref not found");
-      return;
-    }
+    if (!video) return;
 
-    console.log("Video element found, loading:", videoSrc);
-
-    // Ensure video plays on mount
-    const playVideo = async () => {
-      try {
-        console.log("Attempting to play video...");
-        await video.play();
-        console.log("Video playing successfully!");
-        setIsLoaded(true);
-      } catch (error) {
-        console.error("Video autoplay failed:", error);
-        console.log("Showing poster instead");
-        setIsLoaded(true); // Show poster if autoplay fails
-      }
-    };
-
-    // Handle video loaded
-    const handleLoadedData = () => {
-      console.log("Video data loaded");
-      playVideo();
-    };
-
-    const handleError = (e: Event) => {
-      console.error("Video loading error:", e);
-    };
-
-    video.addEventListener("loadeddata", handleLoadedData);
-    video.addEventListener("error", handleError);
-
-    // Try to play immediately if already loaded
-    if (video.readyState >= 2) {
-      console.log("Video already loaded, playing now");
-      playVideo();
-    }
-
-    return () => {
-      video.removeEventListener("loadeddata", handleLoadedData);
-      video.removeEventListener("error", handleError);
-    };
-  }, [videoSrc]);
+    // Simple autoplay attempt
+    video.play().catch(() => {
+      // Silently fail - video will show poster
+    });
+  }, []);
 
   return (
     <div className={`absolute inset-0 overflow-hidden ${className}`}>
@@ -72,17 +33,14 @@ const VideoHeroBackground = ({
         loop
         muted
         playsInline
+        preload="none"
         poster={posterSrc}
-        className={`w-full h-full object-cover transition-opacity duration-1000 ${
-          isLoaded ? "opacity-100" : "opacity-0"
-        }`}
+        className="w-full h-full object-cover"
         style={{
           filter: "brightness(0.7) contrast(1.1) saturate(1.2)",
         }}
       >
         <source src={videoSrc} type="video/mp4" />
-        <source src={videoSrc.replace(".mp4", ".webm")} type="video/webm" />
-        Your browser does not support the video tag.
       </video>
 
       {/* Enhanced gradient overlays */}

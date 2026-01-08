@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import { useSession } from "next-auth/react";
+import { useTranslations } from "next-intl";
+import Image from "next/image";
 import { z } from "zod";
 import {
   Sheet,
@@ -46,16 +48,17 @@ import { createCargoPayment, cancelCargoBooking } from "@/lib/data/cargo";
 import { toast } from "sonner";
 
 // Zod schema for cancel reason validation (match backend)
-const cancelReasonSchema = z.object({
-  reason: z
-    .string()
-    .min(10, "Lý do hủy phải từ 10-500 ký tự")
-    .max(500, "Lý do hủy phải từ 10-500 ký tự")
-    .trim()
-    .refine((val) => val.length > 0, {
-      message: "Lý do hủy không được để trống",
-    }),
-});
+const createCancelReasonSchema = (t: (key: string) => string) =>
+  z.object({
+    reason: z
+      .string()
+      .min(10, t("cancelReasonError"))
+      .max(500, t("cancelReasonError"))
+      .trim()
+      .refine((val) => val.length > 0, {
+        message: t("cancelReasonEmpty"),
+      }),
+  });
 
 interface CargoBooking {
   cargoBookingId: number;
@@ -108,51 +111,6 @@ interface CargoDetailSheetProps {
   onCargoCancelled?: () => void;
 }
 
-const getStatusInfo = (status: string) => {
-  const statusMap: Record<
-    string,
-    { className: string; text: string; icon?: React.ReactNode }
-  > = {
-    PENDING: {
-      className: "bg-yellow-100 text-yellow-800 border-yellow-300",
-      text: "Chờ xác nhận",
-      icon: <Clock className="w-4 h-4" />,
-    },
-    CONFIRMED: {
-      className: "bg-blue-100 text-blue-800 border-blue-300",
-      text: "Đã xác nhận",
-      icon: <CheckCircle className="w-4 h-4" />,
-    },
-    PICKED_UP: {
-      className: "bg-purple-100 text-purple-800 border-purple-300",
-      text: "Đã lấy hàng",
-    },
-    IN_TRANSIT: {
-      className: "bg-indigo-100 text-indigo-800 border-indigo-300",
-      text: "Đang vận chuyển",
-      icon: <Truck className="w-4 h-4" />,
-    },
-    DELIVERED: {
-      className: "bg-green-100 text-green-800 border-green-300",
-      text: "Đã giao hàng",
-      icon: <CheckCircle className="w-4 h-4" />,
-    },
-    CANCELLED: {
-      className: "bg-red-100 text-red-800 border-red-300",
-      text: "Đã hủy",
-      icon: <XCircle className="w-4 h-4" />,
-    },
-  };
-
-  return (
-    statusMap[status.toUpperCase()] || {
-      className: "bg-gray-100 text-gray-800 border-gray-300",
-      text: status,
-      icon: <AlertCircle className="w-4 h-4" />,
-    }
-  );
-};
-
 // Calculate refund percentage for cargo
 const calculateRefundPercentage = (
   createdAt: string,
@@ -183,6 +141,8 @@ export function CargoDetailSheet({
   onCargoCancelled,
 }: CargoDetailSheetProps) {
   const { data: session } = useSession();
+  const t = useTranslations("Cargo.Details");
+  const tStatus = useTranslations("About.MyCargo.status");
   const [paymentLoading, setPaymentLoading] = useState(false);
   const [selectedPaymentMethod, setSelectedPaymentMethod] =
     useState<string>("VNPAY");
@@ -192,6 +152,51 @@ export function CargoDetailSheet({
   const [cancelReasonError, setCancelReasonError] = useState<string | null>(
     null
   );
+
+  const getStatusInfo = (status: string) => {
+    const statusMap: Record<
+      string,
+      { className: string; text: string; icon?: React.ReactNode }
+    > = {
+      PENDING: {
+        className: "bg-yellow-100 text-yellow-800 border-yellow-300",
+        text: tStatus("PENDING"),
+        icon: <Clock className="w-4 h-4" />,
+      },
+      CONFIRMED: {
+        className: "bg-blue-100 text-blue-800 border-blue-300",
+        text: tStatus("CONFIRMED"),
+        icon: <CheckCircle className="w-4 h-4" />,
+      },
+      PICKED_UP: {
+        className: "bg-purple-100 text-purple-800 border-purple-300",
+        text: tStatus("PICKED_UP"),
+      },
+      IN_TRANSIT: {
+        className: "bg-indigo-100 text-indigo-800 border-indigo-300",
+        text: tStatus("IN_TRANSIT"),
+        icon: <Truck className="w-4 h-4" />,
+      },
+      DELIVERED: {
+        className: "bg-green-100 text-green-800 border-green-300",
+        text: tStatus("DELIVERED"),
+        icon: <CheckCircle className="w-4 h-4" />,
+      },
+      CANCELLED: {
+        className: "bg-red-100 text-red-800 border-red-300",
+        text: tStatus("CANCELLED"),
+        icon: <XCircle className="w-4 h-4" />,
+      },
+    };
+
+    return (
+      statusMap[status.toUpperCase()] || {
+        className: "bg-gray-100 text-gray-800 border-gray-300",
+        text: status,
+        icon: <AlertCircle className="w-4 h-4" />,
+      }
+    );
+  };
 
   const formatCurrency = (amount: number) => {
     return new Intl.NumberFormat("vi-VN", {
@@ -212,7 +217,7 @@ export function CargoDetailSheet({
 
   const handlePayment = async () => {
     if (!cargo || !session?.user?.accessToken) {
-      alert("Vui lòng đăng nhập để tiếp tục thanh toán.");
+      alert(t("alerts.loginRequired"));
       return;
     }
 
@@ -230,7 +235,7 @@ export function CargoDetailSheet({
       });
 
       if (!result) {
-        alert("Không thể tạo link thanh toán. Vui lòng thử lại.");
+        alert(t("alerts.paymentLinkError"));
         return;
       }
 
@@ -241,21 +246,19 @@ export function CargoDetailSheet({
         window.location.href = result.paymentUrl;
       } else if (result.status === "completed") {
         // SIMULATION: Payment completed immediately
-        toast.success("Thanh toán thành công! Đơn hàng đã được xác nhận.");
+        toast.success(t("toast.paymentSuccess"));
         onClose();
         if (onCargoCancelled) {
           onCargoCancelled(); // Refresh cargo list
         }
       } else {
         // CASH or other methods without URL
-        toast.info(
-          "Thanh toán đã được ghi nhận. Vui lòng thanh toán khi nhận hàng."
-        );
+        toast.info(t("toast.paymentCash"));
         onClose();
       }
     } catch (error) {
       console.error("❌ Error creating payment:", error);
-      alert("Đã xảy ra lỗi khi tạo thanh toán. Vui lòng thử lại.");
+      alert(t("alerts.paymentError"));
     } finally {
       setPaymentLoading(false);
     }
@@ -263,19 +266,20 @@ export function CargoDetailSheet({
 
   const handleCancelCargo = async () => {
     if (!cargo || !session?.user?.accessToken) {
-      toast.error("Vui lòng đăng nhập để hủy đơn hàng.");
+      toast.error(t("toast.loginToCancel"));
       return;
     }
 
     // Validate with Zod
+    const cancelReasonSchema = createCancelReasonSchema(t);
     const validation = cancelReasonSchema.safeParse({
       reason: cancelReason,
     });
 
     if (!validation.success) {
       const errorMessage = validation.error.issues[0]?.message;
-      setCancelReasonError(errorMessage || "Lý do hủy không hợp lệ");
-      toast.error(errorMessage || "Lý do hủy không hợp lệ");
+      setCancelReasonError(errorMessage || t("toast.invalidCancelReason"));
+      toast.error(errorMessage || t("toast.invalidCancelReason"));
       return;
     }
 
@@ -289,7 +293,7 @@ export function CargoDetailSheet({
       });
 
       if (result) {
-        toast.success("Hủy đơn hàng thành công!");
+        toast.success(t("toast.cancelSuccess"));
         setIsCancelConfirmOpen(false);
         setCancelReason("");
         setCancelReasonError(null);
@@ -300,11 +304,11 @@ export function CargoDetailSheet({
           onCargoCancelled();
         }
       } else {
-        toast.error("Không thể hủy đơn hàng. Vui lòng thử lại.");
+        toast.error(t("toast.cancelError"));
       }
     } catch (error) {
       console.error("❌ Error cancelling cargo:", error);
-      toast.error("Đã xảy ra lỗi khi hủy đơn hàng.");
+      toast.error(t("toast.cancelFailed"));
     } finally {
       setIsCancelling(false);
     }
@@ -333,10 +337,10 @@ export function CargoDetailSheet({
           <div className="flex items-center justify-between">
             <div>
               <SheetTitle className="text-xl font-bold">
-                Chi tiết kiện hàng
+                {t("title")}
               </SheetTitle>
               <SheetDescription className="text-sm text-gray-600">
-                Mã kiện hàng:{" "}
+                {t("cargoCode")}:{" "}
                 <span className="font-semibold">{cargo.cargoCode}</span>
               </SheetDescription>
             </div>
@@ -355,7 +359,7 @@ export function CargoDetailSheet({
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-lg">
                 <Truck className="w-5 h-5 text-blue-600" />
-                Thông tin tuyến đường
+                {t("routeInfo")}
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
@@ -363,7 +367,7 @@ export function CargoDetailSheet({
                 <p className="font-semibold text-lg mb-3">{cargo.routeName}</p>
                 {cargo.busOperatorName && (
                   <p className="text-sm text-gray-600 mb-3">
-                    Nhà xe: {cargo.busOperatorName}
+                    {t("busOperator")}: {cargo.busOperatorName}
                   </p>
                 )}
                 <div className="flex items-center gap-4">
@@ -372,7 +376,7 @@ export function CargoDetailSheet({
                       <MapPin className="w-5 h-5 text-blue-600 flex-shrink-0 mt-1" />
                       <div>
                         <p className="text-xs text-gray-600 mb-1">
-                          Điểm gửi hàng
+                          {t("pickupLocation")}
                         </p>
                         <p className="font-semibold">
                           {cargo.pickupLocationName}
@@ -386,7 +390,7 @@ export function CargoDetailSheet({
                       <MapPin className="w-5 h-5 text-green-600 flex-shrink-0 mt-1" />
                       <div>
                         <p className="text-xs text-gray-600 mb-1">
-                          Điểm nhận hàng
+                          {t("dropoffLocation")}
                         </p>
                         <p className="font-semibold">
                           {cargo.dropoffLocationName}
@@ -398,17 +402,21 @@ export function CargoDetailSheet({
               </div>
               <div className="flex items-center gap-2 text-sm text-gray-600">
                 <Clock className="w-4 h-4" />
-                <span>Khởi hành: {formatDateTime(cargo.departureTime)}</span>
+                <span>
+                  {t("departure")}: {formatDateTime(cargo.departureTime)}
+                </span>
               </div>
               {cargo.bus && (
                 <div className="flex items-center justify-between p-3 bg-accent rounded-lg">
                   <div className="flex items-center gap-2">
                     <Truck className="w-4 h-4 text-gray-400" />
-                    <span className="text-sm font-medium">Loại xe:</span>
+                    <span className="text-sm font-medium">{t("busType")}:</span>
                     <span className="text-sm">{cargo.bus.model}</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className="text-sm font-medium">Biển số:</span>
+                    <span className="text-sm font-medium">
+                      {t("licensePlate")}:
+                    </span>
                     <span className="text-sm">{cargo.bus.licensePlate}</span>
                   </div>
                 </div>
@@ -416,11 +424,11 @@ export function CargoDetailSheet({
               <div className="flex items-center gap-4 text-sm text-gray-600">
                 <span className="flex items-center gap-1">
                   <Calendar className="w-4 h-4" />
-                  Đặt hàng: {formatDateTime(cargo.createdAt)}
+                  {t("bookingDate")}: {formatDateTime(cargo.createdAt)}
                 </span>
                 {cargo.deliveredAt && (
                   <span className="flex items-center gap-1 text-green-600">
-                    ✓ Đã giao: {formatDateTime(cargo.deliveredAt)}
+                    ✓ {t("deliveredDate")}: {formatDateTime(cargo.deliveredAt)}
                   </span>
                 )}
               </div>
@@ -433,7 +441,7 @@ export function CargoDetailSheet({
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-purple-700 text-base">
                   <User className="w-4 h-4" />
-                  Người gửi
+                  {t("sender")}
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-3">
@@ -452,7 +460,7 @@ export function CargoDetailSheet({
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-green-700 text-base">
                   <User className="w-4 h-4" />
-                  Người nhận
+                  {t("receiver")}
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-3">
@@ -473,13 +481,13 @@ export function CargoDetailSheet({
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-lg">
                 <Box className="w-5 h-5 text-blue-600" />
-                Chi tiết hàng hóa
+                {t("cargoDetails")}
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="grid grid-cols-2 gap-3">
                 <div className="p-3 bg-gray-50 rounded">
-                  <p className="text-xs text-gray-600 mb-1">Loại hàng</p>
+                  <p className="text-xs text-gray-600 mb-1">{t("cargoType")}</p>
                   <p className="font-semibold text-sm">
                     {cargo.cargoTypeDisplay}
                   </p>
@@ -487,7 +495,7 @@ export function CargoDetailSheet({
                 <div className="p-3 bg-gray-50 rounded">
                   <p className="text-xs text-gray-600 mb-1 flex items-center gap-1">
                     <Weight className="w-3 h-3" />
-                    Trọng lượng
+                    {t("weight")}
                   </p>
                   <p className="font-semibold text-sm">{cargo.weight} kg</p>
                 </div>
@@ -501,7 +509,7 @@ export function CargoDetailSheet({
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-lg">
                   <ImageIcon className="w-5 h-5 text-purple-600" />
-                  Hình ảnh kiện hàng
+                  {t("cargoImages")}
                 </CardTitle>
               </CardHeader>
               <CardContent>
@@ -512,17 +520,17 @@ export function CargoDetailSheet({
                       className="relative aspect-square rounded-lg overflow-hidden border border-gray-200 hover:border-blue-400 transition-colors cursor-pointer"
                       onClick={() => window.open(imageUrl, "_blank")}
                     >
-                      <img
+                      <Image
                         src={imageUrl}
-                        alt={`Hình ảnh kiện hàng ${index + 1}`}
-                        className="w-full h-full object-cover hover:scale-105 transition-transform"
+                        alt={`${t("imageAlt")} ${index + 1}`}
+                        fill
+                        sizes="(max-width: 768px) 50vw, 33vw"
+                        className="object-cover hover:scale-105 transition-transform"
                       />
                     </div>
                   ))}
                 </div>
-                <p className="text-xs text-gray-500 mt-2">
-                  Nhấn vào ảnh để xem kích thước đầy đủ
-                </p>
+                <p className="text-xs text-gray-500 mt-2">{t("clickToView")}</p>
               </CardContent>
             </Card>
           )}
@@ -532,12 +540,12 @@ export function CargoDetailSheet({
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-lg">
                 <DollarSign className="w-5 h-5 text-green-600" />
-                Thông tin thanh toán
+                {t("paymentInfo")}
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">
               <div className="flex justify-between items-center">
-                <span className="font-semibold text-lg">Tổng cộng</span>
+                <span className="font-semibold text-lg">{t("total")}</span>
                 <span className="font-bold text-xl text-green-600">
                   {formatCurrency(cargo.totalAmount)}
                 </span>
@@ -546,20 +554,23 @@ export function CargoDetailSheet({
               {/* Payment History */}
               {cargo.payment?.timestamp ? (
                 <div className="mt-4 pt-4 border-t">
-                  <h5 className="font-medium mb-3">Lịch sử thanh toán:</h5>
+                  <h5 className="font-medium mb-3">{t("paymentHistory")}:</h5>
                   <div className="p-3 border rounded-lg bg-green-50">
                     <div className="flex items-center justify-between mb-2">
                       <span className="font-medium">
                         {formatCurrency(cargo.payment.amount)}
                       </span>
                       <Badge variant="default" className="bg-green-600">
-                        Thành công
+                        {t("success")}
                       </Badge>
                     </div>
                     <div className="text-sm text-gray-600 space-y-1">
-                      <p>Phương thức: {cargo.payment.method}</p>
                       <p>
-                        Thời gian: {formatDateTime(cargo.payment.timestamp)}
+                        {t("paymentMethod")}: {cargo.payment.method}
+                      </p>
+                      <p>
+                        {t("paymentTime")}:{" "}
+                        {formatDateTime(cargo.payment.timestamp)}
                       </p>
                     </div>
                   </div>
@@ -572,17 +583,16 @@ export function CargoDetailSheet({
                         <AlertCircle className="w-5 h-5 text-orange-600 flex-shrink-0 mt-0.5" />
                         <div className="flex-1">
                           <p className="font-medium text-orange-900 mb-1">
-                            Chưa thanh toán
+                            {t("notPaid")}
                           </p>
                           <p className="text-sm text-orange-700 mb-3">
-                            Vui lòng hoàn tất thanh toán để xác nhận đơn hàng
-                            của bạn
+                            {t("notPaidDesc")}
                           </p>
 
                           {/* Payment Method Selection */}
                           <div className="mb-3">
                             <label className="text-sm font-medium text-orange-900 mb-2 block">
-                              Phương thức thanh toán:
+                              {t("paymentMethodLabel")}:
                             </label>
                             <select
                               value={selectedPaymentMethod}
@@ -594,9 +604,9 @@ export function CargoDetailSheet({
                             >
                               <option value="VNPAY">VNPAY</option>
                               <option value="PAYPAL">PayPal</option>
-                              <option value="CASH">Tiền mặt</option>
+                              <option value="CASH">{t("cash")}</option>
                               <option value="SIMULATION">
-                                Simulation (Test)
+                                {t("simulationTest")}
                               </option>
                             </select>
                           </div>
@@ -609,12 +619,13 @@ export function CargoDetailSheet({
                             {paymentLoading ? (
                               <>
                                 <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                                Đang xử lý...
+                                {t("processing")}
                               </>
                             ) : (
                               <>
                                 <DollarSign className="w-4 h-4 mr-2" />
-                                Thanh toán {formatCurrency(cargo.totalAmount)}
+                                {t("payButton")}{" "}
+                                {formatCurrency(cargo.totalAmount)}
                               </>
                             )}
                           </Button>
@@ -638,7 +649,7 @@ export function CargoDetailSheet({
                   className="w-full"
                 >
                   <XCircle className="w-4 h-4 mr-2" />
-                  {isCancelling ? "Đang hủy..." : "Hủy đơn hàng"}
+                  {isCancelling ? t("cancelling") : t("cancelOrder")}
                 </Button>
               </CardContent>
             </Card>
@@ -650,11 +661,10 @@ export function CargoDetailSheet({
       <Dialog open={isCancelConfirmOpen} onOpenChange={setIsCancelConfirmOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Xác nhận hủy đơn hàng</DialogTitle>
+            <DialogTitle>{t("confirmCancelTitle")}</DialogTitle>
             <DialogDescription>
-              Bạn sẽ được hoàn {refundPercentage}% số tiền đã thanh toán.
-              {refundPercentage === 0 &&
-                " Lưu ý: Bạn sẽ không được hoàn tiền nếu hủy đơn hàng."}
+              {t("refundInfo", { percent: refundPercentage })}
+              {refundPercentage === 0 && ` ${t("noRefundWarning")}`}
             </DialogDescription>
           </DialogHeader>
 
@@ -663,22 +673,22 @@ export function CargoDetailSheet({
             <div className="p-4 bg-blue-50 rounded-lg border border-blue-200">
               <h4 className="font-semibold text-sm mb-2 flex items-center gap-2">
                 <AlertCircle className="w-4 h-4 text-blue-600" />
-                Chính sách hủy đơn hàng
+                {t("cancelPolicy")}
               </h4>
               <ul className="text-sm text-gray-700 space-y-1">
-                <li>• Hủy trong 24h đầu sau khi đặt: Hoàn 100%</li>
-                <li>• Hủy trước 24h khi lấy hàng: Hoàn 70%</li>
-                <li>• Hủy trong 24h trước khi lấy hàng: Không hoàn tiền</li>
+                <li>• {t("cancelPolicy24h")}</li>
+                <li>• {t("cancelPolicyBefore24h")}</li>
+                <li>• {t("cancelPolicyWithin24h")}</li>
               </ul>
             </div>
 
             {/* Reason Input */}
             <div className="space-y-2">
               <label className="text-sm font-medium">
-                Lý do hủy đơn hàng <span className="text-red-500">*</span>
+                {t("cancelReason")} <span className="text-red-500">*</span>
               </label>
               <Textarea
-                placeholder="Vui lòng nhập lý do hủy đơn hàng (10-500 ký tự)..."
+                placeholder={t("cancelReasonPlaceholder")}
                 value={cancelReason}
                 onChange={(e) => {
                   setCancelReason(e.target.value);
@@ -698,10 +708,11 @@ export function CargoDetailSheet({
                     cancelReasonError ? "text-red-500" : "text-gray-500"
                   }
                 >
-                  {cancelReasonError || `${cancelReason.length}/500 ký tự`}
+                  {cancelReasonError ||
+                    t("charCount", { count: cancelReason.length })}
                 </span>
                 {cancelReason.length > 0 && cancelReason.length < 10 && (
-                  <span className="text-orange-500">Tối thiểu 10 ký tự</span>
+                  <span className="text-orange-500">{t("minChars")}</span>
                 )}
               </div>
             </div>
@@ -717,7 +728,7 @@ export function CargoDetailSheet({
               }}
               disabled={isCancelling}
             >
-              Đóng
+              {t("close")}
             </Button>
             <Button
               variant="destructive"
@@ -731,10 +742,10 @@ export function CargoDetailSheet({
               {isCancelling ? (
                 <>
                   <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                  Đang xử lý...
+                  {t("processing")}
                 </>
               ) : (
-                "Xác nhận hủy"
+                t("confirmCancel")
               )}
             </Button>
           </DialogFooter>
