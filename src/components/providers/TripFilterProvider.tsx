@@ -27,6 +27,11 @@ export const TripFilterProvider = ({ children }: TripFilterProviderProps) => {
   );
 
   useEffect(() => {
+    // Only fetch trips if query is defined (user has applied filters)
+    if (!query) {
+      return;
+    }
+
     // get current time zone
     const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
     const fetchTrips = async () => {

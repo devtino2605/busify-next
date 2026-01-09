@@ -34,10 +34,32 @@ const HomeSearchForm = ({
   const filter = useTripFilter();
   const navigate = useRouter();
 
+  // Helper to parse string date back to Date object
+  const parseDate = (dateStr: string | undefined): Date | undefined => {
+    if (!dateStr) return undefined;
+    return new Date(dateStr);
+  };
+
+  // Helper function to format date to YYYY-MM-DD in local timezone
+  const formatDateForAPI = (date: Date | undefined): string | undefined => {
+    if (!date) return undefined;
+
+    // Get local date components
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
+    const hours = String(date.getHours()).padStart(2, "0");
+    const minutes = String(date.getMinutes()).padStart(2, "0");
+    const seconds = String(date.getSeconds()).padStart(2, "0");
+
+    // Return ISO-like format in local timezone
+    return `${year}-${month}-${day}T${hours}:${minutes}:${seconds}`;
+  };
+
   const form = useForm<HomeSearchFormValues>({
     defaultValues: {
-      departureDate: filter.query?.departureDate,
-      untilTime: filter.query?.untilTime,
+      departureDate: parseDate(filter.query?.departureDate),
+      untilTime: parseDate(filter.query?.untilTime),
       startCity: filter.query?.startCity,
       endCity: filter.query?.endCity,
       availableSeats: filter.query?.availableSeats || 1,
@@ -51,7 +73,8 @@ const HomeSearchForm = ({
   const onSubmit = async () => {
     const allValues = form.getValues();
     filter.handleApplyFilters({
-      departureDate: allValues.departureDate,
+      departureDate: formatDateForAPI(allValues.departureDate),
+      untilTime: formatDateForAPI(allValues.untilTime),
       startCity: allValues.startCity,
       endCity: allValues.endCity,
       availableSeats: allValues.availableSeats ?? 1,

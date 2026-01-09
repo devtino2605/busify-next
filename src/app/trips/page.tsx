@@ -123,8 +123,8 @@ const AppPage = () => {
         </div>
 
         {/* Main Content Area */}
-        <div className="min-h-screen w-full bg-background">
-          <div className="px-3 sm:px-4 py-4 sm:py-6 pb-24 lg:pb-6">
+        <div className="w-full bg-background">
+          <div className="px-3 sm:px-4 py-4 sm:py-6 pb-20 lg:pb-6">
             {/* Results Summary and Sort Controls */}
             <div className="mb-4 sm:mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4">
               <div>

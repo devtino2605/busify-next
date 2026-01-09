@@ -78,8 +78,8 @@ export interface Trip {
 export interface TripFilterQuery {
   startCity?: string | undefined;
   endCity?: string | undefined;
-  departureDate?: Date | undefined;
-  untilTime?: Date | undefined;
+  departureDate?: string | undefined; // Changed from Date to string (ISO format in local timezone)
+  untilTime?: string | undefined; // Changed from Date to string (ISO format in local timezone)
   timeZone: string;
   operatorName?: string | undefined;
   amenities?: string[];

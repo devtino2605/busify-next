@@ -63,12 +63,34 @@ const SearchFilterSidebar = ({ callback }: { callback?: () => void }) => {
     "Ổ cắm sạc",
   ];
 
+  // Helper to parse string date back to Date object
+  const parseDate = (dateStr: string | undefined): Date | undefined => {
+    if (!dateStr) return undefined;
+    return new Date(dateStr);
+  };
+
+  // Helper function to format date to YYYY-MM-DD in local timezone
+  const formatDateForAPI = (date: Date | undefined): string | undefined => {
+    if (!date) return undefined;
+
+    // Get local date components
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
+    const hours = String(date.getHours()).padStart(2, "0");
+    const minutes = String(date.getMinutes()).padStart(2, "0");
+    const seconds = String(date.getSeconds()).padStart(2, "0");
+
+    // Return ISO-like format in local timezone
+    return `${year}-${month}-${day}T${hours}:${minutes}:${seconds}`;
+  };
+
   const form = useForm<FormValues>({
     defaultValues: {
       startCity: query?.startCity,
       endCity: query?.endCity,
-      departureDate: query?.departureDate,
-      untilTime: query?.untilTime,
+      departureDate: parseDate(query?.departureDate),
+      untilTime: parseDate(query?.untilTime),
       busModels: query?.busModels ?? [],
       amenities: query?.amenities ?? [],
       operatorName: query?.operatorName ?? "",
@@ -112,8 +134,8 @@ const SearchFilterSidebar = ({ callback }: { callback?: () => void }) => {
     const filterData = {
       startCity: formData.startCity,
       endCity: formData.endCity,
-      departureDate: formData.departureDate,
-      untilTime: formData.untilTime,
+      departureDate: formatDateForAPI(formData.departureDate),
+      untilTime: formatDateForAPI(formData.untilTime),
       busModels: formData.busModels,
       amenities: formData.amenities,
       operatorName: formData.operatorName,
@@ -142,8 +164,15 @@ const SearchFilterSidebar = ({ callback }: { callback?: () => void }) => {
                   const formData = form.getValues();
                   callback?.();
                   onApplyFilters({
-                    ...formData,
+                    startCity: formData.startCity,
+                    endCity: formData.endCity,
+                    departureDate: formatDateForAPI(formData.departureDate),
+                    untilTime: formatDateForAPI(formData.untilTime),
+                    busModels: formData.busModels,
+                    amenities: formData.amenities,
+                    operatorName: formData.operatorName,
                     timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+                    availableSeats: formData.availableSeats ?? 1,
                   });
                 }}
               >
@@ -177,7 +206,14 @@ const SearchFilterSidebar = ({ callback }: { callback?: () => void }) => {
                   });
                   callback?.();
                   onApplyFilters({
-                    ...form.getValues(),
+                    startCity: undefined,
+                    endCity: undefined,
+                    departureDate: undefined,
+                    untilTime: undefined,
+                    operatorName: undefined,
+                    busModels: [],
+                    amenities: [],
+                    availableSeats: 1,
                     timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
                   });
                 }}

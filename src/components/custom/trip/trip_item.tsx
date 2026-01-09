@@ -279,7 +279,7 @@ const TripItem = ({ trip }: { trip: TripItemProps }) => {
                 <span>
                   <LocaleText string="seats" name="Trips.tripItem" />
                 </span>
-                : {trip.available_seats}
+                : {trip.available_seats} / {trip.total_seats}
               </span>
             </div>
 
@@ -305,34 +305,6 @@ const TripItem = ({ trip }: { trip: TripItemProps }) => {
               </Button>
             </div>
           </div>
-
-          {/* Progress bar for available seats */}
-          {trip.available_seats > 0 && (
-            <div className="mt-3 pt-3 border-t border-border/50">
-              <div className="flex justify-between items-center mb-1">
-                <span className="text-xs text-muted-foreground font-medium">
-                  Seats filling fast
-                </span>
-                <span className="text-xs font-bold text-primary">
-                  {Math.round((trip.available_seats / 40) * 100)}% left
-                </span>
-              </div>
-              <div className="w-full h-2 bg-secondary rounded-full overflow-hidden">
-                <motion.div
-                  initial={{ width: 0 }}
-                  animate={{ width: `${(trip.available_seats / 40) * 100}%` }}
-                  transition={{ duration: 1, ease: "easeOut" }}
-                  className={`h-full rounded-full ${
-                    trip.available_seats <= 5
-                      ? "bg-gradient-to-r from-red-500 to-red-600"
-                      : trip.available_seats <= 10
-                      ? "bg-gradient-to-r from-yellow-500 to-orange-500"
-                      : "bg-gradient-to-r from-green-500 to-emerald-500"
-                  }`}
-                />
-              </div>
-            </div>
-          )}
         </CardContent>
       </Card>
     </motion.div>
