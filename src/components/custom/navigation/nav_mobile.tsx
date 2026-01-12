@@ -9,7 +9,15 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 
-import { MenuIcon, Bus, Users, User, Calendar, Ticket } from "lucide-react";
+import {
+  MenuIcon,
+  Bus,
+  Users,
+  User,
+  Calendar,
+  Ticket,
+  Gift,
+} from "lucide-react";
 import { signOut, useSession } from "next-auth/react";
 import Logo from "@/components/custom/logo";
 import { useTranslations } from "next-intl";
@@ -38,6 +46,16 @@ const NavMobile = ({
       title: t("UserDashboard.redeem"),
       url: "/user/redeem",
       icon: Calendar,
+    },
+    {
+      title: t("UserDashboard.promotions"),
+      url: "/user/my-promotions",
+      icon: Gift,
+    },
+    {
+      title: t("UserDashboard.cargo"),
+      url: "/user/my-cargo",
+      icon: Ticket,
     },
   ];
 

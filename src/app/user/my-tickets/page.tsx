@@ -82,7 +82,6 @@ export default function MyTicketsPage() {
 
         setBookingResponse(data);
       } catch (error) {
-        console.error("Error fetching bookings:", error);
         setBookingResponse({
           result: [],
           pageNumber: 1,
@@ -201,7 +200,7 @@ export default function MyTicketsPage() {
       setSelectedBookingDetail(detailedBooking);
       setIsDetailSheetOpen(true);
     } catch (error) {
-      console.error("Error fetching booking details:", error);
+      // Error handled by callback
     }
   };
 
@@ -286,7 +285,7 @@ export default function MyTicketsPage() {
         <h3 className="text-base sm:text-lg font-semibold text-gray-900 mb-2">
           {title}
         </h3>
-        <p className="text-sm sm:text-base text-gray-600 mb-4 max-w-md mx-auto">
+        <p className="text-sm sm:text-base text-gray-700 mb-4 max-w-md mx-auto">
           {description}
         </p>
         {actionButton}
@@ -302,7 +301,9 @@ export default function MyTicketsPage() {
       return (
         <div className="text-center py-8 sm:py-12">
           <div className="animate-spin rounded-full h-6 w-6 sm:h-8 sm:w-8 border-b-2 border-green-600 mx-auto"></div>
-          <p className="mt-2 text-sm sm:text-base text-gray-600">Đang tải...</p>
+          <p className="mt-2 text-sm sm:text-base text-gray-700">
+            {t("loading")}
+          </p>
         </div>
       );
     }
@@ -311,29 +312,28 @@ export default function MyTicketsPage() {
       const emptyStateProps = {
         upcoming: {
           icon: Clock,
-          title: "Không có vé sắp tới",
-          description:
-            "Bạn chưa có chuyến đi nào được lên lịch. Hãy đặt vé ngay để khám phá những điểm đến mới!",
+          title: t("empty.upcomingTitle"),
+          description: t("empty.upcomingDesc"),
           actionButton: (
             <Link aria-label="Book a Ticket" href="/trips">
               <Button
                 aria-label="Book a Ticket"
                 className="bg-green-600 hover:bg-green-700 text-sm sm:text-base"
               >
-                Đặt vé ngay
+                {t("empty.bookNow")}
               </Button>
             </Link>
           ),
         },
         completed: {
           icon: CheckCircle,
-          title: "Chưa có chuyến đi nào hoàn thành",
-          description: "Các chuyến đi đã hoàn thành sẽ được hiển thị tại đây.",
+          title: t("empty.completedTitle"),
+          description: t("empty.completedDesc"),
         },
         canceled: {
           icon: XCircle,
-          title: "Không có vé đã hủy",
-          description: "Các vé đã hủy sẽ được hiển thị tại đây.",
+          title: t("empty.canceledTitle"),
+          description: t("empty.canceledDesc"),
         },
       };
 
@@ -387,7 +387,7 @@ export default function MyTicketsPage() {
             >
               <ArrowUpDown className="w-4 h-4" />
               <span className="hidden sm:inline">
-                {sortOrder === "desc" ? "Mới nhất" : "Cũ nhất"}
+                {sortOrder === "desc" ? t("sortNewest") : t("sortOldest")}
               </span>
             </Button>
           </div>

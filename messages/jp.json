@@ -1,6 +1,8 @@
 {
   "Header": {
     "home": "ホーム",
+    "trips": "チケット予約",
+    "cargo": "貨物サービス",
     "signIn": "サインイン",
     "signUp": "新規登録",
     "about": "会社概要",
@@ -40,7 +42,43 @@
     "hours": "時間",
     "minutes": "分",
     "processing": "処理中...",
-    "tripTimeline": "Trip Time Line"
+    "tripTimeline": "Trip Time Line",
+    "invalidArrivalTime": "到着時刻が無効です",
+    "login": "ログイン",
+    "loginRequired": "続行するにはログインしてください",
+    "understood": "了解",
+    "you": "あなた",
+    "newConversation": "新しい会話",
+    "minimize": "最小化",
+    "expand": "拡大"
+  },
+  "Chat": {
+    "aiAssistant": "AIアシスタント",
+    "aiBot": "AIボット",
+    "aiInitializing": "AIアシスタントを初期化中...",
+    "aiThinking": "考え中...",
+    "aiPlaceholder": "旅行についてAIに質問...",
+    "loginToChat": "サポートスタッフとチャットするにはログインしてください。",
+    "transferToHuman": "サポート担当者に転送中: {reason}",
+    "sendError": "メッセージを送信できませんでした。もう一度お試しください。",
+    "initError": "AI会話を初期化できませんでした",
+    "loadHistoryError": "メッセージ履歴を読み込めませんでした。",
+    "connectionError": "チャット接続エラー。もう一度お試しください。",
+    "notConnected": "チャットサーバーに接続されていません",
+    "serverConnectError": "チャットサーバーに接続できません。",
+    "retrying": "チャットサーバーに接続されていません。再試行中...",
+    "roomCreateError": "チャットルームを作成できませんでした。もう一度お試しください。",
+    "chatWithBusify": "Busifyとチャット",
+    "userJoined": "{user}がチャットルームに参加しました。",
+    "userLeft": "{user}がチャットルームを退出しました。",
+    "newMessage": "{sender}からの新しいメッセージ: {preview}",
+    "inputPlaceholder": "メッセージを入力..."
+  },
+  "Map": {
+    "pickup": "乗車地点",
+    "dropoff": "降車地点",
+    "stopPoint": "停留所 {number}",
+    "stopLabel": "停留所"
   },
   "Home": {
     "title": "バスチケットの検索と予約",
@@ -54,6 +92,8 @@
     "searchBuses": "バスを検索",
     "searchLocations": "場所を検索...",
     "noLocationsFound": "場所が見つかりません。",
+    "selectDeparture": "出発地を選択",
+    "selectDestination": "目的地を選択",
     "popularDestinations": "人気の目的地",
     "featuredRoutes": "おすすめルート",
     "slogan": "あなたの旅、私たちの約束",
@@ -131,6 +171,122 @@
       "instantBooking": "即時予約",
       "multiplePayments": "多様な支払い方法",
       "customerSupport": "カスタマーサポート"
+    },
+    "About": {
+      "hero": {
+        "slide1": {
+          "title": "私たちの旅",
+          "highlight": "2010年から",
+          "subtitle": "すべての旅行者のためのバス旅行の革新"
+        },
+        "slide2": {
+          "title": "私たちのビジョン",
+          "highlight": "つながる未来",
+          "subtitle": "安全で快適なバス旅行で人々と場所を結ぶ"
+        },
+        "slide3": {
+          "title": "私たちの使命",
+          "highlight": "旅をもっと簡単に",
+          "subtitle": "信頼できる手頃な価格のバスサービスをすべての人に提供"
+        },
+        "bookNow": "今すぐ予約"
+      },
+      "story": {
+        "title": "私たちのストーリー",
+        "description": "Busifyは、情熱的な起業家たちのビジョンから始まりました。バス旅行が人々をつなぐより良い方法になると信じていました。2010年、シンプルな目標を持って小さく始めました：バス旅行をすべての人にとってよりアクセスしやすく、快適で、信頼できるものにすること。",
+        "milestoneYear": "2010年",
+        "milestoneText": "3台のバスと大きな夢でスタート"
+      },
+      "firstPassengers": {
+        "title": "最初の乗客",
+        "subtitle": "初年度は懐疑的な見方もありましたが、最初の乗客たちは私たちを信じてくれました。彼らのフィードバックと信頼が、成長と改善の大きな原動力となりました。",
+        "testimonial": "\"Busifyでの初めての旅行はゲームチェンジャーでした。時間通りで、快適で、手頃な価格。それ以来ずっと利用しています！\"",
+        "author": "サラ・グエン、最初の乗客の一人"
+      },
+      "impact": {
+        "title": "私たちの影響",
+        "subtitle": "長年にわたり、私たちは何百万人もの乗客が安全かつ快適に目的地に到達できるよう支援してきました。私たちの影響は単なる輸送を超えています - 地域社会をサポートし、雇用を創出し、持続可能な旅行を促進しています。",
+        "stat1Value": "500万+",
+        "stat1Label": "満足した乗客",
+        "stat2Value": "500+",
+        "stat2Label": "バス運行",
+        "stat3Value": "1,000+",
+        "stat3Label": "毎日の運行",
+        "stat4Value": "100+",
+        "stat4Label": "都市接続"
+      },
+      "values": {
+        "title": "私たちの核心価値",
+        "value1Title": "安全第一",
+        "value1Desc": "お客様の安全が最優先事項です。すべてのバスが最高の安全基準を満たしていることを確認しています。",
+        "value2Title": "顧客中心",
+        "value2Desc": "私たちは乗客の声に耳を傾け、そのフィードバックに基づいてサービスを継続的に改善しています。",
+        "value3Title": "信頼性",
+        "value3Desc": "定時運行と信頼できるサービスで、安心して旅行計画を立てられます。",
+        "value4Title": "手頃な価格",
+        "value4Desc": "高品質なバス旅行が高価である必要はありません。競争力のある価格を提供しています。",
+        "value5Title": "持続可能性",
+        "value5Desc": "環境に優しい取り組みとエコバスオプションを通じて、炭素排出量の削減に取り組んでいます。",
+        "value6Title": "コミュニティ",
+        "value6Desc": "私たちが運営する地域社会をサポートし、ポジティブな影響を生み出すことに専念しています。"
+      },
+      "future": {
+        "title": "未来へ向けて",
+        "description": "前を見据えて、私たちはバス旅行の未来を形作ることに焦点を当てています。より多くの路線を追加し、車両をアップグレードし、テクノロジーを活用して乗客体験を向上させています。",
+        "goal1": "電気バスへの移行",
+        "goal2": "より多くの都市と町を接続",
+        "goal3": "AI駆動の予測メンテナンスの導入",
+        "goal4": "カーボンニュートラル運営の達成"
+      },
+      "cta": {
+        "title": "私たちと一緒に旅しませんか",
+        "subtitle": "Busifyで次の冒険を始めましょう。単なる旅行ではなく、より良い旅行体験です。",
+        "button": "今すぐ予約"
+      }
+    },
+    "MyCargo": {
+      "title": "私の貨物",
+      "subtitle": "貨物配送を追跡・管理",
+      "loginRequired": "貨物リストを表示するにはログインしてください",
+      "login": "ログイン",
+      "loading": "貨物リストを読み込み中...",
+      "pagination": {
+        "prev": "前へ",
+        "next": "次へ",
+        "showing": "{total}件中 {start} - {end} を表示"
+      },
+      "stats": {
+        "total": "合計",
+        "inTransit": "配送中",
+        "delivered": "配送完了",
+        "pending": "保留中"
+      },
+      "status": {
+        "PENDING": "確認待ち",
+        "CONFIRMED": "確認済み",
+        "IN_TRANSIT": "配送中",
+        "DELIVERED": "配送完了",
+        "CANCELLED": "キャンセル",
+        "REJECTED": "却下"
+      },
+      "empty": {
+        "title": "貨物がありません",
+        "description": "まだ貨物配送を予約していません",
+        "desc": "まだ貨物配送を予約していません"
+      },
+      "labels": {
+        "type": "貨物種類",
+        "weight": "重量",
+        "status": "ステータス",
+        "totalAmount": "合計金額"
+      },
+      "tabs": {
+        "all": "すべて",
+        "inTransit": "配送中",
+        "delivered": "配送完了",
+        "pending": "保留中",
+        "cancelled": "キャンセル済み"
+      }
     }
   },
   "Auth": {
@@ -244,6 +400,11 @@
       "missingPaymentLink": "支払いAPIから支払いリンクを受け取れませんでした。",
       "seatConflict409": "座席はすでに予約済みか、情報が無効です。別の座席を選ぶか、情報を確認してください。"
     },
+    "incompleteInfo": "予約情報が不完全です。再度確認してください。",
+    "tripNotFound": "旅程が存在しません。",
+    "apiError": "APIエラー",
+    "invalidDepartureTime": "APIからの出発時間が無効です。",
+    "invalidArrivalTime": "APIからの到着時間が無効です。",
     "paymentSummary": "支払い概要",
     "ticketPrice": "チケット価格",
     "seats": "座席",
@@ -254,6 +415,7 @@
     "paymentLinkText": "支払い",
     "autoPromotion": "自動プロモーション",
     "specialOffersLoading": "🔥 特別オファー",
+    "getMoreDiscountCode": "追加割引コードを取得",
     "hot": "HOT",
     "discountLabel": "割引",
     "saveAmount": "節約",
@@ -343,14 +505,16 @@
   "UserDashboard": {
     "profile": "プロフィール",
     "tickets": "チケット",
-    "redeem": "クーポン利用",
     "promotions": "プロモーション",
+    "cargo": "私の貨物",
     "upcomingTrips": "今後の旅程",
     "pastTrips": "過去の旅程",
     "canceledTrips": "キャンセルされた旅程",
     "noUpcomingTrips": "予定されている旅程はありません",
     "noPastTrips": "過去の旅程はありません",
-    "noCanceledTrips": "キャンセルされた旅程はありません"
+    "noCanceledTrips": "キャンセルされた旅程はありません",
+    "reduce": "減らす",
+    "redeem": "交換する"
   },
   "Payment": {
     "momo": "MoMo",
@@ -375,6 +539,8 @@
     "helpCenter": "ヘルプセンター",
     "companyInfo": "Busifyは、全国のバス会社と乗客をつなぎ、シームレスな予約体験とバス会社向けの包括的な管理ツールを提供します。",
     "usefulLinks": "お役立ちリンク",
+    "promotions": "プロモーション",
+    "cargo": "カーゴ",
     "contactUs": "お問い合わせ",
     "address": "123 Transportation Hub, ホーチミン市, ベトナム",
     "phone": "+84 123 456 789",
@@ -401,7 +567,25 @@
     "forbidden": "アクセス禁止",
     "noPermission": "このページにアクセスする権限がありません。",
     "accessDenied": "アクセスが拒否されました",
-    "unexpected": "予期せぬエラーが発生しました。"
+    "unexpected": "予期せぬエラーが発生しました。",
+    "unexpectedError": "予期しないエラーが発生しました",
+    "paymentFailed": "決済に失敗しました",
+    "paymentFailedDesc": "取引を完了できませんでした。もう一度お試しください。",
+    "verificationFailed": "決済確認に失敗しました",
+    "verificationFailedDesc": "決済結果を確認できませんでした。サポートにお問い合わせください。",
+    "invalidPayment": "無効な決済情報",
+    "invalidPaymentDesc": "決済ゲートウェイから返されたデータが無効です。",
+    "missingPayment": "決済情報がありません",
+    "missingPaymentDesc": "取引情報が見つかりません。もう一度お試しください。",
+    "generalError": "エラーが発生しました",
+    "possibleReasons": "考えられる原因：",
+    "insufficientBalance": "口座残高が不足しています",
+    "incorrectCardInfo": "カード情報が正しくありません",
+    "bankRejected": "銀行が取引を拒否しました",
+    "sessionExpired": "取引セッションが期限切れです",
+    "backToHome": "ホームに戻る",
+    "retry": "もう一度試す",
+    "needSupport": "サポートが必要ですか？連絡先："
   },
   "Policies": {
     "policyDesc1": "柔軟なキャンセルポリシー",
@@ -676,7 +860,38 @@
     "codeLabel": "コード",
     "noActivePromotions": "アクティブなプロモーションはありません。",
     "noLimit": "制限なし",
-    "gotoCampaign": "キャンペーン {number} へ移動"
+    "gotoCampaign": "キャンペーン {number} へ移動",
+    "loadError": "プロモーションデータを読み込めません",
+    "hotPromotion": "ホットプロモーション",
+    "bookNow": "今すぐ予約",
+    "learnMore": "詳しく見る"
+  },
+  "ResetPassword": {
+    "title": "パスワードリセット",
+    "newPassword": "新しいパスワード",
+    "newPasswordPlaceholder": "新しいパスワードを入力",
+    "confirmPassword": "パスワード確認",
+    "confirmPasswordPlaceholder": "パスワードを確認",
+    "passwordMismatch": "パスワードが一致しません。",
+    "passwordNotStrong": "パスワードが十分に強くありません。",
+    "passwordStrong": "パスワードは十分に強力です",
+    "passwordMatch": "パスワードが一致します",
+    "needRequirements": "必要：",
+    "req6chars": "6文字以上",
+    "reqUppercase": "大文字",
+    "reqLowercase": "小文字",
+    "reqNumber": "数字",
+    "reqSpecial": "特殊文字",
+    "linkExpired": "パスワードリセットリンクが無効か期限切れです。",
+    "successRedirecting": "パスワードリセット成功！リダイレクト中...",
+    "resetFailed": "パスワードをリセットできませんでした。",
+    "resetError": "パスワードリセット中にエラーが発生しました。",
+    "processing": "処理中...",
+    "resetButton": "パスワードリセット",
+    "success": "成功！",
+    "failed": "失敗",
+    "redirectIn": "{seconds}秒後にリダイレクト...",
+    "backToLogin": "ログインに戻る"
   },
   "Blog": {
     "search": {
@@ -741,6 +956,9 @@
     "breadcrumb": "マイチケット",
     "pageTitle": "マイチケット",
     "pageSubtitle": "予約したすべてのチケットを管理・確認",
+    "loading": "読み込み中...",
+    "sortNewest": "新しい順",
+    "sortOldest": "古い順",
     "tabs": {
       "upcoming": "今後",
       "completed": "完了",
@@ -827,7 +1045,9 @@
       "completed": "完了",
       "canceled": "キャンセル済み",
       "unknown": "不明"
-    }
+    },
+    "driverName": "運転手氏名",
+    "driverPhone": "運転手電話番号"
   },
   "Points": {
     "title": "ポイントを使用",
@@ -847,9 +1067,11 @@
     "loading": "予約情報を読み込み中...",
     "fetchError": "支払い詳細を取得できません",
     "notFound": "取引が存在しないか、まだ支払いが完了していません！",
-    "successTitle": "予約が完了しました！",
+    "successTitle": "予約が完了しました",
+    "successCargoTitle": "貨物予約が完了しました",
     "processingTitle": "予約を処理中です！",
     "successDesc": "メール {email} を確認してください。確認SMSが {phone} に送信されました。",
+    "successCargoDesc": "あなたの貨物注文は処理中です... 確認をお待ちください。",
     "processingDesc": "予約を処理中です。確認をお待ちください。",
     "bookingCodeTitle": "予約コード",
     "bookingCodeHint": "照会のためにこのコードを保存してください",
@@ -868,6 +1090,7 @@
     "customerInfoTitle": "お客様情報",
     "viewHistory": "予約履歴を表示",
     "checkAgain": "再読み込み",
+    "continueBooking": "予約を続ける",
     "supportText": "サポートが必要ですか？ホットライン: {phone} または メール: {email}"
   },
   "Filter": {
@@ -894,10 +1117,11 @@
     "operatorName": "運営者名",
     "busModels": "バスモデル",
     "price": "価格",
+    "recommended": "おすすめ",
     "ascending": "昇順",
     "descending": "降順",
-    "sortDirection": "Sort Direction",
-    "sortBy": "Sort By"
+    "sortDirection": "並び替え方向",
+    "sortBy": "並び替え基準"
   },
   "UserPage": {
     "notAuthenticated": "未認証",
@@ -911,6 +1135,221 @@
     "completedTrips": "完了した旅程",
     "member": "メンバー",
     "accountStatus": "アカウントの状態"
+  },
+  "Cargo": {
+    "Booking": {
+      "title": "貨物配送予約",
+      "backToTrip": "旅程に戻る",
+      "back": "戻る",
+      "route": "ルート",
+      "date": "日付",
+      "loading": "読み込み中...",
+      "loadingTrip": "旅程情報を読み込み中...",
+      "routeInfo": "ルート情報",
+      "pickupPoint": "集荷場所",
+      "selectPickup": "集荷場所を選択",
+      "dropoffPoint": "配送場所",
+      "selectDropoff": "配送場所を選択",
+      "senderInfo": "送り主情報",
+      "receiverInfo": "受取人情報",
+      "packageInfo": "貨物情報",
+      "name": "氏名",
+      "phone": "電話番号",
+      "emailOptional": "メール（任意）",
+      "address": "住所",
+      "remainingCapacity": "残り容量",
+      "remainingCapacityLabel": "この旅程の残り容量",
+      "checkingCapacity": "容量確認中...",
+      "weight": "重量（kg）",
+      "cargoType": "貨物種類",
+      "dimensions": "サイズ（LxWxH cm）",
+      "declaredValue": "申告価値（VND）",
+      "description": "貨物説明",
+      "chars": "文字",
+      "cargoImages": "貨物画像",
+      "calculatePrice": "価格計算",
+      "calculating": "計算中...",
+      "totalFee": "合計料金",
+      "details": "詳細",
+      "optionsAndPayment": "オプション＆支払い",
+      "pickupNotes": "集荷メモ",
+      "dropoffNotes": "配送メモ",
+      "specialInstructions": "特別指示",
+      "needsInsurance": "保険必要",
+      "paymentMethod": "支払い方法",
+      "selectPaymentMethod": "支払い方法を選択",
+      "createOrder": "注文作成",
+      "creatingOrder": "注文作成中...",
+      "cancel": "キャンセル",
+      "cargoTypes": {
+        "document": "書類",
+        "package": "一般荷物",
+        "fragile": "壊れやすい物",
+        "electronics": "電子機器",
+        "other": "その他"
+      },
+      "placeholders": {
+        "senderName": "山田太郎",
+        "senderAddress": "東京都渋谷区123",
+        "receiverName": "佐藤花子",
+        "receiverAddress": "東京都新宿区456",
+        "description": "貨物の説明...",
+        "pickupNotes": "到着前に電話...",
+        "dropoffNotes": "午後配送...",
+        "specialInstructions": "丁寧に扱ってください...",
+        "dimensions": "例：30x20x10",
+        "declaredValue": "5000000"
+      },
+      "validation": {
+        "tripIdPositive": "旅程IDは正の数でなければなりません",
+        "pickupInvalid": "無効な集荷場所",
+        "dropoffInvalid": "無効な配送場所",
+        "weightMin": "最小重量は0.1 kgです",
+        "weightMax": "最大重量は50 kgです",
+        "declaredValueMin": "申告価値は0以上でなければなりません",
+        "senderNameMax": "送り主名は100文字以内です",
+        "senderPhoneInvalid": "無効な電話番号",
+        "senderEmailInvalid": "無効な送り主メール",
+        "receiverNameRequired": "受取人名を入力してください",
+        "receiverNameMax": "受取人名は100文字以内です",
+        "receiverPhoneRequired": "受取人の電話番号を入力してください",
+        "receiverPhoneInvalid": "無効な受取人電話番号",
+        "receiverEmailInvalid": "無効な受取人メール",
+        "cargoTypeInvalid": "無効な貨物種類",
+        "descriptionMax": "説明は500文字以内です",
+        "dimensionsFormat": "サイズはLxWxH形式で入力してください（例：30x20x10）",
+        "pickupNotesMax": "集荷メモは500文字以内です",
+        "dropoffNotesMax": "配送メモは500文字以内です",
+        "specialInstructionsMax": "特別指示は1000文字以内です",
+        "paymentMethodRequired": "支払い方法を選択してください",
+        "weightExceedsCapacity": "残り容量（{capacity}kg）を超過"
+      },
+      "errors": {
+        "fetchProfile": "ユーザープロフィールを取得できませんでした",
+        "unknownAddress": "不明な住所",
+        "unknownCity": "不明な都市",
+        "selectTripFirst": "まず旅程を選択してください",
+        "calculateFailed": "料金計算に失敗しました。再試行してください。",
+        "calculateError": "料金計算中にエラーが発生しました。",
+        "createFailed": "注文作成に失敗しました。再試行してください。",
+        "createError": "注文作成中にエラーが発生しました。再試行してください。",
+        "loginRequired": "支払いを続けるにはログインしてください。",
+        "paymentFailed": "支払いリンクの作成に失敗しました。再試行してください。",
+        "paymentError": "支払い作成中にエラーが発生しました。再試行してください。",
+        "tripNotFound": "旅程情報が見つかりません。検索に戻ってください。",
+        "selectLocations": "集荷場所と配送場所を選択してください。",
+        "selectPaymentMethod": "支払い方法を選択してください。",
+        "weightExceedsCapacity": "貨物重量（{weight}kg）が残り容量（{capacity}kg）を超えています。重量を減らすか、別の旅程を選択してください。",
+        "selectPickupDropoff": "集荷場所、配送場所を選択し、重量を入力してください。",
+        "invalidData": "無効なデータです。再確認してください。"
+      },
+      "warnings": {
+        "capacityExceeded": "容量超過",
+        "capacityLow": "容量がほぼ満杯"
+      },
+      "hints": {
+        "weightLimit": "最小0.1kg、最大50kg",
+        "insuranceFee": "保険料計算用（申告価値の1%）",
+        "uploadImages": "初期状態確認のため貨物画像をアップロード（任意）",
+        "capacityWarning": "容量がほぼ満杯です。貨物重量を確認してください。",
+        "selectTripWarning": "貨物予約機能を使用するにはtripIdのある旅程を選択してください。",
+        "dimensionsFormat": "例：30x20x10"
+      },
+      "payment": {
+        "creatingLink": "支払いリンク作成中...",
+        "payNow": "今すぐ支払う",
+        "linkReady": "支払いリンク準備完了",
+        "payNowButton": "今すぐ支払う"
+      },
+      "paymentMethods": {
+        "cash": "現金",
+        "vnpay": "VNPAY",
+        "paypal": "PayPal",
+        "simulation": "シミュレーション（テスト）"
+      },
+      "success": {
+        "created": "注文が正常に作成されました！",
+        "orderCode": "注文コード",
+        "receiver": "受取人",
+        "weight": "重量",
+        "shippingFee": "配送料",
+        "insuranceFee": "保険料",
+        "total": "合計",
+        "images": "アップロードされた画像",
+        "imagesCount": "枚",
+        "paymentPrompt": "注文を完了するには支払いを行ってください。",
+        "payButton": "支払う",
+        "paymentLinkReady": "支払いリンクが準備できました。下のボタンをクリックして続行してください。",
+        "payNow": "今すぐ支払う"
+      }
+    },
+    "Details": {
+      "title": "貨物詳細",
+      "cargoCode": "貨物コード",
+      "routeInfo": "ルート情報",
+      "busOperator": "バス運行会社",
+      "pickupLocation": "ピックアップ場所",
+      "dropoffLocation": "配送場所",
+      "departure": "出発",
+      "busType": "バスタイプ",
+      "licensePlate": "ナンバープレート",
+      "bookingDate": "予約日",
+      "deliveredDate": "配達完了",
+      "sender": "送り主",
+      "receiver": "受取人",
+      "cargoDetails": "貨物詳細",
+      "cargoType": "貨物種類",
+      "weight": "重量",
+      "cargoImages": "貨物画像",
+      "clickToView": "画像をクリックしてフルサイズで表示",
+      "imageAlt": "貨物画像",
+      "paymentInfo": "支払い情報",
+      "total": "合計",
+      "paymentHistory": "支払い履歴",
+      "success": "成功",
+      "paymentMethod": "支払い方法",
+      "paymentTime": "支払い時刻",
+      "notPaid": "未払い",
+      "notPaidDesc": "ご注文を確認するには、お支払いを完了してください",
+      "selectPaymentMethod": "支払い方法を選択",
+      "paymentMethodLabel": "支払い方法:",
+      "processing": "処理中...",
+      "payButton": "支払う",
+      "cancelOrder": "注文をキャンセル",
+      "cancelling": "キャンセル中...",
+      "confirmCancelTitle": "注文キャンセルの確認",
+      "refundInfo": "お支払いいただいた金額の{percent}%が返金されます。",
+      "noRefundWarning": "注意: 注文をキャンセルした場合、返金は受けられません。",
+      "cancelPolicy": "キャンセルポリシー",
+      "cancelPolicy24h": "予約後24時間以内のキャンセル: 100%返金",
+      "cancelPolicyBefore24h": "ピックアップ24時間前のキャンセル: 70%返金",
+      "cancelPolicyWithin24h": "ピックアップ24時間以内のキャンセル: 返金なし",
+      "cancelReason": "キャンセル理由",
+      "cancelReasonRequired": "*",
+      "cancelReasonPlaceholder": "キャンセル理由を入力してください (10-500文字)...",
+      "cancelReasonError": "キャンセル理由は10-500文字である必要があります",
+      "cancelReasonEmpty": "キャンセル理由を入力してください",
+      "charCount": "{count}/500文字",
+      "minChars": "最小10文字",
+      "close": "閉じる",
+      "confirmCancel": "キャンセル確認",
+      "cash": "現金",
+      "simulationTest": "シミュレーション (テスト)",
+      "alerts": {
+        "loginRequired": "支払いを続行するにはログインしてください。",
+        "paymentLinkError": "支払いリンクを作成できません。もう一度お試しください。",
+        "paymentError": "支払い作成中にエラーが発生しました。もう一度お試しください。"
+      },
+      "toast": {
+        "paymentSuccess": "支払い成功！注文が確認されました。",
+        "paymentCash": "支払いが記録されました。配送時にお支払いください。",
+        "loginToCancel": "注文をキャンセルするにはログインしてください。",
+        "cancelSuccess": "注文が正常にキャンセルされました！",
+        "cancelError": "注文をキャンセルできません。もう一度お試しください。",
+        "cancelFailed": "注文のキャンセル中にエラーが発生しました。",
+        "invalidCancelReason": "キャンセル理由が無効です"
+      }
+    }
   },
   "specialOffers": "Special Offers"
 }

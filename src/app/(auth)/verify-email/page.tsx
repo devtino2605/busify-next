@@ -53,6 +53,7 @@ function VerifyEmailContent() {
 
       try {
         const response = await verification(token);
+        console.log("Verification response:", response);
 
         if (response.code === 200) {
           setVerificationStatus("success");
@@ -93,16 +94,13 @@ function VerifyEmailContent() {
         return;
       }
 
-      const response = await fetch(
-        `${BASE_URL}api/auth/resend-verification`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({ email }),
-        }
-      );
+      const response = await fetch(`${BASE_URL}api/auth/resend-verification`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ email }),
+      });
 
       const data = await response.json();
 

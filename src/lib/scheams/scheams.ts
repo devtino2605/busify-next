@@ -10,6 +10,7 @@ const baseSchema = z.object({
   operationArea: z.string().optional(),
   VATCode: z.string().optional(),
   attachmentUrl: z.any().optional(),
+  representativeIdCard: z.any().optional(),
 });
 
 // Schema cho user thường

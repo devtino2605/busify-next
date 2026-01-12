@@ -54,6 +54,7 @@ const RegisterContractModal = () => {
     operationArea: "",
     VATCode: "",
     attachmentUrl: null,
+    representativeIdCard: null,
   });
 
   const handleInputChange = (
@@ -75,10 +76,11 @@ const RegisterContractModal = () => {
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
+    const name = e.target.name;
     if (file) {
       setFormData((prev) => ({
         ...prev,
-        attachmentUrl: file,
+        [name]: file,
       }));
     }
   };
@@ -127,20 +129,6 @@ const RegisterContractModal = () => {
     setIsLoading(true);
 
     try {
-      const formDataToSend = new FormData();
-
-      // Append all text fields
-      Object.entries(formData).forEach(([key, value]) => {
-        if (key !== "attachmentUrl" && value) {
-          formDataToSend.append(key, value);
-        }
-      });
-
-      // Append file if exists
-      if (formData.attachmentUrl) {
-        formDataToSend.append("attachmentUrl", formData.attachmentUrl);
-      }
-
       const response = await createContract(formData);
       console.log("Contract created:", response);
 
@@ -156,6 +144,7 @@ const RegisterContractModal = () => {
           operationArea: "",
           VATCode: "",
           attachmentUrl: null,
+          representativeIdCard: null,
         });
         setAcceptedPolicy(false);
       } else {
@@ -330,7 +319,7 @@ const RegisterContractModal = () => {
 
             <div className="space-y-2">
               <Label htmlFor="attachmentUrl">
-                {t("Form.Register.attachmentLabel")}
+                {t("Form.Register.attachmentLabel")} (Giấy phép kinh doanh)
               </Label>
               <div className="flex items-center gap-2">
                 <Input
@@ -348,6 +337,31 @@ const RegisterContractModal = () => {
                   {formData.attachmentUrl.name}
                 </p>
               )}
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="representativeIdCard">
+                Ảnh CCCD/CMND người đại diện
+              </Label>
+              <div className="flex items-center gap-2">
+                <Input
+                  id="representativeIdCard"
+                  name="representativeIdCard"
+                  type="file"
+                  onChange={handleFileChange}
+                  accept=".jpg,.png,.jpeg"
+                  className="file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-green-50 file:text-green-700 hover:file:bg-green-100"
+                />
+                <Upload className="w-4 h-4 text-gray-400" />
+              </div>
+              {formData.representativeIdCard && (
+                <p className="text-sm text-green-600">
+                  {formData.representativeIdCard.name}
+                </p>
+              )}
+              <p className="text-xs text-gray-500">
+                Tải lên ảnh CCCD/CMND để xác thực thông tin người đại diện
+              </p>
             </div>
 
             {/* Policy Checkbox */}

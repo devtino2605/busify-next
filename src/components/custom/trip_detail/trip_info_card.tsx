@@ -139,6 +139,12 @@ const TripInfoCard = ({ tripDetail }: { tripDetail: TripDetail }) => {
       tripDetail.route.end_location,
     ];
 
+    const calculateTime = (offset: number | null) => {
+      if (offset === null || offset === undefined) return null;
+      const departure = new Date(tripDetail.departure_time);
+      return new Date(departure.getTime() + offset * 60000);
+    };
+
     return (
       <div className="w-full overflow-x-auto scrollbar-thin scrollbar-thumb-gray-400 scrollbar-track-gray-100">
         <div className="flex items-center min-w-max px-4 py-2">
@@ -147,10 +153,27 @@ const TripInfoCard = ({ tripDetail }: { tripDetail: TripDetail }) => {
             const isEnd = index === allStops.length - 1;
             const isLast = index === allStops.length - 1;
 
+            let timeDisplay = null;
+            if (isStart) {
+              timeDisplay = formatTime(tripDetail.departure_time);
+            } else if (isEnd) {
+              timeDisplay = formatTime(tripDetail.arrival_time);
+            } else {
+              const stopTime = calculateTime(stop.time_offset_from_start);
+              if (stopTime) {
+                timeDisplay = formatTime(stopTime.toISOString());
+              }
+            }
+
             return (
               <React.Fragment key={index}>
                 {/* Stop point */}
                 <div className="flex flex-col items-center text-center flex-shrink-0 relative gap-y-2">
+                  {timeDisplay && (
+                    <span className="text-xs font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full mb-1">
+                      {timeDisplay}
+                    </span>
+                  )}
                   <div
                     className={`w-5 h-5 sm:w-6 sm:h-6 rounded-full border-2 transition-all duration-200 flex-shrink-0
                     ${
@@ -165,7 +188,9 @@ const TripInfoCard = ({ tripDetail }: { tripDetail: TripDetail }) => {
                     <p className="text-xs sm:text-sm font-medium text-foreground">
                       {stop.address || stop.name}
                     </p>
-                    <p className="text-xs text-muted-foreground mt-0.5">{stop.city}</p>
+                    <p className="text-xs text-muted-foreground mt-0.5">
+                      {stop.city}
+                    </p>
                   </div>
                 </div>
 

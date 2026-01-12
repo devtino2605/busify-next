@@ -76,7 +76,7 @@ export default function DiscountSlider() {
         setError(null);
       } catch (err) {
         console.error("Failed to fetch campaigns:", err);
-        setError("Không thể tải dữ liệu khuyến mãi");
+        setError(t("Promotion.loadError"));
         // Set empty campaigns on error
         setCampaigns([]);
       } finally {
@@ -139,11 +139,14 @@ export default function DiscountSlider() {
 
   return (
     <div className="relative group">
-      <div className="overflow-hidden rounded-2xl shadow-lg" ref={emblaRef}>
+      <div
+        className="overflow-hidden rounded-xl sm:rounded-2xl shadow-lg"
+        ref={emblaRef}
+      >
         <div className="flex">
           {campaigns.map((campaign, index) => (
             <div key={campaign.id} className="flex-[0_0_100%] min-w-0">
-              <div className="relative overflow-hidden h-64 md:h-72 lg:h-80">
+              <div className="relative overflow-hidden h-80 sm:h-64 md:h-72 lg:h-80">
                 <Image
                   aria-label="Image41"
                   src={campaign.banner}
@@ -164,36 +167,36 @@ export default function DiscountSlider() {
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent"></div>
                 <div className="absolute inset-0 bg-gradient-to-r from-black/15 via-transparent to-black/15"></div>
 
-                <div className="relative z-10 flex items-center justify-center h-full p-6 md:p-8">
+                <div className="relative z-10 flex items-center justify-center h-full p-4 sm:p-6 md:p-8">
                   <div className="text-center text-white max-w-3xl animate-fade-in">
-                    <div className="mb-3">
-                      <span className="inline-block px-3 py-1.5 bg-red-500/90 backdrop-blur-sm rounded-full text-xs font-semibold uppercase tracking-wider shadow-lg">
-                        🔥 Khuyến mãi hot
+                    <div className="mb-2 sm:mb-3">
+                      <span className="inline-block px-3 py-1.5 bg-red-500/90 backdrop-blur-sm rounded-full text-xs sm:text-sm font-semibold uppercase tracking-wider shadow-lg">
+                        🔥 {t("Promotion.hotPromotion")}
                       </span>
                     </div>
-                    <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold mb-4 drop-shadow-2xl leading-tight">
+                    <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold mb-3 sm:mb-4 drop-shadow-2xl leading-tight px-2">
                       {campaign.title}
                     </h2>
-                    <p className="text-sm md:text-base lg:text-lg mb-6 drop-shadow-lg opacity-90 leading-relaxed">
+                    <p className="text-sm sm:text-base lg:text-lg mb-4 sm:mb-6 drop-shadow-lg opacity-90 leading-relaxed px-2">
                       {campaign.description}
                     </p>
-                    <div className="flex flex-col sm:flex-row gap-3 justify-center items-center">
+                    <div className="flex flex-col sm:flex-row gap-3 justify-center items-center px-2">
                       <Button
                         aria-label="Book Discounted Ticket"
                         size="default"
-                        className="bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 text-white font-bold px-6 py-2.5 rounded-full shadow-xl transform hover:scale-105 transition-all duration-300 border-0 text-sm"
+                        className="bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 text-white font-bold px-6 py-3 rounded-full shadow-xl transform hover:scale-105 transition-all duration-300 border-0 text-sm sm:text-base w-full sm:w-auto min-h-[48px]"
                         asChild
                       >
-                        <Link href="/trips">🎫 Đặt vé ngay</Link>
+                        <Link href="/trips">🎫 {t("Promotion.bookNow")}</Link>
                       </Button>
                       <Button
                         aria-label="Learn More About Promotion"
                         variant="outline"
                         size="default"
-                        className="border-2 border-white/50 text-black hover:bg-white/10 backdrop-blur-sm font-semibold px-5 py-2.5 rounded-full shadow-lg transition-all duration-300 text-sm"
+                        className="bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white font-bold px-6 py-3 rounded-full shadow-lg transition-all duration-300 text-sm sm:text-base border-0 w-full sm:w-auto min-h-[48px]"
                         asChild
                       >
-                        <Link href="/about" className="bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white font-bold px-5 py-2.5 rounded-full shadow-lg transition-all duration-300 text-sm">Tìm hiểu thêm</Link>
+                        <Link href="/about">{t("Promotion.learnMore")}</Link>
                       </Button>
                     </div>
                   </div>
@@ -209,28 +212,28 @@ export default function DiscountSlider() {
         <>
           <button
             onClick={scrollPrev}
-            className="absolute left-4 top-1/2 -translate-y-1/2 bg-white/20 hover:bg-white/30 text-white p-3 rounded-full backdrop-blur-md transition-all duration-300 shadow-lg border border-white/20 hover:scale-110 opacity-0 group-hover:opacity-100"
+            className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 bg-white/20 hover:bg-white/30 text-white p-2 sm:p-3 rounded-full backdrop-blur-md transition-all duration-300 shadow-lg border border-white/20 hover:scale-110 opacity-0 group-hover:opacity-100"
             aria-label={t("Promotion.prevCampaign")}
           >
-            <ChevronLeft className="w-5 h-5" />
+            <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5" />
           </button>
           <button
             onClick={scrollNext}
-            className="absolute right-4 top-1/2 -translate-y-1/2 bg-white/20 hover:bg-white/30 text-white p-3 rounded-full backdrop-blur-md transition-all duration-300 shadow-lg border border-white/20 hover:scale-110 opacity-0 group-hover:opacity-100"
+            className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 bg-white/20 hover:bg-white/30 text-white p-2 sm:p-3 rounded-full backdrop-blur-md transition-all duration-300 shadow-lg border border-white/20 hover:scale-110 opacity-0 group-hover:opacity-100"
             aria-label={t("Promotion.nextCampaign")}
           >
-            <ChevronRight className="w-5 h-5" />
+            <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5" />
           </button>
         </>
       )}
 
       {/* Dots indicator - Only show if more than 1 campaign */}
       {campaigns.length > 1 && (
-        <div className="flex justify-center mt-6 space-x-2">
+        <div className="flex justify-center mt-4 sm:mt-6 space-x-2">
           {campaigns.map((_, index) => (
             <button
               key={index}
-              className={`w-2.5 h-2.5 rounded-full transition-all duration-300 shadow-md hover:scale-125 ${
+              className={`w-3 h-3 sm:w-2.5 sm:h-2.5 rounded-full transition-all duration-300 shadow-md hover:scale-125 ${
                 selectedIndex === index
                   ? "bg-white shadow-white/50"
                   : "bg-white/40 hover:bg-white/80"

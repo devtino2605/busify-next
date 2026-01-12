@@ -2,12 +2,14 @@
 
 import { useState, useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { FaEye, FaEyeSlash, FaCheck } from "react-icons/fa";
 import { resetPassword } from "@/lib/data/auth";
 
 export default function ResetPasswordPage() {
+  const t = useTranslations("ResetPassword");
   const [status, setStatus] = useState<
     "loading" | "form" | "success" | "error" | "expired"
   >("loading");
@@ -44,32 +46,32 @@ export default function ResetPasswordPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (newPassword !== confirmPassword) {
-      setMessage("Mật khẩu không khớp nhau.");
+      setMessage(t("passwordMismatch"));
       return;
     }
     if (Object.values(pwCheck).filter(Boolean).length < 3) {
-      setMessage("Mật khẩu chưa đủ mạnh.");
+      setMessage(t("passwordNotStrong"));
       return;
     }
     setIsSubmitting(true);
     try {
       if (!token) {
         setStatus("expired");
-        setMessage("Liên kết đặt lại mật khẩu không hợp lệ hoặc đã hết hạn.");
+        setMessage(t("linkExpired"));
         setIsSubmitting(false);
         return;
       }
       const response = await resetPassword(token, newPassword);
       if (response.code === 200) {
         setStatus("success");
-        setMessage("Đặt lại mật khẩu thành công! Đang chuyển hướng...");
+        setMessage(t("successRedirecting"));
       } else {
         setStatus("error");
-        setMessage(response.message || "Không thể đặt lại mật khẩu.");
+        setMessage(response.message || t("resetFailed"));
       }
     } catch {
       setStatus("error");
-      setMessage("Có lỗi xảy ra khi đặt lại mật khẩu.");
+      setMessage(t("resetError"));
     } finally {
       setIsSubmitting(false);
     }
@@ -95,14 +97,14 @@ export default function ResetPasswordPage() {
       <div className="max-w-md w-full bg-white rounded-2xl shadow-xl p-8">
         <>
           <h2 className="text-2xl font-bold text-gray-800 mb-4">
-            Đặt Lại Mật Khẩu
+            {t("title")}
           </h2>
           {message && <p className="text-red-500 text-sm mb-3">{message}</p>}
           <form onSubmit={handleSubmit} className="space-y-5">
             {/* Mật khẩu mới */}
             <div>
               <label className="block text-sm font-medium mb-2">
-                Mật Khẩu Mới
+                {t("newPassword")}
               </label>
               <div className="relative">
                 <Input
@@ -112,7 +114,7 @@ export default function ResetPasswordPage() {
                     setNewPassword(e.target.value);
                     checkPassword(e.target.value);
                   }}
-                  placeholder="Nhập mật khẩu mới"
+                  placeholder={t("newPasswordPlaceholder")}
                   required
                   className="pr-10"
                 />
@@ -128,16 +130,18 @@ export default function ResetPasswordPage() {
               {newPassword && (
                 <p className="mt-2 text-xs">
                   {Object.values(pwCheck).filter(Boolean).length >= 3 ? (
-                    <span className="text-green-600">Mật khẩu đủ mạnh</span>
+                    <span className="text-green-600">
+                      {t("passwordStrong")}
+                    </span>
                   ) : (
                     <span className="text-red-500">
-                      Cần:{" "}
+                      {t("needRequirements")}{" "}
                       {[
-                        !pwCheck.length && "6+ ký tự",
-                        !pwCheck.uppercase && "chữ hoa",
-                        !pwCheck.lowercase && "chữ thường",
-                        !pwCheck.number && "số",
-                        !pwCheck.special && "ký tự đặc biệt",
+                        !pwCheck.length && t("req6chars"),
+                        !pwCheck.uppercase && t("reqUppercase"),
+                        !pwCheck.lowercase && t("reqLowercase"),
+                        !pwCheck.number && t("reqNumber"),
+                        !pwCheck.special && t("reqSpecial"),
                       ]
                         .filter(Boolean)
                         .join(", ")}
@@ -150,14 +154,14 @@ export default function ResetPasswordPage() {
             {/* Xác nhận mật khẩu */}
             <div>
               <label className="block text-sm font-medium mb-2">
-                Xác Nhận Mật Khẩu
+                {t("confirmPassword")}
               </label>
               <div className="relative">
                 <Input
                   type={showConfirm ? "text" : "password"}
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
-                  placeholder="Xác nhận mật khẩu"
+                  placeholder={t("confirmPasswordPlaceholder")}
                   required
                   className="pr-10"
                 />
@@ -178,8 +182,8 @@ export default function ResetPasswordPage() {
                   }`}
                 >
                   {newPassword === confirmPassword
-                    ? "Mật khẩu khớp nhau"
-                    : "Mật khẩu không khớp"}
+                    ? t("passwordMatch")
+                    : t("passwordMismatch")}
                 </p>
               )}
             </div>
@@ -190,7 +194,7 @@ export default function ResetPasswordPage() {
               className="w-full h-12"
               aria-label="Reset Password"
             >
-              {isSubmitting ? "Đang xử lý..." : "Đặt Lại Mật Khẩu"}
+              {isSubmitting ? t("processing") : t("resetButton")}
             </Button>
           </form>
         </>
@@ -200,24 +204,24 @@ export default function ResetPasswordPage() {
             <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto">
               <FaCheck className="text-green-600 text-2xl" />
             </div>
-            <h2 className="text-xl font-bold text-green-700">Thành công!</h2>
+            <h2 className="text-xl font-bold text-green-700">{t("success")}</h2>
             <p>{message}</p>
             <p className="text-sm text-gray-500">
-              Chuyển hướng trong {countdown} giây...
+              {t("redirectIn", { seconds: countdown })}
             </p>
           </div>
         )}
 
         {status === "error" && (
           <div className="text-center space-y-4">
-            <h2 className="text-xl font-bold text-red-600">Thất bại</h2>
+            <h2 className="text-xl font-bold text-red-600">{t("failed")}</h2>
             <p>{message}</p>
             <Button
               aria-label="Back to Login"
               onClick={() => router.push("/login")}
               className="mt-4"
             >
-              Quay lại đăng nhập
+              {t("backToLogin")}
             </Button>
           </div>
         )}

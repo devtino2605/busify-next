@@ -75,17 +75,14 @@ export default function PromotionsPage() {
         setAllPromotions(merged);
         if (session?.user?.accessToken) {
           try {
-            const res = await fetch(
-              `${BASE_URL}api/promotions/user/used`,
-              {
-                method: "GET",
-                headers: {
-                  "Content-Type": "application/json",
-                  Authorization: `Bearer ${session.user.accessToken}`,
-                },
-                credentials: "include",
-              }
-            );
+            const res = await fetch(`${BASE_URL}api/promotions/user/used`, {
+              method: "GET",
+              headers: {
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${session.user.accessToken}`,
+              },
+              credentials: "include",
+            });
             if (res.ok) {
               const data = await res.json();
               if (data?.code === 200 && Array.isArray(data.result)) {
@@ -157,12 +154,12 @@ export default function PromotionsPage() {
       />
       <div className="w-full max-w-4xl mx-auto p-4 space-y-6">
         <div>
-          <h1 className="text-3xl font-bold mb-2 flex items-center gap-2">
+          <h1 className="text-2xl sm:text-3xl font-bold mb-2 flex items-center gap-2">
             <Tag className="w-6 h-6 text-primary" />
             {t("pageTitle")}
           </h1>
           <p className="text-muted-foreground">{t("pageSubtitle")}</p>
-          <div className="mt-3 flex items-center justify-between gap-3">
+          <div className="mt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <label className="flex items-center gap-2 text-sm">
               <Checkbox
                 checked={hideUsed}

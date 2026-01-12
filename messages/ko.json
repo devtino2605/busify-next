@@ -1,6 +1,8 @@
 {
   "Header": {
     "home": "홈",
+    "trips": "티켓 예약",
+    "cargo": "화물 서비스",
     "signIn": "로그인",
     "signUp": "회원가입",
     "about": "회사 소개",
@@ -40,7 +42,43 @@
     "hours": "시간",
     "minutes": "분",
     "processing": "처리 중...",
-    "tripTimeline": "트립 시간 라인"
+    "tripTimeline": "트립 시간 라인",
+    "invalidArrivalTime": "도착 시간이 유효하지 않습니다",
+    "login": "로그인",
+    "loginRequired": "계속하려면 로그인해주세요",
+    "understood": "확인",
+    "you": "나",
+    "newConversation": "새 대화",
+    "minimize": "최소화",
+    "expand": "확대"
+  },
+  "Chat": {
+    "aiAssistant": "AI 어시스턴트",
+    "aiBot": "AI 봇",
+    "aiInitializing": "AI 어시스턴트 초기화 중...",
+    "aiThinking": "생각 중...",
+    "aiPlaceholder": "여행에 대해 AI에게 물어보세요...",
+    "loginToChat": "상담원과 채팅하려면 로그인해주세요.",
+    "transferToHuman": "상담원으로 전환 중: {reason}",
+    "sendError": "메시지를 보낼 수 없습니다. 다시 시도해주세요.",
+    "initError": "AI 대화를 초기화할 수 없습니다",
+    "loadHistoryError": "메시지 기록을 불러올 수 없습니다.",
+    "connectionError": "채팅 연결 오류. 다시 시도해주세요.",
+    "notConnected": "채팅 서버에 연결되지 않았습니다",
+    "serverConnectError": "채팅 서버에 연결할 수 없습니다.",
+    "retrying": "채팅 서버에 연결되지 않았습니다. 재시도 중...",
+    "roomCreateError": "채팅방을 만들 수 없습니다. 다시 시도해주세요.",
+    "chatWithBusify": "Busify와 채팅하기",
+    "userJoined": "{user}님이 채팅방에 참여했습니다.",
+    "userLeft": "{user}님이 채팅방을 나갔습니다.",
+    "newMessage": "{sender}님의 새 메시지: {preview}",
+    "inputPlaceholder": "메시지를 입력하세요..."
+  },
+  "Map": {
+    "pickup": "픽업 지점",
+    "dropoff": "하차 지점",
+    "stopPoint": "정류장 {number}",
+    "stopLabel": "정류장"
   },
   "Home": {
     "title": "버스 티켓 검색 및 예약",
@@ -54,6 +92,8 @@
     "searchBuses": "버스 검색",
     "searchLocations": "장소 검색...",
     "noLocationsFound": "장소를 찾을 수 없습니다.",
+    "selectDeparture": "출발 도시 선택",
+    "selectDestination": "목적지 도시 선택",
     "popularDestinations": "인기 목적지",
     "featuredRoutes": "추천 노선",
     "slogan": "당신의 여정, 우리의 약속",
@@ -131,6 +171,122 @@
       "instantBooking": "즉시 예약",
       "multiplePayments": "다양한 결제 수단",
       "customerSupport": "고객 지원"
+    },
+    "About": {
+      "hero": {
+        "slide1": {
+          "title": "우리의 여정",
+          "highlight": "2010년부터",
+          "subtitle": "모든 여행자를 위한 버스 여행 혁신"
+        },
+        "slide2": {
+          "title": "우리의 비전",
+          "highlight": "함께 연결",
+          "subtitle": "안전하고 편안한 버스 여행으로 사람과 장소를 이어주기"
+        },
+        "slide3": {
+          "title": "우리의 사명",
+          "highlight": "여행을 더 쉽게",
+          "subtitle": "신뢰할 수 있고 저렴한 버스 서비스를 모두에게 제공"
+        },
+        "bookNow": "지금 예약"
+      },
+      "story": {
+        "title": "우리의 이야기",
+        "description": "Busify는 몇 명의 열정적인 기업가들의 비전에서 시작되었습니다. 버스 여행이 사람들을 연결하는 더 나은 방법이 될 수 있다고 믿었죠. 2010년, 우리는 간단한 목표를 가지고 작게 시작했습니다: 버스 여행을 모두에게 더 접근하기 쉽고 편안하며 신뢰할 수 있게 만들자.",
+        "milestoneYear": "2010년",
+        "milestoneText": "3대의 버스와 하나의 큰 꿈으로 시작"
+      },
+      "firstPassengers": {
+        "title": "첫 승객들",
+        "subtitle": "첫해에는 회의적인 시선이 있었지만, 우리 첫 승객들은 우리를 믿어주셨습니다. 그들의 피드백과 신뢰는 우리가 성장하고 개선하는 데 큰 동기가 되었습니다.",
+        "testimonial": "\"Busify를 이용한 첫 여행은 게임 체인저였습니다. 정시에 도착하고, 편안하며, 저렴한 가격이었죠. 이후로 계속 이용하고 있습니다!\"",
+        "author": "사라 응우옌, 첫 승객 중 한 명"
+      },
+      "impact": {
+        "title": "우리의 영향",
+        "subtitle": "수년간 우리는 수백만 명의 승객들이 안전하고 편안하게 목적지에 도달하도록 도왔습니다. 우리의 영향은 단순히 운송을 넘어섭니다 - 우리는 지역 사회를 지원하고, 일자리를 창출하며, 지속 가능한 여행을 촉진합니다.",
+        "stat1Value": "5백만+",
+        "stat1Label": "만족한 승객",
+        "stat2Value": "500+",
+        "stat2Label": "버스 운영",
+        "stat3Value": "1,000+",
+        "stat3Label": "매일 운행",
+        "stat4Value": "100+",
+        "stat4Label": "도시 연결"
+      },
+      "values": {
+        "title": "우리의 핵심 가치",
+        "value1Title": "안전 최우선",
+        "value1Desc": "귀하의 안전이 우리의 최우선 순위입니다. 우리는 모든 버스가 최고 안전 기준을 충족하는지 확인합니다.",
+        "value2Title": "고객 중심",
+        "value2Desc": "우리는 승객의 의견에 귀 기울이고 그들의 피드백을 바탕으로 서비스를 지속적으로 개선합니다.",
+        "value3Title": "신뢰성",
+        "value3Desc": "정시 운행과 신뢰할 수 있는 서비스로 귀하의 여행 계획을 안심하고 세울 수 있습니다.",
+        "value4Title": "저렴한 가격",
+        "value4Desc": "품질 버스 여행은 비쌀 필요가 없습니다. 우리는 경쟁력 있는 가격을 제공합니다.",
+        "value5Title": "지속 가능성",
+        "value5Desc": "우리는 환경 친화적인 관행과 친환경 버스 옵션을 통해 탄소 발자국을 줄이기 위해 최선을 다합니다.",
+        "value6Title": "지역 사회",
+        "value6Desc": "우리가 운영하는 지역 사회를 지원하고 긍정적인 영향을 만드는 데 전념합니다."
+      },
+      "future": {
+        "title": "미래를 향해",
+        "description": "앞을 내다보며, 우리는 버스 여행의 미래를 형성하는 데 집중하고 있습니다. 우리는 더 많은 노선을 추가하고, 차량을 업그레이드하며, 기술을 활용하여 승객 경험을 향상시키고 있습니다.",
+        "goal1": "전기 버스로 전환",
+        "goal2": "더 많은 도시와 마을 연결",
+        "goal3": "AI 기반 예측 유지보수 도입",
+        "goal4": "탄소 중립 운영 달성"
+      },
+      "cta": {
+        "title": "우리와 함께 여행하세요",
+        "subtitle": "Busify와 함께 다음 모험을 시작하세요. 단순한 여행이 아니라 더 나은 여행 경험입니다.",
+        "button": "지금 예약"
+      }
+    },
+    "MyCargo": {
+      "title": "나의 화물",
+      "subtitle": "화물 배송을 추적하고 관리하세요",
+      "loginRequired": "화물 목록을 보려면 로그인해주세요",
+      "login": "로그인",
+      "loading": "화물 목록을 불러오는 중...",
+      "pagination": {
+        "prev": "이전",
+        "next": "다음",
+        "showing": "{total}개 중 {start} - {end} 표시"
+      },
+      "stats": {
+        "total": "총 개수",
+        "inTransit": "배송 중",
+        "delivered": "배송 완료",
+        "pending": "대기 중"
+      },
+      "status": {
+        "PENDING": "확인 대기",
+        "CONFIRMED": "확인됨",
+        "IN_TRANSIT": "배송 중",
+        "DELIVERED": "배송 완료",
+        "CANCELLED": "취소됨",
+        "REJECTED": "거부됨"
+      },
+      "empty": {
+        "title": "화물이 없습니다",
+        "description": "아직 화물 배송을 예약하지 않으셨습니다",
+        "desc": "아직 화물 배송을 예약하지 않으셨습니다"
+      },
+      "labels": {
+        "type": "화물 종류",
+        "weight": "무게",
+        "status": "상태",
+        "totalAmount": "총액"
+      },
+      "tabs": {
+        "all": "전체",
+        "inTransit": "배송 중",
+        "delivered": "배송 완료",
+        "pending": "대기 중",
+        "cancelled": "취소됨"
+      }
     }
   },
   "Auth": {
@@ -244,6 +400,11 @@
       "missingPaymentLink": "결제 API에서 결제 링크를 받지 못했습니다.",
       "seatConflict409": "좌석이 이미 예약되었거나 정보가 올바르지 않습니다. 다른 좌석을 선택하거나 정보를 확인해 주세요."
     },
+    "incompleteInfo": "예약 정보가 불완전합니다. 다시 확인해 주세요.",
+    "tripNotFound": "여행이 존재하지 않습니다.",
+    "apiError": "API 오류",
+    "invalidDepartureTime": "API에서 출발 시간이 유효하지 않습니다.",
+    "invalidArrivalTime": "API에서 도착 시간이 유효하지 않습니다.",
     "paymentSummary": "결제 요약",
     "ticketPrice": "티켓 가격",
     "seats": "좌석",
@@ -254,6 +415,7 @@
     "paymentLinkText": "결제",
     "autoPromotion": "자동 프로모션",
     "specialOffersLoading": "🔥 특별 할인",
+    "getMoreDiscountCode": "추가 할인 코드 받기",
     "hot": "HOT",
     "discountLabel": "할인",
     "saveAmount": "절약",
@@ -343,14 +505,16 @@
   "UserDashboard": {
     "profile": "프로필",
     "tickets": "티켓",
-    "redeem": "쿠폰사용",
     "promotions": "프로모션",
+    "cargo": "내 화물",
     "upcomingTrips": "예정된여정",
     "pastTrips": "지난여정",
     "canceledTrips": "취소된여정",
     "noUpcomingTrips": "예정된 여정이 없습니다",
     "noPastTrips": "지난 여정이 없습니다",
-    "noCanceledTrips": "취소된 여정이 없습니다"
+    "noCanceledTrips": "취소된 여정이 없습니다",
+    "reduce": "줄이다",
+    "redeem": "교환하다"
   },
   "Payment": {
     "momo": "MoMo",
@@ -375,6 +539,8 @@
     "helpCenter": "도움말 센터",
     "companyInfo": "Busify는 전국의 승객과 버스 운영사를 연결하며, 원활한 예약 경험과 버스 회사들을 위한 종합적인 관리 도구를 제공합니다.",
     "usefulLinks": "유용한링크",
+    "promotions": "프로모션",
+    "cargo": "화물",
     "contactUs": "문의하기",
     "address": "123 Transportation Hub, 호치민시티, 베트남",
     "phone": "+84 123 456 789",
@@ -401,7 +567,25 @@
     "forbidden": "접근금지",
     "noPermission": "이페이지에접근할권한이없습니다.",
     "accessDenied": "접근거부",
-    "unexpected": "예기치않은오류가발생했습니다."
+    "unexpected": "예기치않은오류가발생했습니다.",
+    "unexpectedError": "예기치 않은 오류가 발생했습니다",
+    "paymentFailed": "결제 실패",
+    "paymentFailedDesc": "거래를 완료할 수 없습니다. 다시 시도해주세요.",
+    "verificationFailed": "결제 확인 실패",
+    "verificationFailedDesc": "결제 결과를 확인할 수 없습니다. 고객센터에 문의해주세요.",
+    "invalidPayment": "잘못된 결제 정보",
+    "invalidPaymentDesc": "결제 게이트웨이에서 반환된 데이터가 올바르지 않습니다.",
+    "missingPayment": "결제 정보 누락",
+    "missingPaymentDesc": "거래 정보를 찾을 수 없습니다. 다시 시도해주세요.",
+    "generalError": "오류가 발생했습니다",
+    "possibleReasons": "가능한 원인:",
+    "insufficientBalance": "계좌 잔액 부족",
+    "incorrectCardInfo": "카드 정보가 올바르지 않음",
+    "bankRejected": "은행에서 거래 거부",
+    "sessionExpired": "거래 세션 만료",
+    "backToHome": "홈으로 돌아가기",
+    "retry": "다시 시도",
+    "needSupport": "도움이 필요하세요? 연락처:"
   },
   "Policies": {
     "policyDesc1": "유연한취소정책",
@@ -676,7 +860,38 @@
     "codeLabel": "코드",
     "noActivePromotions": "활성 프로모션이 없습니다.",
     "noLimit": "제한 없음",
-    "gotoCampaign": "캠페인 {number}로 이동"
+    "gotoCampaign": "캠페인 {number}로 이동",
+    "loadError": "프로모션 데이터를 불러올 수 없습니다",
+    "hotPromotion": "핫 프로모션",
+    "bookNow": "지금 예약",
+    "learnMore": "더 알아보기"
+  },
+  "ResetPassword": {
+    "title": "비밀번호 재설정",
+    "newPassword": "새 비밀번호",
+    "newPasswordPlaceholder": "새 비밀번호 입력",
+    "confirmPassword": "비밀번호 확인",
+    "confirmPasswordPlaceholder": "비밀번호 확인",
+    "passwordMismatch": "비밀번호가 일치하지 않습니다.",
+    "passwordNotStrong": "비밀번호가 충분히 강력하지 않습니다.",
+    "passwordStrong": "비밀번호가 강력합니다",
+    "passwordMatch": "비밀번호가 일치합니다",
+    "needRequirements": "필요:",
+    "req6chars": "6자 이상",
+    "reqUppercase": "대문자",
+    "reqLowercase": "소문자",
+    "reqNumber": "숫자",
+    "reqSpecial": "특수문자",
+    "linkExpired": "비밀번호 재설정 링크가 유효하지 않거나 만료되었습니다.",
+    "successRedirecting": "비밀번호 재설정 성공! 리다이렉션 중...",
+    "resetFailed": "비밀번호를 재설정할 수 없습니다.",
+    "resetError": "비밀번호 재설정 중 오류가 발생했습니다.",
+    "processing": "처리 중...",
+    "resetButton": "비밀번호 재설정",
+    "success": "성공!",
+    "failed": "실패",
+    "redirectIn": "{seconds}초 후 리다이렉션...",
+    "backToLogin": "로그인으로 돌아가기"
   },
   "Blog": {
     "search": {
@@ -741,6 +956,9 @@
     "breadcrumb": "내 티켓",
     "pageTitle": "내 티켓",
     "pageSubtitle": "예약한 모든 티켓을 관리하고 확인하세요",
+    "loading": "로딩 중...",
+    "sortNewest": "최신순",
+    "sortOldest": "오래된순",
     "tabs": {
       "upcoming": "예정",
       "completed": "완료",
@@ -827,7 +1045,9 @@
       "completed": "완료됨",
       "canceled": "취소됨",
       "unknown": "알 수 없음"
-    }
+    },
+    "driverName": "운전자 성명",
+    "driverPhone": "운전자 전화번호"
   },
   "Points": {
     "title": "포인트 사용",
@@ -847,9 +1067,11 @@
     "loading": "예약 정보를 불러오는 중...",
     "fetchError": "결제 상세 정보를 가져올 수 없습니다",
     "notFound": "거래가 존재하지 않거나 결제가 완료되지 않았습니다!",
-    "successTitle": "예약이 완료되었습니다!",
+    "successTitle": "예약이 완료되었습니다",
+    "successCargoTitle": "화물 예약이 완료되었습니다",
     "processingTitle": "예약이 처리 중입니다!",
     "successDesc": "이메일 {email}을(를) 확인하세요. 확인 문자 메시지가 {phone}(으)로 전송되었습니다.",
+    "successCargoDesc": "귀하의 화물 주문이 처리 중입니다... 확인을 기다려 주세요.",
     "processingDesc": "예약이 처리 중입니다. 확인을 기다려 주세요.",
     "bookingCodeTitle": "예약 코드",
     "bookingCodeHint": "조회용으로 이 코드를 저장해 주세요",
@@ -868,6 +1090,7 @@
     "customerInfoTitle": "고객 정보",
     "viewHistory": "예약 내역 보기",
     "checkAgain": "다시 확인",
+    "continueBooking": "예약 계속하기",
     "supportText": "도움이 필요하신가요? 핫라인: {phone} 또는 이메일: {email}"
   },
   "Filter": {
@@ -894,6 +1117,7 @@
     "operatorName": "운영사 이름",
     "busModels": "버스 모델",
     "price": "가격",
+    "recommended": "추천",
     "ascending": "오름차순",
     "descending": "내림차순",
     "sortBy": "정렬",
@@ -911,6 +1135,221 @@
     "completedTrips": "완료된 여정",
     "member": "회원",
     "accountStatus": "계정 상태"
+  },
+  "Cargo": {
+    "Booking": {
+      "title": "화물 배송 예약",
+      "backToTrip": "여정으로 돌아가기",
+      "back": "뒤로",
+      "route": "경로",
+      "date": "날짜",
+      "loading": "로딩 중...",
+      "loadingTrip": "여정 정보 로딩 중...",
+      "routeInfo": "경로 정보",
+      "pickupPoint": "픽업 장소",
+      "selectPickup": "픽업 장소 선택",
+      "dropoffPoint": "배송 장소",
+      "selectDropoff": "배송 장소 선택",
+      "senderInfo": "발송인 정보",
+      "receiverInfo": "수신인 정보",
+      "packageInfo": "화물 정보",
+      "name": "이름",
+      "phone": "전화번호",
+      "emailOptional": "이메일 (선택사항)",
+      "address": "주소",
+      "remainingCapacity": "남은 용량",
+      "remainingCapacityLabel": "이 여정의 남은 용량",
+      "checkingCapacity": "용량 확인 중...",
+      "weight": "무게 (kg)",
+      "cargoType": "화물 종류",
+      "dimensions": "크기 (LxWxH cm)",
+      "declaredValue": "신고 가치 (VND)",
+      "description": "화물 설명",
+      "chars": "자",
+      "cargoImages": "화물 이미지",
+      "calculatePrice": "가격 계산",
+      "calculating": "계산 중...",
+      "totalFee": "총 비용",
+      "details": "상세",
+      "optionsAndPayment": "옵션 & 결제",
+      "pickupNotes": "픽업 메모",
+      "dropoffNotes": "배송 메모",
+      "specialInstructions": "특별 지시",
+      "needsInsurance": "보험 필요",
+      "paymentMethod": "결제 수단",
+      "selectPaymentMethod": "결제 수단 선택",
+      "createOrder": "주문 생성",
+      "creatingOrder": "주문 생성 중...",
+      "cancel": "취소",
+      "cargoTypes": {
+        "document": "문서",
+        "package": "일반 패키지",
+        "fragile": "깨지기 쉬운",
+        "electronics": "전자제품",
+        "other": "기타"
+      },
+      "placeholders": {
+        "senderName": "홍길동",
+        "senderAddress": "서울시 강남구 123",
+        "receiverName": "김철수",
+        "receiverAddress": "서울시 종로구 456",
+        "description": "화물 설명...",
+        "pickupNotes": "도착 전 전화...",
+        "dropoffNotes": "오후 배송...",
+        "specialInstructions": "조심히 다뤄주세요...",
+        "dimensions": "예: 30x20x10",
+        "declaredValue": "5000000"
+      },
+      "validation": {
+        "tripIdPositive": "여정 ID는 양수여야 합니다",
+        "pickupInvalid": "유효하지 않은 픽업 장소",
+        "dropoffInvalid": "유효하지 않은 배송 장소",
+        "weightMin": "최소 무게는 0.1 kg입니다",
+        "weightMax": "최대 무게는 50 kg입니다",
+        "declaredValueMin": "신고 가치는 0 이상이어야 합니다",
+        "senderNameMax": "발송인 이름은 100자를 초과할 수 없습니다",
+        "senderPhoneInvalid": "유효하지 않은 전화번호",
+        "senderEmailInvalid": "유효하지 않은 발송인 이메일",
+        "receiverNameRequired": "수신인 이름을 입력해주세요",
+        "receiverNameMax": "수신인 이름은 100자를 초과할 수 없습니다",
+        "receiverPhoneRequired": "수신인 전화번호를 입력해주세요",
+        "receiverPhoneInvalid": "유효하지 않은 수신인 전화번호",
+        "receiverEmailInvalid": "유효하지 않은 수신인 이메일",
+        "cargoTypeInvalid": "유효하지 않은 화물 종류",
+        "descriptionMax": "설명은 500자를 초과할 수 없습니다",
+        "dimensionsFormat": "크기는 LxWxH 형식이어야 합니다 (예: 30x20x10)",
+        "pickupNotesMax": "픽업 메모는 500자를 초과할 수 없습니다",
+        "dropoffNotesMax": "배송 메모는 500자를 초과할 수 없습니다",
+        "specialInstructionsMax": "특별 지시는 1000자를 초과할 수 없습니다",
+        "paymentMethodRequired": "결제 수단을 선택해주세요",
+        "weightExceedsCapacity": "남은 용량 ({capacity}kg) 초과"
+      },
+      "errors": {
+        "fetchProfile": "사용자 프로필을 가져오지 못했습니다",
+        "unknownAddress": "알 수 없는 주소",
+        "unknownCity": "알 수 없는 도시",
+        "selectTripFirst": "먼저 여정을 선택해주세요",
+        "calculateFailed": "비용 계산에 실패했습니다. 다시 시도해주세요.",
+        "calculateError": "비용 계산 중 오류가 발생했습니다.",
+        "createFailed": "주문 생성에 실패했습니다. 다시 시도해주세요.",
+        "createError": "주문 생성 중 오류가 발생했습니다. 다시 시도해주세요.",
+        "loginRequired": "결제를 계속하려면 로그인해주세요.",
+        "paymentFailed": "결제 링크 생성에 실패했습니다. 다시 시도해주세요.",
+        "paymentError": "결제 생성 중 오류가 발생했습니다. 다시 시도해주세요.",
+        "tripNotFound": "여정 정보를 찾을 수 없습니다. 검색으로 돌아가주세요.",
+        "selectLocations": "픽업 및 배송 장소를 선택해주세요.",
+        "selectPaymentMethod": "결제 수단을 선택해주세요.",
+        "weightExceedsCapacity": "화물 무게 ({weight}kg)가 남은 용량 ({capacity}kg)을 초과합니다. 무게를 줄이거나 다른 여정을 선택해주세요.",
+        "selectPickupDropoff": "픽업, 배송 장소를 선택하고 무게를 입력해주세요.",
+        "invalidData": "유효하지 않은 데이터입니다. 다시 확인해주세요."
+      },
+      "warnings": {
+        "capacityExceeded": "용량 초과",
+        "capacityLow": "용량 거의 가득 참"
+      },
+      "hints": {
+        "weightLimit": "최소 0.1kg, 최대 50kg",
+        "insuranceFee": "보험료 계산용 (신고 가치의 1%)",
+        "uploadImages": "초기 상태 확인을 위해 화물 이미지 업로드 (선택사항)",
+        "capacityWarning": "용량이 거의 가득 찼습니다. 화물 무게를 확인해주세요.",
+        "selectTripWarning": "화물 예약 기능을 사용하려면 tripId가 있는 여정을 선택해주세요.",
+        "dimensionsFormat": "예: 30x20x10"
+      },
+      "payment": {
+        "creatingLink": "결제 링크 생성 중...",
+        "payNow": "지금 결제",
+        "linkReady": "결제 링크 준비됨",
+        "payNowButton": "지금 결제"
+      },
+      "paymentMethods": {
+        "cash": "현금",
+        "vnpay": "VNPAY",
+        "paypal": "PayPal",
+        "simulation": "시뮬레이션 (테스트)"
+      },
+      "success": {
+        "created": "주문이 성공적으로 생성되었습니다!",
+        "orderCode": "주문 코드",
+        "receiver": "수신인",
+        "weight": "무게",
+        "shippingFee": "배송비",
+        "insuranceFee": "보험료",
+        "total": "총액",
+        "images": "업로드된 이미지",
+        "imagesCount": "개 이미지",
+        "paymentPrompt": "주문을 완료하려면 결제해주세요.",
+        "payButton": "결제",
+        "paymentLinkReady": "결제 링크가 준비되었습니다. 아래 버튼을 클릭하여 계속하세요.",
+        "payNow": "지금 결제"
+      }
+    },
+    "Details": {
+      "title": "화물 상세정보",
+      "cargoCode": "화물 코드",
+      "routeInfo": "경로 정보",
+      "busOperator": "버스 운영사",
+      "pickupLocation": "픽업 위치",
+      "dropoffLocation": "배송 위치",
+      "departure": "출발",
+      "busType": "버스 유형",
+      "licensePlate": "차량 번호",
+      "bookingDate": "예약 날짜",
+      "deliveredDate": "배송 완료",
+      "sender": "발송인",
+      "receiver": "수신인",
+      "cargoDetails": "화물 상세",
+      "cargoType": "화물 종류",
+      "weight": "무게",
+      "cargoImages": "화물 이미지",
+      "clickToView": "이미지를 클릭하여 전체 크기 보기",
+      "imageAlt": "화물 이미지",
+      "paymentInfo": "결제 정보",
+      "total": "총액",
+      "paymentHistory": "결제 내역",
+      "success": "성공",
+      "paymentMethod": "결제 수단",
+      "paymentTime": "결제 시간",
+      "notPaid": "미결제",
+      "notPaidDesc": "주문을 확인하려면 결제를 완료해주세요",
+      "selectPaymentMethod": "결제 수단 선택",
+      "paymentMethodLabel": "결제 수단:",
+      "processing": "처리 중...",
+      "payButton": "결제",
+      "cancelOrder": "주문 취소",
+      "cancelling": "취소 중...",
+      "confirmCancelTitle": "주문 취소 확인",
+      "refundInfo": "결제하신 금액의 {percent}%를 환불받으실 수 있습니다.",
+      "noRefundWarning": "참고: 주문을 취소하시면 환불을 받을 수 없습니다.",
+      "cancelPolicy": "취소 정책",
+      "cancelPolicy24h": "예약 후 24시간 이내 취소: 100% 환불",
+      "cancelPolicyBefore24h": "픽업 24시간 전 취소: 70% 환불",
+      "cancelPolicyWithin24h": "픽업 24시간 이내 취소: 환불 없음",
+      "cancelReason": "취소 사유",
+      "cancelReasonRequired": "*",
+      "cancelReasonPlaceholder": "취소 사유를 입력해주세요 (10-500자)...",
+      "cancelReasonError": "취소 사유는 10-500자여야 합니다",
+      "cancelReasonEmpty": "취소 사유를 입력해주세요",
+      "charCount": "{count}/500자",
+      "minChars": "최소 10자",
+      "close": "닫기",
+      "confirmCancel": "취소 확인",
+      "cash": "현금",
+      "simulationTest": "시뮬레이션 (테스트)",
+      "alerts": {
+        "loginRequired": "결제를 계속하려면 로그인해주세요.",
+        "paymentLinkError": "결제 링크를 생성할 수 없습니다. 다시 시도해주세요.",
+        "paymentError": "결제 생성 중 오류가 발생했습니다. 다시 시도해주세요."
+      },
+      "toast": {
+        "paymentSuccess": "결제 성공! 주문이 확인되었습니다.",
+        "paymentCash": "결제가 기록되었습니다. 배송 시 결제해주세요.",
+        "loginToCancel": "주문을 취소하려면 로그인해주세요.",
+        "cancelSuccess": "주문이 성공적으로 취소되었습니다!",
+        "cancelError": "주문을 취소할 수 없습니다. 다시 시도해주세요.",
+        "cancelFailed": "주문 취소 중 오류가 발생했습니다.",
+        "invalidCancelReason": "취소 사유가 유효하지 않습니다"
+      }
+    }
   },
   "specialOffers": "특별 할인"
 }

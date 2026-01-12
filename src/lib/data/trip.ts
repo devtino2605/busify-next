@@ -9,6 +9,8 @@ export interface TripItemProps {
     route_id: number;
     start_location: string;
     end_location: string;
+    start_city?: string;
+    end_city?: string;
     distance: number;
   };
   amenities: {
@@ -52,6 +54,10 @@ export interface TripDetail {
   operator_name: string;
   operator_id: number;
   route_stops: Location[];
+  itinerary: {
+    itinerary_id: number;
+    name: string;
+  };
 }
 
 export interface Trip {
@@ -70,18 +76,18 @@ export interface Trip {
 }
 
 export interface TripFilterQuery {
-  startLocation?: number | undefined;
-  endLocation?: number | undefined;
-  departureDate?: Date | undefined;
-  untilTime?: Date | undefined;
+  startCity?: string | undefined;
+  endCity?: string | undefined;
+  departureDate?: string | undefined; // Changed from Date to string (ISO format in local timezone)
+  untilTime?: string | undefined; // Changed from Date to string (ISO format in local timezone)
   timeZone: string;
   operatorName?: string | undefined;
   amenities?: string[];
   availableSeats?: number;
   busModels?: string[];
-  sortBy?: "departureTime" | "price";
+  sortBy?: "recommended" | "departureTime" | "price";
   sortDirection?: "ASC" | "DESC";
-  sortBySecondary?: "departureTime" | "price";
+  sortBySecondary?: "recommended" | "departureTime" | "price";
   sortDirectionSecondary?: "ASC" | "DESC";
 }
 
@@ -116,7 +122,6 @@ export async function filterTrips(
       `api/trips/filter?page=${page}&size=${size}`,
       filters
     );
-    console.log("Filter Trips Response:", res);
     if (res && res.data.code == 200) {
       return res.data.result;
     } else {
@@ -150,6 +155,7 @@ export async function filterTripsClient(
   size = 20
 ): Promise<TripFilterResponse> {
   try {
+    console.log("🚀 filterTripsClient called with:", { filters, page, size });
     const res = await fetch(`/api/trips/filter?page=${page}&size=${size}`, {
       method: "POST",
       headers: {
@@ -163,9 +169,10 @@ export async function filterTripsClient(
     }
 
     const data = await res.json();
+    console.log("📦 Response data:", data);
     return data.result as TripFilterResponse;
   } catch (error) {
-    console.error("Error filtering trips client:", error);
+    console.error("❌ Error filtering trips client:", error);
     return {
       data: [],
       total: 0,
@@ -181,6 +188,7 @@ export async function filterTripsClient(
 export async function getTripDetail(tripId: number): Promise<TripDetail> {
   try {
     const res = await api.get(`api/trips/${tripId}`);
+    console.log("Trip Detail Response:", res.data);
     return res.data.result;
   } catch (error) {
     console.error("Error fetching trip detail:", error);
@@ -221,4 +229,32 @@ export async function getTripsByRegions(
     return {};
   }
   return response.result.tripsByRegion as TripsByRegion;
+}
+
+export interface TripRoutesResponse {
+  routes: {
+    [key: string]: string[];
+  };
+}
+
+export async function getTripRoutes(
+  params?: ApiFnParams
+): Promise<TripRoutesResponse> {
+  try {
+    const res = await api.get("api/trips/cities/routes");
+    const response = await res.data;
+    if (res.status !== 200) {
+      if (params?.callback && params?.localeMessage) {
+        params.callback(response.message ?? params.localeMessage);
+      }
+      return { routes: {} };
+    }
+    return response.result as TripRoutesResponse;
+  } catch (error) {
+    console.error("Error fetching trip routes:", error);
+    if (params?.callback && params?.localeMessage) {
+      params.callback(params.localeMessage);
+    }
+    return { routes: {} };
+  }
 }

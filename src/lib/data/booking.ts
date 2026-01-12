@@ -4,6 +4,7 @@ export interface BookingData {
   trip_id: string;
   booking_id: string;
   route_name: string;
+  operator_name: string;
   departure_time: string;
   arrival_time: string;
   departure_name: string;
@@ -66,6 +67,8 @@ export interface BookingDetailResponse {
     city: string;
   };
   operator_name: string;
+  driver_name?: string;
+  driver_phone?: string;
   departure_time: string;
   arrival_estimate_time: string;
   bus: {
@@ -112,6 +115,8 @@ export async function getBookingHistory(params: {
         "Failed to fetch booking history"
     );
   }
+
+  console.log("✅ Booking history response:", response.data);
   return response.data.result;
 }
 

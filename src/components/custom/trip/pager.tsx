@@ -12,6 +12,27 @@ import { useTripFilter } from "@/lib/contexts/TripFilterContext";
 
 const Pager = () => {
   const filter = useTripFilter();
+  // Helper to get compact page numbers with ellipsis
+  const getPageNumbers = (current: number, total: number) => {
+    const delta = 2;
+    const range: (number | string)[] = [];
+    const left = Math.max(1, current - delta);
+    const right = Math.min(total, current + delta + 1);
+    let l: number;
+    for (let i = 1; i <= total; i++) {
+      if (i === 1 || i === total || (i >= left && i < right)) {
+        range.push(i);
+      } else if (range[range.length - 1] !== "...") {
+        range.push("...");
+      }
+    }
+    return range;
+  };
+
+  const totalPages = filter.pager?.totalPages || 0;
+  const currentPage = filter.page + 1; // 1-based
+  const pageNumbers = getPageNumbers(currentPage, totalPages);
+
   return (
     <Pagination className="justify-center mt-4">
       <PaginationContent>
@@ -24,19 +45,22 @@ const Pager = () => {
             }}
           />
         </PaginationItem>
-        {filter.pager?.totalPages &&
-          Array.from({ length: filter.pager.totalPages }, (_, i) => i).map(
-            (page) => (
-              <PaginationItem key={page} className="cursor-pointer">
-                <PaginationLink
-                  isActive={filter.page === page}
-                  onClick={() => filter.handlePageChange(page)}
-                >
-                  {page + 1}
-                </PaginationLink>
-              </PaginationItem>
-            )
-          )}
+        {pageNumbers.map((page, idx) =>
+          page === "..." ? (
+            <PaginationItem key={"ellipsis-" + idx}>
+              <span className="px-2">...</span>
+            </PaginationItem>
+          ) : (
+            <PaginationItem key={page} className="cursor-pointer">
+              <PaginationLink
+                isActive={currentPage === page}
+                onClick={() => filter.handlePageChange(Number(page) - 1)}
+              >
+                {page}
+              </PaginationLink>
+            </PaginationItem>
+          )
+        )}
         <PaginationItem className="cursor-pointer">
           <PaginationNext
             onClick={() => {

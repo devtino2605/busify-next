@@ -20,7 +20,7 @@ import { Input } from "../ui/input";
 import { Separator } from "../ui/separator";
 import { Loader2 } from "lucide-react";
 import { getAllBusModelsClient } from "@/lib/data/bus";
-import { getAllLocationsClient } from "@/lib/data/location";
+import { getTripRoutes } from "@/lib/data/trip";
 import { toast } from "sonner";
 import { useTripFilter } from "@/lib/contexts/TripFilterContext";
 import { useTranslations } from "next-intl";
@@ -31,8 +31,8 @@ export type SearchFilterSidebarProps = {
 };
 
 type FormValues = {
-  startLocation: undefined | number;
-  endLocation: undefined | number;
+  startCity: undefined | string; // Changed: startLocation -> startCity
+  endCity: undefined | string; // Changed: endLocation -> endCity
   departureDate: Date | undefined;
   untilTime: Date | undefined;
   busModels: undefined | string[];
@@ -53,9 +53,7 @@ const SearchFilterSidebar = ({ callback }: { callback?: () => void }) => {
     query,
   } = useTripFilter();
   const [busModels, setBusModels] = useState<string[] | undefined>([]);
-  const [locations, setLocations] = useState<FilterLocationType[] | undefined>(
-    []
-  );
+  const [routes, setRoutes] = useState<{ [key: string]: string[] }>({});
 
   const amenities: string[] = [
     "Wifi",
@@ -65,12 +63,34 @@ const SearchFilterSidebar = ({ callback }: { callback?: () => void }) => {
     "Ổ cắm sạc",
   ];
 
+  // Helper to parse string date back to Date object
+  const parseDate = (dateStr: string | undefined): Date | undefined => {
+    if (!dateStr) return undefined;
+    return new Date(dateStr);
+  };
+
+  // Helper function to format date to YYYY-MM-DD in local timezone
+  const formatDateForAPI = (date: Date | undefined): string | undefined => {
+    if (!date) return undefined;
+
+    // Get local date components
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
+    const hours = String(date.getHours()).padStart(2, "0");
+    const minutes = String(date.getMinutes()).padStart(2, "0");
+    const seconds = String(date.getSeconds()).padStart(2, "0");
+
+    // Return ISO-like format in local timezone
+    return `${year}-${month}-${day}T${hours}:${minutes}:${seconds}`;
+  };
+
   const form = useForm<FormValues>({
     defaultValues: {
-      startLocation: query?.startLocation,
-      endLocation: query?.endLocation,
-      departureDate: query?.departureDate,
-      untilTime: query?.untilTime,
+      startCity: query?.startCity,
+      endCity: query?.endCity,
+      departureDate: parseDate(query?.departureDate),
+      untilTime: parseDate(query?.untilTime),
       busModels: query?.busModels ?? [],
       amenities: query?.amenities ?? [],
       operatorName: query?.operatorName ?? "",
@@ -78,44 +98,52 @@ const SearchFilterSidebar = ({ callback }: { callback?: () => void }) => {
     },
   });
 
+  const startCities = Object.keys(routes);
+  const selectedStartCity = form.watch("startCity");
+  const endCities = selectedStartCity ? routes[selectedStartCity] || [] : [];
+
   const messageCallback = (message: string) => {
     toast.info(message);
   };
 
   useEffect(() => {
     const fetchData = async () => {
-      const [fetchedBusModels, fetchedLocations] = await Promise.all([
+      const [fetchedBusModels, fetchedRoutes] = await Promise.all([
         getAllBusModelsClient({
           callback: messageCallback,
           localeMessage: "Failed to fetch bus models",
         }),
-        getAllLocationsClient({
+        getTripRoutes({
           callback: messageCallback,
-          localeMessage: "Failed to fetch locations",
+          localeMessage: "Failed to fetch routes",
         }),
       ]);
 
       setBusModels(fetchedBusModels);
-      setLocations(fetchedLocations);
+      setRoutes(fetchedRoutes.routes);
     };
 
     fetchData();
   }, []);
 
+  console.log("🚍 Bus Models:", routes);
+
   const handleApplyFilters = (e: React.FormEvent) => {
     e.preventDefault();
     const formData = form.getValues();
-    onApplyFilters({
-      startLocation: formData.startLocation,
-      endLocation: formData.endLocation,
-      departureDate: formData.departureDate,
-      untilTime: formData.untilTime,
+    const filterData = {
+      startCity: formData.startCity,
+      endCity: formData.endCity,
+      departureDate: formatDateForAPI(formData.departureDate),
+      untilTime: formatDateForAPI(formData.untilTime),
       busModels: formData.busModels,
       amenities: formData.amenities,
       operatorName: formData.operatorName,
       timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
       availableSeats: 1,
-    });
+    };
+    console.log("🔍 FILTER DATA SENT:", filterData);
+    onApplyFilters(filterData);
   };
 
   const t = useTranslations();
@@ -136,8 +164,15 @@ const SearchFilterSidebar = ({ callback }: { callback?: () => void }) => {
                   const formData = form.getValues();
                   callback?.();
                   onApplyFilters({
-                    ...formData,
+                    startCity: formData.startCity,
+                    endCity: formData.endCity,
+                    departureDate: formatDateForAPI(formData.departureDate),
+                    untilTime: formatDateForAPI(formData.untilTime),
+                    busModels: formData.busModels,
+                    amenities: formData.amenities,
+                    operatorName: formData.operatorName,
                     timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+                    availableSeats: formData.availableSeats ?? 1,
                   });
                 }}
               >
@@ -160,8 +195,8 @@ const SearchFilterSidebar = ({ callback }: { callback?: () => void }) => {
                 disabled={isLoading}
                 onClick={() => {
                   form.reset({
-                    startLocation: undefined,
-                    endLocation: undefined,
+                    startCity: undefined,
+                    endCity: undefined,
                     departureDate: undefined,
                     untilTime: undefined,
                     operatorName: undefined,
@@ -171,7 +206,14 @@ const SearchFilterSidebar = ({ callback }: { callback?: () => void }) => {
                   });
                   callback?.();
                   onApplyFilters({
-                    ...form.getValues(),
+                    startCity: undefined,
+                    endCity: undefined,
+                    departureDate: undefined,
+                    untilTime: undefined,
+                    operatorName: undefined,
+                    busModels: [],
+                    amenities: [],
+                    availableSeats: 1,
                     timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
                   });
                 }}
@@ -183,24 +225,24 @@ const SearchFilterSidebar = ({ callback }: { callback?: () => void }) => {
 
           <FormField
             control={form.control}
-            name="startLocation"
+            name="startCity"
             render={({ field }) => (
               <FormItem>
                 <FormLabel>{t("Filter.startLocation")}</FormLabel>
                 <Select
-                  value={field.value?.toString() || ""}
-                  onValueChange={field.onChange}
+                  value={field.value || ""}
+                  onValueChange={(value) => {
+                    field.onChange(value);
+                    form.setValue("endCity", undefined);
+                  }}
                 >
                   <SelectTrigger className="bg-gray-50 w-full">
                     <SelectValue placeholder="Select Location" />
                   </SelectTrigger>
                   <SelectContent>
-                    {locations?.map((route: FilterLocationType) => (
-                      <SelectItem
-                        key={route.locationId}
-                        value={route.locationId.toString()}
-                      >
-                        {route.locationName}
+                    {startCities.map((city) => (
+                      <SelectItem key={city} value={city}>
+                        {city}
                       </SelectItem>
                     ))}
                   </SelectContent>
@@ -210,24 +252,22 @@ const SearchFilterSidebar = ({ callback }: { callback?: () => void }) => {
           />
           <FormField
             control={form.control}
-            name="endLocation"
+            name="endCity"
             render={({ field }) => (
               <FormItem>
                 <FormLabel>{t("Filter.endLocation")}</FormLabel>
                 <Select
-                  value={field.value?.toString() || ""}
+                  value={field.value || ""}
                   onValueChange={field.onChange}
+                  disabled={!selectedStartCity}
                 >
                   <SelectTrigger className="bg-gray-50 w-full">
-                    <SelectValue placeholder={`${t("Filter.startLocation")}`} />
+                    <SelectValue placeholder={`${t("Filter.endLocation")}`} />
                   </SelectTrigger>
                   <SelectContent>
-                    {locations?.map((route: FilterLocationType) => (
-                      <SelectItem
-                        key={route.locationId}
-                        value={route.locationId.toString()}
-                      >
-                        {route.locationName}
+                    {endCities.map((city) => (
+                      <SelectItem key={city} value={city}>
+                        {city}
                       </SelectItem>
                     ))}
                   </SelectContent>

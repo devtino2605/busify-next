@@ -19,7 +19,7 @@ interface DatePickerProps {
   onCalendarClose?: () => void;
   label?: string;
   placeholder?: string;
-  initialDate?: Date;
+  initialDate?: Date | string;
 }
 
 function formatDate(date: Date | undefined) {
@@ -41,19 +41,26 @@ function isValidDate(date: Date | undefined) {
   return !isNaN(date.getTime());
 }
 
-const Calendar28 = ({
-  picker,
-}: {
-  picker?: DatePickerProps;
-}) => {
+const Calendar28 = ({ picker }: { picker?: DatePickerProps }) => {
+  // Parse initialDate if it's a string
+  const parseInitialDate = (
+    date: Date | string | undefined
+  ): Date | undefined => {
+    if (!date) return undefined;
+    if (date instanceof Date) return date;
+    const parsed = new Date(date);
+    return isValidDate(parsed) ? parsed : undefined;
+  };
+
   const [open, setOpen] = React.useState(false);
   const [month, setMonth] = React.useState<Date | undefined>(
-    picker?.initialDate
+    parseInitialDate(picker?.initialDate)
   );
 
   React.useEffect(() => {
-    if (picker?.initialDate) {
-      setMonth(picker.initialDate);
+    const parsedDate = parseInitialDate(picker?.initialDate);
+    if (parsedDate) {
+      setMonth(parsedDate);
     }
   }, [picker?.initialDate]);
 
@@ -85,7 +92,7 @@ const Calendar28 = ({
       <div className="relative flex gap-2">
         <Input
           id="date"
-          value={formatDate(picker?.initialDate)}
+          value={formatDate(parseInitialDate(picker?.initialDate))}
           placeholder={picker?.placeholder}
           className="bg-background"
           onChange={handleInputChange}
@@ -124,7 +131,7 @@ const Calendar28 = ({
           >
             <Calendar
               mode="single"
-              selected={picker?.initialDate}
+              selected={parseInitialDate(picker?.initialDate)}
               captionLayout="dropdown"
               month={month}
               onMonthChange={setMonth}

@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 
-import { Bus, HelpCircle } from "lucide-react";
+import { Bus, HelpCircle, Package } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { SiFacebook, SiZalo, SiDiscord } from "react-icons/si";
 import NavMobile from "./nav_mobile";

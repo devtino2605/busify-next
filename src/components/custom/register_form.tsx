@@ -55,6 +55,7 @@ export const RegisterForm = () => {
       operationArea: "",
       VATCode: "",
       attachmentUrl: null,
+      representativeIdCard: null,
       fullName: "",
       password: "",
       confirmPassword: "",
@@ -130,6 +131,7 @@ export const RegisterForm = () => {
           operationArea: data.operationArea || "",
           VATCode: data.VATCode || "",
           attachmentUrl: data.attachmentUrl || null,
+          representativeIdCard: data.representativeIdCard || null,
         };
 
         const contractResponse = await createContract(contractData);
@@ -161,9 +163,9 @@ export const RegisterForm = () => {
           );
         }
       }
-    } catch (error) {
+    } catch (error: any) {
       console.error("Registration error:", error);
-      toast.error(t("Register.errors.regError"));
+      toast.error(error.message || t("Register.errors.regError"));
     } finally {
       setIsSubmitting(false);
     }
@@ -499,14 +501,15 @@ export const RegisterForm = () => {
                                   }
                                   onSelect={(date) => {
                                     if (date) {
-                                      // Set time to current time
                                       const now = new Date();
                                       date.setHours(
                                         now.getHours(),
-                                        now.getMinutes()
+                                        now.getMinutes(),
+                                        0,
+                                        0
                                       );
                                       field.onChange(
-                                        date.toISOString().slice(0, 16)
+                                        format(date, "yyyy-MM-dd'T'HH:mm:ss")
                                       );
                                     }
                                   }}
@@ -590,14 +593,15 @@ export const RegisterForm = () => {
                                   }
                                   onSelect={(date) => {
                                     if (date) {
-                                      // Set time to current time
                                       const now = new Date();
                                       date.setHours(
                                         now.getHours(),
-                                        now.getMinutes()
+                                        now.getMinutes(),
+                                        0,
+                                        0
                                       );
                                       field.onChange(
-                                        date.toISOString().slice(0, 16)
+                                        format(date, "yyyy-MM-dd'T'HH:mm:ss")
                                       );
                                     }
                                   }}
@@ -703,6 +707,32 @@ export const RegisterForm = () => {
                           />
                           <p className="text-xs text-gray-500">
                             {t("Register.attachmentNote")}
+                          </p>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+
+                    {/* Representative ID Card Upload */}
+                    <FormField
+                      control={form.control}
+                      name="representativeIdCard"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel className="text-gray-700 font-medium">
+                            CCCD/CMND người đại diện
+                          </FormLabel>
+                          <Input
+                            type="file"
+                            accept=".jpg,.png,.jpeg"
+                            onChange={(e) => {
+                              const file = e.target.files?.[0];
+                              field.onChange(file);
+                            }}
+                            className="h-12 bg-white border-gray-200 rounded-xl focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-200 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-green-50 file:text-green-700 hover:file:bg-green-100"
+                          />
+                          <p className="text-xs text-gray-500">
+                            Tải lên ảnh CCCD/CMND để xác thực
                           </p>
                           <FormMessage />
                         </FormItem>
